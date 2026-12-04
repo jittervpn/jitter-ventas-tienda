@@ -110,7 +110,7 @@ Desde noviembre de 2026 la web, el login y las pruebas de 1 hora viven en este m
 - Cupones: /admin → Cupones (campaña con precio y fecha, activar por correo). Datos en Blob (cupones.json). Un cupón = un pago.
 - Tráfico: se detecta solo en la respuesta de la API del CDN (lib/trafico.js); /admin → API del CDN muestra qué devuelve.
 - Login por código: `api/auth/codigo.js` (mismo uid por correo y mismo token que el antiguo PHP).
-- Códigos de acceso y registro de pruebas: Vercel Blob privado `jitterx-datos` (`BLOB_READ_WRITE_TOKEN`).
+- Datos (códigos, pruebas, precios, cupones, clientes): Neon Postgres si existe `DATABASE_URL` (recomendado); si no, Vercel Blob privado `jitterx-datos`. El plan Hobby limita las operaciones de Blob y suspende el almacén al pasarse. Si el almacén falla, el login sigue con un reto firmado.
 - Correo: Gmail SMTP. Variables: `SMTP_USER` (tu Gmail) y `SMTP_PASS` (contraseña de aplicación de Google).
 - Dominio: `jitterxcloud.shop` y `www.jitterxcloud.shop` añadidos al proyecto.
 
