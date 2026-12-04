@@ -1,7 +1,9 @@
 // Login por código al correo (antes auth/request-code.php y auth/verify-code.php en cPanel).
 //   POST {accion:"pedir",   email}       -> envía un código de 6 dígitos (vence en 10 min)
 //   POST {accion:"verificar", email, code} -> devuelve {token, user}. 5 intentos por código; un solo uso.
-// Los códigos se guardan solo como HMAC (nunca en claro) en Vercel Blob.
+// Los códigos se guardan solo como HMAC (nunca en claro) en el almacén (lib/kv.js).
+// Si el almacén no responde (p. ej. Blob suspendido por cuota), el login sigue funcionando con un «reto» firmado
+// que viaja al navegador: {email, vence} + HMAC(código). Sin el código no sirve, y los intentos se limitan en memoria.
 import crypto from "node:crypto";
 import { cors } from "../../lib/cors.js";
 import { limit, clientIp } from "../../lib/ratelimit.js";
@@ -18,30 +20,61 @@ const hashCodigo = (email, code) => crypto.createHmac("sha256", secreto()).updat
 const doc = (email) => "codigos/" + crypto.createHash("sha256").update("jx:" + email).digest("hex").slice(0, 40) + ".json";
 const fallo = (status, error) => Object.assign(new Error(error), { status, publico: true });
 
+// ---------- reto firmado (respaldo sin almacén) ----------
+const b64 = (s) => Buffer.from(s).toString("base64url");
+const firmaReto = (payload, code) => crypto.createHmac("sha256", secreto()).update("reto|" + payload + "|" + code).digest("base64url");
+function crearReto(email, code, vence) { const p = b64(JSON.stringify({ e: email, x: vence, n: crypto.randomBytes(6).toString("hex") })); return p + "." + firmaReto(p, code); }
+const retos = (globalThis.__jxRetos ||= new Map()); // intentos y usos por reto (por instancia)
+function verificarReto(reto, email, code, now) {
+  const [p, f] = String(reto || "").split(".");
+  if (!p || !f || p.length > 400) throw fallo(400, "El código venció o no existe. Pide uno nuevo.");
+  let d; try { d = JSON.parse(Buffer.from(p, "base64url").toString()); } catch { throw fallo(400, "El código venció o no existe. Pide uno nuevo."); }
+  if (d.e !== email || !(d.x > now)) throw fallo(400, "El código venció o no existe. Pide uno nuevo.");
+  const st = retos.get(p) || { n: 0, usado: false };
+  if (st.usado) throw fallo(400, "El código venció o no existe. Pide uno nuevo.");
+  if (st.n >= MAX_INTENTOS) throw fallo(429, "Demasiados intentos. Pide un código nuevo.");
+  const a = Buffer.from(f), b = Buffer.from(firmaReto(p, code));
+  if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
+    st.n++; retos.set(p, st);
+    const quedan = MAX_INTENTOS - st.n;
+    throw fallo(400, quedan > 0 ? `Código incorrecto. Te quedan ${quedan} intentos.` : "Código incorrecto. Pide un código nuevo.");
+  }
+  st.usado = true; retos.set(p, st);
+  if (retos.size > 5000) for (const k of retos.keys()) { retos.delete(k); if (retos.size < 4000) break; }
+}
+
 async function pedir(req, email) {
   if (limit(req, { max: 10, windowMs: 3600000, key: "ip:" + clientIp(req) })) throw fallo(429, "Demasiadas solicitudes desde tu red. Inténtalo más tarde.");
   if (limit(req, { max: MAX_DIA(), windowMs: 86400000, key: "dia" })) throw fallo(429, "Hoy se alcanzó el límite de códigos. Inténtalo mañana o escríbenos por Telegram.");
   const now = Math.floor(Date.now() / 1000);
   const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
-  await actualizar(doc(email), (act) => {
+  const reto = crearReto(email, code, now + VENCE_S);
+  let sinAlmacen = false;
+  try { await actualizar(doc(email), (act) => {
     const envios = (act?.envios || []).filter((t) => now - t < 3600);
     if (envios.length && now - envios[envios.length - 1] < 60) throw fallo(429, "Espera un minuto antes de pedir otro código.");
     if (envios.length >= 6) throw fallo(429, "Ya pediste varios códigos para este correo. Espera una hora.");
     return { data: { h: hashCodigo(email, code), vence: now + VENCE_S, intentos: 0, envios: [...envios, now], dia: act?.dia, fallosHoy: act?.fallosHoy } };
-  });
+  }); } catch (e) {
+    if (!e.almacen) throw e;
+    console.error("auth: almacén no disponible, se usa el reto firmado:", e.message);
+    if (limit(req, { max: 4, windowMs: 3600000, key: "pe:" + email })) throw fallo(429, "Ya pediste varios códigos para este correo. Espera una hora.");
+    sinAlmacen = true;
+  }
   try { await enviarCodigo(email, code); }
   catch (e) {
     console.error("auth: no se pudo enviar el correo:", e.message);
-    await actualizar(doc(email), (act) => ({ data: act ? { ...act, h: null } : undefined })).catch(() => {});
+    if (!sinAlmacen) await actualizar(doc(email), (act) => ({ data: act ? { ...act, h: null } : undefined })).catch(() => {});
     throw fallo(502, "No se pudo enviar el correo. Inténtalo de nuevo en un momento.");
   }
-  return { ok: true, expira: VENCE_S };
+  return { ok: true, expira: VENCE_S, reto };
 }
 
-async function verificar(req, email, code) {
+async function verificar(req, email, code, reto) {
   if (limit(req, { max: 20, windowMs: 60000, key: "v:" + clientIp(req) })) throw fallo(429, "Demasiados intentos. Espera un minuto.");
   const now = Math.floor(Date.now() / 1000);
-  const r = await actualizar(doc(email), (act) => {
+  let r;
+  try { r = await actualizar(doc(email), (act) => {
     const dia = Math.floor(now / 3600), fallosHoy = act && act.dia === dia ? act.fallosHoy || 0 : 0;
     if (fallosHoy >= MAX_FALLOS_DIA) throw fallo(429, "Demasiados códigos incorrectos para este correo. Espera una hora y pide uno nuevo.");
     if (!act || !act.h || act.vence < now) throw fallo(400, "El código venció o no existe. Pide uno nuevo.");
@@ -52,7 +85,15 @@ async function verificar(req, email, code) {
       return { data: { ...act, intentos: act.intentos + 1, dia, fallosHoy: fallosHoy + 1 }, resultado: { error: fallo(400, quedan > 0 ? `Código incorrecto. Te quedan ${quedan} intentos.` : "Código incorrecto. Pide un código nuevo.") } };
     }
     return { data: { ...act, h: null, intentos: 0 }, resultado: { ok: true } }; // un solo uso
-  });
+  }); } catch (e) {
+    // almacén caído, o el código se pidió mientras estaba caído: se comprueba el reto firmado
+    const sinDoc = e.publico && /venció o no existe/.test(e.message);
+    if (!(e.almacen || sinDoc)) throw e;
+    if (!reto) throw e.almacen ? fallo(400, "Pide un código nuevo y vuelve a intentarlo.") : e;
+    if (limit(req, { max: MAX_FALLOS_DIA, windowMs: 3600000, key: "vr:" + email })) throw fallo(429, "Demasiados códigos incorrectos para este correo. Espera una hora y pide uno nuevo.");
+    verificarReto(reto, email, code, now);
+    r = { ok: true };
+  }
   if (r.error) throw r.error;
   const uid = uidDeEmail(email);
   try { await recordarCliente(uid, email); } catch (e) { console.error("auth: no se pudo anotar el cliente", e.message); } // para ver correos en /admin
@@ -73,7 +114,7 @@ export default async function handler(req, res) {
     if (b.accion === "verificar") {
       const code = String(b.code || "").replace(/\D/g, "");
       if (code.length !== 6) return res.status(400).json({ error: "Escribe los 6 dígitos del código." });
-      return res.status(200).json(await verificar(req, email, code));
+      return res.status(200).json(await verificar(req, email, code, b.reto));
     }
     return res.status(400).json({ error: "Acción no válida." });
   } catch (e) {

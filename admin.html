@@ -197,9 +197,10 @@ $('#f1').onsubmit=async e=>{ e.preventDefault(); const b=$('#b1'); b.disabled=tr
   const j=await api('/api/auth/codigo',{method:'POST',body:JSON.stringify({accion:'pedir',email:$('#email').value.trim()})}).catch(()=>({error:'Sin conexión.'}));
   b.disabled=false;
   if(!j.ok) return lmsg('err',j.error||'No se pudo enviar el código.');
+  window.__reto=j.reto||null;
   $('#f1').hidden=true; $('#f2').hidden=false; $('#code').focus(); lmsg('ok','Revisa tu correo: el código vence en 10 minutos.'); };
 $('#f2').onsubmit=async e=>{ e.preventDefault(); const b=$('#b2'); b.disabled=true; lmsg();
-  const j=await api('/api/auth/codigo',{method:'POST',body:JSON.stringify({accion:'verificar',email:$('#email').value.trim(),code:$('#code').value})}).catch(()=>({error:'Sin conexión.'}));
+  const j=await api('/api/auth/codigo',{method:'POST',body:JSON.stringify({accion:'verificar',email:$('#email').value.trim(),code:$('#code').value,reto:window.__reto})}).catch(()=>({error:'Sin conexión.'}));
   b.disabled=false;
   if(!j.token) return lmsg('err',j.error||'Código incorrecto.');
   setTok(j.token); $('#code').value=''; iniciar(); };
