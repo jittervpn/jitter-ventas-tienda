@@ -10,6 +10,7 @@ import { mensaje, estadoHttp } from "../lib/cdn.js";
 import { leer, actualizar } from "../lib/kv.js";
 import { precioPara, marcarUsado } from "../lib/cupones.js";
 import { pp, ppActivo, ppPrecio, ppDevolver, PP_MONEDA } from "../lib/paypal.js";
+import { anotar, estadoDe } from "../lib/pagos.js";
 
 const ORDEN_RE = /^[A-Z0-9]{8,40}$/;
 const doc = (id) => "paypal/" + id + ".json";
@@ -66,8 +67,13 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: "El importe no coincide. Te devolvimos el dinero." });
       }
       const pay = { id: "pp-" + cap.id, status: "approved", external_reference: ped.ref, devolver: (m) => ppDevolver(cap.id, m) };
-      const e = await entregarCdn(pay);
+      const base = { id: pay.id, metodo: "paypal", capId: cap.id, orden: id, uid: ped.uid, email: user.email, ref: ped.ref, monto: ped.monto, moneda: PP_MONEDA, cupon: !!ped.cupon };
+      // Se anota ANTES de crear el servicio: si la función se corta aquí, el pago cobrado queda como pendiente y se reintenta.
+      await anotar({ ...base, estado: "pendiente" });
+      let e;
+      try { e = await entregarCdn(pay); } catch (err) { e = { ok: false, error: err.message }; }
       if (e.ok && ped.cupon) await marcarUsado(ped.uid, pay.id);
+      await anotar({ id: pay.id, estado: estadoDe(e), error: e.ok ? null : e.error || null, op: e.op || null, intento: true });
       return res.status(200).json({ status: "approved", entregada: !!e.ok, op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
     }
     return res.status(400).json({ error: "Acción no válida." });
