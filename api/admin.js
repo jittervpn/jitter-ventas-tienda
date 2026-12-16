@@ -8,6 +8,7 @@
 //   GET  ?que=pagos                    -> pagos aprobados y estado de su entrega (entregado/pendiente/devuelto/fallido/revisar)
 //   GET  ?que=cliente&email=X          -> todo sobre un cliente: prefijo, servicios, cupón y pagos
 //   POST {accion:"pago_entregar", id}  -> reintenta (o fuerza, si está en «revisar») la entrega de un pago
+//   POST {accion:"mp_entregar", id}   -> consulta ese pago en Mercado Pago y crea/renueva su CDN (idempotente)
 //   POST {accion:"cliente_crear", email, origen, ruta} -> crea SIN cobro un CDN en la cuenta de un cliente
 // Las pruebas de 1 hora y crear sin cobro siguen en /api/cdn (ya restringidas al admin).
 // Cada sección nueva del admin se añade aquí para no gastar funciones del plan (máximo 12).
@@ -19,7 +20,8 @@ import crypto from "node:crypto";
 import { cdn, CAMPOS, listaServicios, mapService, mensaje, estadoHttp, operacionId, prefijo, esMio, rutaDe, limpiarSlug, SLUG_RE, origenValido } from "../lib/cdn.js";
 import { uidDeEmail } from "../lib/auth.js";
 import { lista as listaPagos, anotar } from "../lib/pagos.js";
-import { reintentar } from "../lib/entrega.js";
+import { reintentar, entregar } from "../lib/entrega.js";
+import { mpPago, mpPagosDe, vistaMp } from "../lib/mp.js";
 import { registro, mapPrueba, esDePruebas } from "../lib/pruebas.js";
 import { contadorCdn } from "../lib/contador.js";
 import { traficoDe, diagnostico } from "../lib/trafico.js";
@@ -87,6 +89,17 @@ export default async function handler(req, res) {
         console.log("admin: entrega manual del pago", p.id, "por", u.email, "->", r.ok ? "ok" : r.error);
         return res.status(r.ok ? 200 : 502).json(r.ok ? { ok: true, op: r.op || null } : { error: r.error || "La API del CDN no pudo crear el servicio." });
       }
+      if (b.accion === "mp_entregar") {
+        const id = String(b.id || "");
+        if (!/^\d{4,20}$/.test(id)) return res.status(400).json({ error: "Número de operación inválido." });
+        const pay = await mpPago(id);
+        if (pay.status !== "approved") return res.status(400).json({ error: "Ese pago no está aprobado en Mercado Pago (estado: " + pay.status + ")." });
+        if ((pay.transaction_amount_refunded || 0) > 0) return res.status(400).json({ error: "Ese pago ya fue devuelto (total o parcialmente)." });
+        let r = await entregar(pay);
+        if (r.revisar) { const rec = (await listaPagos()).find((x) => x.id === "mp-" + id); r = await reintentar(rec, { forzar: true }); }
+        console.log("admin: entrega del pago MP", id, "por", u.email, "->", r.ok ? "ok" : r.error);
+        return res.status(r.ok ? 200 : 502).json(r.ok ? { ok: true, op: r.op || null } : { error: r.error || "No se pudo crear el servicio.", devuelto: !!r.devuelto });
+      }
       if (b.accion === "cliente_crear") {
         const email = String(b.email || "").trim().toLowerCase();
         if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
@@ -114,12 +127,16 @@ export default async function handler(req, res) {
       const email = String(q.email || "").trim().toLowerCase();
       if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
       const uid = uidDeEmail(email), pf = prefijo(uid);
-      const [sv, l, dir, cup] = await Promise.all([seguro(async () => listaServicios(await cdn("GET", "/v1/services"))), listaPagos(), seguro(directorio), seguro(() => cuponDe(uid))]);
+      const [sv, l, dir, cup, mp] = await Promise.all([seguro(async () => listaServicios(await cdn("GET", "/v1/services"))), listaPagos(), seguro(directorio), seguro(() => cuponDe(uid)), seguro(() => mpPagosDe(uid))]);
       return res.status(200).json({
         email, prefijo: pf, registrado: !!(dir && dir[pf]), visto: dir && dir[pf] ? dir[pf].visto : null,
         servicios: Array.isArray(sv) ? sv.filter((s) => esMio(uid, s)) : { error: sv.error },
         cupon: cup && !cup.error ? cup.cupon : null,
         pagos: pagosVista(l.filter((p) => p.uid === uid), dir),
+        mp: Array.isArray(mp) ? mp.map((p) => { const v = vistaMp(p); const rec = l.find((x) => x.id === "mp-" + v.id);
+          if (v.pedido && v.pedido.tipo === "nuevo") v.pedido.path = "/" + pf + v.pedido.ruta;
+          const existe = v.pedido && Array.isArray(sv) && (v.pedido.tipo === "nuevo" ? sv.some((s) => s.path === v.pedido.path) : sv.some((s) => String(s.id) === v.pedido.servicio));
+          return { ...v, registro: rec ? rec.estado : null, existe: !!existe }; }) : { error: mp.error },
       });
     }
     if (q.que === "cupones") { await cargarPrecios({ forzar: true }); return res.status(200).json({ ...(await listaAdmin()), moneda: MONEDA, normal: { ars: precioCdn(), usd: precioUsd() } }); }

@@ -286,6 +286,18 @@ function filaPago(p){ const [t,c]=EP[p.estado]||[p.estado,'o'];
 function botonesEntrega(cont,recargar){ cont.querySelectorAll('[data-ent]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Crear o renovar ahora el CDN de este pago? Gasta créditos del CDN.')) return;
   b.disabled=true; b.textContent='Entregando…'; const j=await post('/api/admin',{accion:'pago_entregar',id:b.dataset.ent});
   if(!j.ok){ b.disabled=false; b.textContent='Entregar ahora'; return alert(j.error||'No se pudo entregar.'); } b.textContent='Entregado ✓'; setTimeout(recargar,1500); }); }
+const EMP={approved:['Aprobado',''],pending:['Pendiente','w'],in_process:['En proceso','w'],rejected:['Rechazado','o'],cancelled:['Cancelado','o'],refunded:['Devuelto','o'],charged_back:['Contracargo','r']};
+function filasMp(mp){
+  if(!mp) return '<div class="hint">—</div>';
+  if(mp.error) return caja('err','No se pudo consultar Mercado Pago: '+mp.error);
+  if(!mp.length) return '<div class="hint">No hay pagos de este cliente en Mercado Pago en los últimos 45 días.</div>';
+  return mp.map(p=>{ const [t,c]=EMP[p.estado]||[p.estado,'o']; const q=p.pedido;
+    const ped=!q?'Pedido desconocido':q.tipo==='nuevo'?'Nuevo: '+q.path+' → '+q.origen:'Renovación de '+q.servicio;
+    const ok=p.estado==='approved'&&!p.devuelto;
+    return '<div class="it"><div style="min-width:0"><div class="e" style="color:var(--ink)">Operación '+esc(p.id)+'</div><div class="e">'+esc(ped)+'</div></div>'+
+      '<div class="m"><div><span class="pill '+c+'">'+t+'</span>'+(ok?(p.existe?' <span class="pill">CDN creado</span>':' <span class="pill r">Sin CDN</span>'):'')+'</div><span>'+esc(p.moneda)+' '+num(p.monto)+' · '+fecha(p.fecha)+'</span>'+(p.devuelto?'<span>Devuelto: '+num(p.devuelto)+'</span>':'')+'</div>'+
+      '<div>'+(ok&&!p.existe&&q?'<button class="btn sm" type="button" data-mp="'+esc(p.id)+'">Entregar este pago</button>':'')+'</div></div>'; }).join('');
+}
 async function pagos(main){
   main.innerHTML=cabecera('Pagos y entregas','Cada pago aprobado y si su CDN se creó. Si un cliente pagó y no ve su servicio, búscalo aquí.','<button class="ghost" id="rec" type="button">Actualizar</button>')+
     '<div class="card"><h2>Buscar un cliente</h2><p class="sub">Escribe su correo: verás sus servicios, su cupón y sus pagos, y podrás crearle el CDN sin cobro.</p><div class="row-act" style="margin-top:12px"><input class="inp" id="pe" type="email" placeholder="cliente@gmail.com" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1;min-width:200px"><button class="btn" id="pbus" type="button">Buscar</button></div><div id="pcli"></div></div>'+
@@ -297,11 +309,18 @@ async function pagos(main){
     const sv=Array.isArray(d.servicios)?d.servicios:[]; const k=d.cupon;
     out.innerHTML='<p class="hint">Prefijo de sus rutas: <code>/'+esc(d.prefijo)+'</code> · '+(d.registrado?'Entró a la web por última vez el '+fecha(d.visto):'Todavía no entró a la web con este correo (o lo hizo antes de existir el registro).')+(k?' · Cupón: <b>'+esc(k.estado)+'</b> ('+esc(num(k.ars))+' / '+usd(k.usd)+')':'')+'</p>'+
       '<h2 style="margin-top:14px">Servicios ('+sv.length+')</h2><div class="list">'+(d.servicios&&d.servicios.error?caja('err','La API del CDN no respondió: '+d.servicios.error):sv.length?sv.map(s=>'<div class="it"><div class="p">'+esc(s.path)+'</div><div class="m"><span>Vence '+fecha(s.expira)+'</span><span>Origen: '+esc(s.origin||'—')+'</span></div><div></div></div>').join(''):'<div class="hint">No tiene ningún servicio CDN.</div>')+'</div>'+
-      '<h2 style="margin-top:14px">Pagos ('+d.pagos.length+')</h2><div class="list" id="ppag">'+(d.pagos.length?d.pagos.map(filaPago).join(''):'<div class="hint">No hay pagos registrados de este cliente (el registro empezó con esta versión; los pagos anteriores míralos en Mercado Pago o PayPal).</div>')+'</div>'+
+      '<h2 style="margin-top:14px">En Mercado Pago (últimos 45 días)</h2><div class="list" id="pmp">'+filasMp(d.mp)+'</div>'+
+      '<h2 style="margin-top:14px">Pagos registrados ('+d.pagos.length+')</h2><div class="list" id="ppag">'+(d.pagos.length?d.pagos.map(filaPago).join(''):'<div class="hint">No hay pagos registrados de este cliente (el registro empezó con esta versión; los pagos anteriores míralos en Mercado Pago o PayPal).</div>')+'</div>'+
       '<h2 style="margin-top:14px">Crearle el CDN sin cobro</h2><p class="sub">Si ya te pagó y su servicio no existe. Pídele el origen y el nombre que eligió.</p>'+
       '<div class="grid2"><div class="fld"><label for="po">Origen</label><input class="inp" id="po" placeholder="su-servidor.com o 203.0.113.10" autocapitalize="none" spellcheck="false"></div><div class="fld"><label for="pr">Nombre de la ruta</label><input class="inp" id="pr" placeholder="miservidor" autocapitalize="none" spellcheck="false"></div></div>'+
       '<div class="row-act"><button class="btn" id="pcr" type="button">Crear CDN para '+esc(email)+'</button></div><div id="pcm"></div>';
     botonesEntrega(out,buscar);
+    out.querySelectorAll('[data-mp]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Crear ahora el CDN de este pago de Mercado Pago? Gasta créditos del CDN.')) return;
+      b.disabled=true; b.textContent='Entregando…'; const j=await post('/api/admin',{accion:'mp_entregar',id:b.dataset.mp});
+      if(!j.ok){ b.disabled=false; b.textContent='Entregar este pago'; return alert((j.error||'No se pudo entregar.')+(j.devuelto?' Se le devolvió el dinero.':'')); }
+      b.textContent='Entregado ✓'; setTimeout(buscar,4000); });
+    const sinEntregar=Array.isArray(d.mp)&&d.mp.find(p=>p.estado==='approved'&&!p.existe&&p.pedido&&p.pedido.tipo==='nuevo');
+    if(sinEntregar){ $('#po').value=sinEntregar.pedido.origen; $('#pr').value=sinEntregar.pedido.ruta; }
     $('#pcr').onclick=async()=>{ const origen=$('#po').value.trim().toLowerCase(), ruta=$('#pr').value.trim().toLowerCase();
       if(!origen||!/^[a-z0-9]{2,20}$/.test(ruta)) return $('#pcm').innerHTML=caja('err','Revisa el origen y el nombre (2 a 20 letras minúsculas o números).');
       if(!confirm('¿Crear sin cobro /'+d.prefijo+ruta+' → '+origen+' para '+email+'?')) return;
