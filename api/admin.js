@@ -5,24 +5,42 @@
 //   POST {accion:"precios", ars, usd}  -> cambia los precios
 //   POST {accion:"renovar", id}        -> renueva 30 días SIN cobro cualquier servicio
 //   GET  ?que=cupones · POST {accion:"cupon_activar", email} | {accion:"cupon_rechazar", id} | {accion:"campana", activa, ars, usd, hasta}
+//   GET  ?que=pagos                    -> pagos aprobados y estado de su entrega (entregado/pendiente/devuelto/fallido/revisar)
+//   GET  ?que=cliente&email=X          -> todo sobre un cliente: prefijo, servicios, cupón y pagos
+//   POST {accion:"pago_entregar", id}  -> reintenta (o fuerza, si está en «revisar») la entrega de un pago
+//   POST {accion:"cliente_crear", email, origen, ruta} -> crea SIN cobro un CDN en la cuenta de un cliente
 // Las pruebas de 1 hora y crear sin cobro siguen en /api/cdn (ya restringidas al admin).
 // Cada sección nueva del admin se añade aquí para no gastar funciones del plan (máximo 12).
 import { cors } from "../lib/cors.js";
 import { limit } from "../lib/ratelimit.js";
 import { requireUser } from "../lib/auth.js";
 import { esAdmin } from "../lib/admin.js";
-import { cdn, listaServicios, mapService, mensaje, estadoHttp, operacionId } from "../lib/cdn.js";
+import crypto from "node:crypto";
+import { cdn, CAMPOS, listaServicios, mapService, mensaje, estadoHttp, operacionId, prefijo, esMio, rutaDe, limpiarSlug, SLUG_RE, origenValido } from "../lib/cdn.js";
+import { uidDeEmail } from "../lib/auth.js";
+import { lista as listaPagos, anotar } from "../lib/pagos.js";
+import { reintentar } from "../lib/entrega.js";
 import { registro, mapPrueba, esDePruebas } from "../lib/pruebas.js";
 import { contadorCdn } from "../lib/contador.js";
 import { traficoDe, diagnostico } from "../lib/trafico.js";
 import { directorio } from "../lib/clientes.js";
 import { ppActivo } from "../lib/paypal.js";
-import { listaAdmin, activar, rechazar, guardarCampana } from "../lib/cupones.js";
+import { listaAdmin, activar, rechazar, guardarCampana, cuponDe } from "../lib/cupones.js";
 import { enviarCupon } from "../lib/correo.js";
 import { MONEDA, cargarPrecios, guardarPrecios, precioCdn, precioUsd } from "../lib/precios.js";
 
 const seguro = async (fn) => { try { return await fn(); } catch (e) { return { error: e.message }; } };
 const ID_RE = /^[\w.-]{3,80}$/;
+const EMAIL_RE = /^[^\s@"<>(),;:\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$/i;
+/** Pagos con el correo del cliente (si lo sabemos) y sin datos internos. */
+function pagosVista(l, dir) {
+  return [...l].reverse().map((p) => {
+    const pf = p.uid ? prefijo(p.uid) : null;
+    const [, , tipo, a, b] = String(p.ref || "").split(":");
+    return { id: p.id, metodo: p.metodo, estado: p.estado, monto: p.monto, moneda: p.moneda, cupon: !!p.cupon, error: p.error || null, creado: p.creado, actualizado: p.actualizado, intentos: p.intentos || 0, manual: !!p.manual,
+      email: (pf && dir && dir[pf] && dir[pf].email) || p.email || null, prefijo: pf, pedido: tipo === "r" ? "Renovación de " + a : tipo === "n" ? "Nuevo: /" + pf + b + " → " + a : "—" };
+  });
+}
 
 export default async function handler(req, res) {
   if (cors(req, res)) return;
@@ -62,10 +80,48 @@ export default async function handler(req, res) {
           return res.status(400).json({ error: `El precio con cupón tiene que ser menor que el normal (${MONEDA} ${precioCdn().toLocaleString("es-AR")} y USD ${precioUsd().toFixed(2)}). Revisa la sección Precios.` });
         return res.status(200).json({ ok: true, ...(await guardarCampana(b)) });
       }
+      if (b.accion === "pago_entregar") {
+        const p = (await listaPagos()).find((x) => x.id === String(b.id || ""));
+        if (!p) return res.status(404).json({ error: "No encontramos ese pago." });
+        const r = await reintentar(p, { forzar: true });
+        console.log("admin: entrega manual del pago", p.id, "por", u.email, "->", r.ok ? "ok" : r.error);
+        return res.status(r.ok ? 200 : 502).json(r.ok ? { ok: true, op: r.op || null } : { error: r.error || "La API del CDN no pudo crear el servicio." });
+      }
+      if (b.accion === "cliente_crear") {
+        const email = String(b.email || "").trim().toLowerCase();
+        if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
+        const uid = uidDeEmail(email), slug = limpiarSlug(uid, b.ruta), origen = origenValido(b.origen);
+        if (!SLUG_RE.test(slug)) return res.status(400).json({ error: mensaje("INVALID_PATH") });
+        if (!origen) return res.status(400).json({ error: "El origen debe ser un dominio válido o una IPv4 pública." });
+        const path = rutaDe(uid, slug);
+        const todos = listaServicios(await cdn("GET", "/v1/services"));
+        if (todos.some((s) => s.path === path)) return res.status(409).json({ error: "Ese cliente ya tiene un servicio con esa ruta." });
+        const idem = crypto.createHash("sha256").update("adm|" + uid + "|" + origen + "|" + path).digest("hex").slice(0, 40);
+        const j = await cdn("POST", "/v1/services", CAMPOS.crear(origen, path), { "idempotency-key": idem });
+        console.log("admin: CDN sin cobro para", email, path, "por", u.email);
+        if (b.pago) await anotar({ id: String(b.pago), estado: "entregado", error: null, manual: true });
+        return res.status(200).json({ ok: true, path, op: operacionId(j) || null });
+      }
       return res.status(400).json({ error: "Acción no válida." });
     }
     if (req.method !== "GET") return res.status(405).json({ error: "Método no permitido" });
 
+    if (q.que === "pagos") {
+      const [l, dir] = await Promise.all([listaPagos(), seguro(directorio)]);
+      return res.status(200).json({ pagos: pagosVista(l, dir) });
+    }
+    if (q.que === "cliente") {
+      const email = String(q.email || "").trim().toLowerCase();
+      if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
+      const uid = uidDeEmail(email), pf = prefijo(uid);
+      const [sv, l, dir, cup] = await Promise.all([seguro(async () => listaServicios(await cdn("GET", "/v1/services"))), listaPagos(), seguro(directorio), seguro(() => cuponDe(uid))]);
+      return res.status(200).json({
+        email, prefijo: pf, registrado: !!(dir && dir[pf]), visto: dir && dir[pf] ? dir[pf].visto : null,
+        servicios: Array.isArray(sv) ? sv.filter((s) => esMio(uid, s)) : { error: sv.error },
+        cupon: cup && !cup.error ? cup.cupon : null,
+        pagos: pagosVista(l.filter((p) => p.uid === uid), dir),
+      });
+    }
     if (q.que === "cupones") { await cargarPrecios({ forzar: true }); return res.status(200).json({ ...(await listaAdmin()), moneda: MONEDA, normal: { ars: precioCdn(), usd: precioUsd() } }); }
     if (q.que === "precios") {
       const c = await cargarPrecios({ forzar: true });

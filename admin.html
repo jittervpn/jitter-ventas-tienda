@@ -216,6 +216,7 @@ const IC={
   gift:'<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
   tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   ticket:'<path d="M3 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M9 9h.01M15 15h.01M15.5 8.5l-7 7"/>',
 };
 const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+IC[k]+'</svg>';
@@ -223,6 +224,7 @@ const svg=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
 let actual='resumen';
 const SECCIONES=[
   {id:'resumen',t:'Resumen',ic:'home',render:resumen},
+  {id:'pagos',t:'Pagos y entregas',ic:'card',render:pagos},
   {id:'servicios',t:'Servicios y tráfico',ic:'cloud',render:servicios},
   {id:'precios',t:'Precios',ic:'tag',render:precios},
   {id:'cupones',t:'Cupones',ic:'ticket',render:cupones},
@@ -273,6 +275,48 @@ const caja=(cls,t)=>'<div class="msg '+cls+'">'+esc(t)+'</div>';
 async function revisar(d){ if(d.status===401){ salir(); return false; } if(d.status===403){ $('#deniedT').textContent=d.error||'Esta cuenta no es de administrador.'; show('denied'); return false; } return true; }
 const post=(url,body)=>api(url,{method:'POST',body:JSON.stringify(body)}).catch(()=>({error:'Sin conexión.'}));
 
+// ---- Pagos y entregas: cada pago aprobado y si su CDN se creó ----
+const EP={entregado:['Entregado',''],pendiente:['Pendiente','w'],revisar:['Revisar','r'],fallido:['Falló','r'],devuelto:['Devuelto','o']};
+const MET={mp:'Mercado Pago',paypal:'PayPal'};
+function filaPago(p){ const [t,c]=EP[p.estado]||[p.estado,'o'];
+  const precio=p.moneda==='USD'?usd(p.monto):(esc(p.moneda||'')+' '+num(p.monto));
+  return '<div class="it"><div style="min-width:0"><div class="e" style="color:var(--ink)">'+esc(p.email||('Cliente '+(p.prefijo||'?')))+'</div><div class="e">'+esc(p.pedido)+'</div>'+(p.error&&p.estado!=='entregado'?'<div class="e" style="color:var(--err)">'+esc(p.error)+'</div>':'')+'</div>'+
+    '<div class="m"><div><span class="pill '+c+'">'+t+'</span>'+(p.manual?' <span class="pill o">Manual</span>':'')+'</div><span>'+esc(MET[p.metodo]||p.metodo)+' · '+precio+(p.cupon?' (cupón)':'')+'</span><span>'+fecha(p.creado)+(p.intentos>1?' · '+p.intentos+' intentos':'')+'</span></div>'+
+    '<div>'+(['pendiente','revisar','fallido'].includes(p.estado)?'<button class="btn sm" type="button" data-ent="'+esc(p.id)+'">Entregar ahora</button>':'')+'</div></div>'; }
+function botonesEntrega(cont,recargar){ cont.querySelectorAll('[data-ent]').forEach(b=>b.onclick=async()=>{ if(!confirm('¿Crear o renovar ahora el CDN de este pago? Gasta créditos del CDN.')) return;
+  b.disabled=true; b.textContent='Entregando…'; const j=await post('/api/admin',{accion:'pago_entregar',id:b.dataset.ent});
+  if(!j.ok){ b.disabled=false; b.textContent='Entregar ahora'; return alert(j.error||'No se pudo entregar.'); } b.textContent='Entregado ✓'; setTimeout(recargar,1500); }); }
+async function pagos(main){
+  main.innerHTML=cabecera('Pagos y entregas','Cada pago aprobado y si su CDN se creó. Si un cliente pagó y no ve su servicio, búscalo aquí.','<button class="ghost" id="rec" type="button">Actualizar</button>')+
+    '<div class="card"><h2>Buscar un cliente</h2><p class="sub">Escribe su correo: verás sus servicios, su cupón y sus pagos, y podrás crearle el CDN sin cobro.</p><div class="row-act" style="margin-top:12px"><input class="inp" id="pe" type="email" placeholder="cliente@gmail.com" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1;min-width:200px"><button class="btn" id="pbus" type="button">Buscar</button></div><div id="pcli"></div></div>'+
+    '<div class="card"><h2>Últimos pagos</h2><div class="list" id="plst"><div class="hint">Cargando…</div></div></div>';
+  $('#rec').onclick=()=>pagos(main);
+  const buscar=async()=>{ const email=$('#pe').value.trim().toLowerCase(); const out=$('#pcli'); if(!email) return out.innerHTML=caja('err','Escribe el correo del cliente.');
+    out.innerHTML='<div class="hint">Buscando…</div>'; const d=await api('/api/admin?que=cliente&email='+encodeURIComponent(email)).catch(()=>({error:'Sin conexión.'}));
+    if(!(await revisar(d))) return; if(d.error) return out.innerHTML=caja('err',d.error);
+    const sv=Array.isArray(d.servicios)?d.servicios:[]; const k=d.cupon;
+    out.innerHTML='<p class="hint">Prefijo de sus rutas: <code>/'+esc(d.prefijo)+'</code> · '+(d.registrado?'Entró a la web por última vez el '+fecha(d.visto):'Todavía no entró a la web con este correo (o lo hizo antes de existir el registro).')+(k?' · Cupón: <b>'+esc(k.estado)+'</b> ('+esc(num(k.ars))+' / '+usd(k.usd)+')':'')+'</p>'+
+      '<h2 style="margin-top:14px">Servicios ('+sv.length+')</h2><div class="list">'+(d.servicios&&d.servicios.error?caja('err','La API del CDN no respondió: '+d.servicios.error):sv.length?sv.map(s=>'<div class="it"><div class="p">'+esc(s.path)+'</div><div class="m"><span>Vence '+fecha(s.expira)+'</span><span>Origen: '+esc(s.origin||'—')+'</span></div><div></div></div>').join(''):'<div class="hint">No tiene ningún servicio CDN.</div>')+'</div>'+
+      '<h2 style="margin-top:14px">Pagos ('+d.pagos.length+')</h2><div class="list" id="ppag">'+(d.pagos.length?d.pagos.map(filaPago).join(''):'<div class="hint">No hay pagos registrados de este cliente (el registro empezó con esta versión; los pagos anteriores míralos en Mercado Pago o PayPal).</div>')+'</div>'+
+      '<h2 style="margin-top:14px">Crearle el CDN sin cobro</h2><p class="sub">Si ya te pagó y su servicio no existe. Pídele el origen y el nombre que eligió.</p>'+
+      '<div class="grid2"><div class="fld"><label for="po">Origen</label><input class="inp" id="po" placeholder="su-servidor.com o 203.0.113.10" autocapitalize="none" spellcheck="false"></div><div class="fld"><label for="pr">Nombre de la ruta</label><input class="inp" id="pr" placeholder="miservidor" autocapitalize="none" spellcheck="false"></div></div>'+
+      '<div class="row-act"><button class="btn" id="pcr" type="button">Crear CDN para '+esc(email)+'</button></div><div id="pcm"></div>';
+    botonesEntrega(out,buscar);
+    $('#pcr').onclick=async()=>{ const origen=$('#po').value.trim().toLowerCase(), ruta=$('#pr').value.trim().toLowerCase();
+      if(!origen||!/^[a-z0-9]{2,20}$/.test(ruta)) return $('#pcm').innerHTML=caja('err','Revisa el origen y el nombre (2 a 20 letras minúsculas o números).');
+      if(!confirm('¿Crear sin cobro /'+d.prefijo+ruta+' → '+origen+' para '+email+'?')) return;
+      const b=$('#pcr'); b.disabled=true; const j=await post('/api/admin',{accion:'cliente_crear',email,origen,ruta}); b.disabled=false;
+      $('#pcm').innerHTML=j.ok?caja('ok','Servicio '+j.path+' en creación. El cliente lo verá en su sección CDN en unos segundos.'):caja('err',j.error||'No se pudo crear.'); if(j.ok) setTimeout(buscar,4000); };
+  };
+  $('#pbus').onclick=buscar; $('#pe').onkeydown=e=>{ if(e.key==='Enter') buscar(); };
+  const d=await api('/api/admin?que=pagos').catch(()=>({error:'Sin conexión.'}));
+  if(!(await revisar(d))) return;
+  const lst=$('#plst'); if(d.error) return lst.innerHTML=caja('err',d.error);
+  const L=d.pagos||[], mal=L.filter(p=>['pendiente','revisar','fallido'].includes(p.estado));
+  lst.innerHTML=(mal.length?caja('err',mal.length+' pago'+(mal.length>1?'s':'')+' sin CDN entregado. Pulsa «Entregar ahora» en cada uno.'):'')+(L.length?L.slice(0,150).map(filaPago).join(''):'<div class="empty"><b>Aún no hay pagos registrados</b>Desde esta versión cada pago aprobado aparece aquí con el estado de su CDN.</div>');
+  botonesEntrega(lst,()=>pagos(main));
+}
+
 // ---- Servicios y tráfico (todos los clientes) ----
 async function servicios(main){
   main.innerHTML=cabecera('Servicios y tráfico','Todos los servicios CDN de tus clientes, del que vence antes al último.','<button class="ghost" id="rec" type="button">Actualizar</button>')+
@@ -303,7 +347,7 @@ async function precios(main){
   if(!(await revisar(d))) return;
   const pc=$('#pc'); if(d.error) return pc.innerHTML=caja('err',d.error);
   const cp=d.campana, cv=cp&&cp.activa&&cp.hasta>Date.now();
-  pc.innerHTML='<h2>Precio normal · CDN CloudFront 30 días</h2><p class="sub">El cambio se aplica en segundos para compras y renovaciones nuevas. Los pagos que ya estaban en curso con el precio anterior se aceptan durante 48 horas.</p>'+
+  pc.innerHTML='<h2>Precio normal · CDN CloudFront 30 días</h2><p class="sub">El cambio se aplica en segundos para compras y renovaciones nuevas. Los pagos que ya estaban en curso con el precio anterior se aceptan durante 7 días.</p>'+
     '<div class="grid2"><div class="fld"><label for="pa">Tarjeta y Mercado Pago (normal)</label><div class="pre"><b>'+esc(d.moneda)+'</b><input id="pa" inputmode="numeric" value="'+esc(d.ars)+'"></div></div>'+
     '<div class="fld"><label for="pu">PayPal (normal)'+(d.paypal?'':' · desactivado')+'</label><div class="pre"><b>USD</b><input id="pu" inputmode="decimal" value="'+esc(d.usd)+'"></div></div></div>'+
     (cv?'<p class="hint">Con cupón (sección Cupones): <b>'+esc(d.moneda)+' '+num(cp.ars)+'</b> y <b>'+usd(cp.usd)+'</b> hasta el '+new Date(cp.hasta-1000).toLocaleDateString('es-AR')+'.'+((cp.ars>=d.ars||cp.usd>=d.usd)?' <span style="color:var(--err)">⚠ El precio con cupón no es menor que el normal: el cupón no descuenta.</span>':'')+'</p>':'')+

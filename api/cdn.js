@@ -9,6 +9,8 @@ import { esAdmin } from "../lib/admin.js";
 import { traficoDe } from "../lib/trafico.js";
 import { cuponDe, precioPara, reclamar } from "../lib/cupones.js";
 import { limit } from "../lib/ratelimit.js";
+import { pendientes } from "../lib/pagos.js";
+import { reintentar } from "../lib/entrega.js";
 import { requireUser } from "../lib/auth.js";
 import { CATALOGO, MONEDA, PLAN_CDN, cargarPrecios } from "../lib/precios.js";
 import { registro, mapPrueba, poolEstado, vencerPruebas, miPrueba, esDePruebas, REPOSO, DURACION_MS, NOMBRE_RESERVADO } from "../lib/pruebas.js";
@@ -42,6 +44,8 @@ export default async function handler(req, res) {
         return res.json({ estado: String(pick(o, "status", "state") || "").toLowerCase(), error: err ? mensaje(String(pick(typeof err === "object" ? err : { code: err }, "code") || err).toUpperCase()) : undefined });
       }
       await vencerPruebas();
+      // ¿Pagó y su servicio quedó sin crear (p. ej. la API del CDN no respondió)? Se reintenta al abrir el panel.
+      try { for (const p of (await pendientes(u.uid)).slice(0, 3)) await reintentar(p); } catch (e) { console.error("cdn: reintento de entrega", e.message); }
       const todos = listaServicios(await cdn("GET", "/v1/services"));
       const mios = todos.filter((s) => esMio(u.uid, s)).map((s) => (esDePruebas(s) ? { ...s, dePruebas: true } : s));
       await Promise.all(mios.map(async (s) => { s.trafico = await traficoDe(s.id, s.trafico).catch(() => null); }));
