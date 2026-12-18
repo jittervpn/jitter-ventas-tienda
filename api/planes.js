@@ -6,6 +6,7 @@ import { cors } from "../lib/cors.js";
 import { limit } from "../lib/ratelimit.js";
 import { checkEnv, clean, listActive, getTotal } from "../lib/cf.js";
 import { ppActivo, ppClientId, ppPrecio, PP_MONEDA } from "../lib/paypal.js";
+import { planesPublicos } from "../lib/script.js";
 
 // Contador de subdominios (antes /api/stats; vercel.json reenvía /api/stats aquí con ?que=stats).
 async function stats(req, res) {
@@ -36,5 +37,6 @@ export default async function handler(req, res) {
     paypal: ppActivo() ? { clientId: ppClientId(), precio: ppPrecio(), moneda: PP_MONEDA } : null,
     cupon: await campanaPublica(), // aviso «Reclama tu cupón» (o null)
     cdn: await contadorCdn(), // { clientes, activos } o null si la API no responde
+    script: await planesPublicos().catch(() => []), // planes de keys del Jitterx Script [{id, dias, ars, usd}]
   });
 }

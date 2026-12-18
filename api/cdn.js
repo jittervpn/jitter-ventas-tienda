@@ -11,6 +11,7 @@ import { cuponDe, precioPara, reclamar } from "../lib/cupones.js";
 import { limit } from "../lib/ratelimit.js";
 import { pendientes } from "../lib/pagos.js";
 import { reintentar } from "../lib/entrega.js";
+import { keysDe, estadoKeys } from "../lib/script.js";
 import { requireUser } from "../lib/auth.js";
 import { CATALOGO, MONEDA, PLAN_CDN, cargarPrecios } from "../lib/precios.js";
 import { registro, mapPrueba, poolEstado, vencerPruebas, miPrueba, esDePruebas, REPOSO, DURACION_MS, NOMBRE_RESERVADO } from "../lib/pruebas.js";
@@ -42,6 +43,14 @@ export default async function handler(req, res) {
         const o = j.operation || j;
         const err = pick(o, "error", "error_code");
         return res.json({ estado: String(pick(o, "status", "state") || "").toLowerCase(), error: err ? mensaje(String(pick(typeof err === "object" ? err : { code: err }, "code") || err).toUpperCase()) : undefined });
+      }
+      if (req.query && req.query.que === "script") {
+        // Mis keys del Jitterx Script (+ reintento de entregas pendientes de este cliente)
+        try { for (const p of (await pendientes(u.uid)).slice(0, 3)) await reintentar(p); } catch (e) { console.error("script: reintento", e.message); }
+        const ks = await keysDe(u.uid);
+        const est = await estadoKeys(ks.map((k) => k.key));
+        const pend = (await pendientes(u.uid).catch(() => [])).filter((p) => String(p.ref).split(":")[1] === "scr").length;
+        return res.json({ keys: ks.map((k) => ({ key: k.key, dias: k.dias, creado: k.creado, regalo: !!k.regalo, estado: est[k.key] || null })), pendientes: pend });
       }
       await vencerPruebas();
       // ¿Pagó y su servicio quedó sin crear (p. ej. la API del CDN no respondió)? Se reintenta al abrir el panel.

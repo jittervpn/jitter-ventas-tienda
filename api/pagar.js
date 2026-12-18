@@ -1,10 +1,11 @@
-// POST /api/pagar {cdn:{origen,ruta}|{renovar:id}, formData, key} -> cobra con el token de tarjeta del Brick y entrega el CDN.
+// POST /api/pagar {cdn:{origen,ruta}|{renovar:id} | script:{plan}, formData, key} -> cobra con el token de tarjeta del Brick y entrega el CDN.
 import { randomUUID } from "node:crypto";
 import { requireUser } from "../lib/auth.js";
 import { limit } from "../lib/ratelimit.js";
 import { clean } from "../lib/cf.js";
 import { CATALOGO, PLAN_CDN } from "../lib/precios.js";
 import { prepararCdn } from "../lib/cdnventa.js";
+import { prepararScript } from "../lib/script.js";
 import { precioPara } from "../lib/cupones.js";
 import { mensaje, estadoHttp } from "../lib/cdn.js";
 import { entregar } from "../lib/entrega.js";
@@ -31,11 +32,17 @@ export default async function handler(req, res) {
     const fd = b.formData || {};
     if (!fd.token || !fd.payment_method_id) return res.status(400).json({ error: "Datos de tarjeta incompletos." });
     const item = CATALOGO.find((c) => c.id === PLAN_CDN);
-    let ped;
-    try { ped = await prepararCdn(user, b.cdn); }
-    catch (e) { const c = e.codigo || "INTERNAL_ERROR"; return res.status(estadoHttp(c)).json({ error: mensaje(c), codigo: c }); }
-    if (ped.error) return res.status(ped.status).json({ error: ped.error, codigo: ped.codigo });
-    const pr = await precioPara(user.uid); // con cupón activo, el precio con descuento
+    let ped, pr;
+    if (b.script) {
+      ped = await prepararScript(user, b.script);
+      if (ped.error) return res.status(ped.status).json({ error: ped.error });
+      pr = { ars: ped.ars, cupon: false };
+    } else {
+      try { ped = await prepararCdn(user, b.cdn); }
+      catch (e) { const c = e.codigo || "INTERNAL_ERROR"; return res.status(estadoHttp(c)).json({ error: mensaje(c), codigo: c }); }
+      if (ped.error) return res.status(ped.status).json({ error: ped.error, codigo: ped.codigo });
+      pr = await precioPara(user.uid); // con cupón activo, el precio con descuento
+    }
 
     const key = /^[\w-]{8,64}$/.test(String(b.key || "")) ? b.key : randomUUID();
     const r = await fetch("https://api.mercadopago.com/v1/payments", {
@@ -58,7 +65,7 @@ export default async function handler(req, res) {
     if (pay.status === "approved") {
       let e = { ok: false };
       try { e = await entregar(pay); } catch (err) { console.error("MP entrega falló", pay.id, err.message); }
-      return res.status(200).json({ status: "approved", entregada: !!e.ok, op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
+      return res.status(200).json({ status: "approved", entregada: !!e.ok, tipo: b.script ? "script" : "cdn", op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
     }
     return res.status(200).json({ status: pay.status, detalle: pay.status_detail });
   } catch (e) {
