@@ -216,6 +216,7 @@ const IC={
   gift:'<path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/>',
   tag:'<path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/>',
   plus:'<path d="M12 5v14M5 12h14"/>',
+  term:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/>',
   card:'<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>',
   ticket:'<path d="M3 9a3 3 0 0 0 0 6v3a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-3a3 3 0 0 0 0-6V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M9 9h.01M15 15h.01M15.5 8.5l-7 7"/>',
 };
@@ -226,6 +227,7 @@ const SECCIONES=[
   {id:'resumen',t:'Resumen',ic:'home',render:resumen},
   {id:'pagos',t:'Pagos y entregas',ic:'card',render:pagos},
   {id:'servicios',t:'Servicios y tráfico',ic:'cloud',render:servicios},
+  {id:'script',t:'Script VPS',ic:'term',render:scriptAdm},
   {id:'precios',t:'Precios',ic:'tag',render:precios},
   {id:'cupones',t:'Cupones',ic:'ticket',render:cupones},
   {id:'pruebas',t:'Pruebas de 1 hora',ic:'gift',render:pruebas},
@@ -292,7 +294,7 @@ function filasMp(mp){
   if(mp.error) return caja('err','No se pudo consultar Mercado Pago: '+mp.error);
   if(!mp.length) return '<div class="hint">No hay pagos de este cliente en Mercado Pago en los últimos 45 días.</div>';
   return mp.map(p=>{ const [t,c]=EMP[p.estado]||[p.estado,'o']; const q=p.pedido;
-    const ped=!q?'Pedido desconocido':q.tipo==='nuevo'?'Nuevo: '+q.path+' → '+q.origen:'Renovación de '+q.servicio;
+    const ped=!q?'Pedido desconocido':q.tipo==='script'?'Key del script · '+q.dias+' días':q.tipo==='nuevo'?'Nuevo: '+q.path+' → '+q.origen:'Renovación de '+q.servicio;
     const ok=p.estado==='approved'&&!p.devuelto;
     return '<div class="it"><div style="min-width:0"><div class="e" style="color:var(--ink)">Operación '+esc(p.id)+'</div><div class="e">'+esc(ped)+'</div></div>'+
       '<div class="m"><div><span class="pill '+c+'">'+t+'</span>'+(ok?(p.existe?' <span class="pill">CDN creado</span>':' <span class="pill r">Sin CDN</span>'):'')+'</div><span>'+esc(p.moneda)+' '+num(p.monto)+' · '+fecha(p.fecha)+'</span>'+(p.devuelto?'<span>Devuelto: '+num(p.devuelto)+'</span>':'')+'</div>'+
@@ -309,6 +311,7 @@ async function pagos(main){
     const sv=Array.isArray(d.servicios)?d.servicios:[]; const k=d.cupon;
     out.innerHTML='<p class="hint">Prefijo de sus rutas: <code>/'+esc(d.prefijo)+'</code> · '+(d.registrado?'Entró a la web por última vez el '+fecha(d.visto):'Todavía no entró a la web con este correo (o lo hizo antes de existir el registro).')+(k?' · Cupón: <b>'+esc(k.estado)+'</b> ('+esc(num(k.ars))+' / '+usd(k.usd)+')':'')+'</p>'+
       '<h2 style="margin-top:14px">Servicios ('+sv.length+')</h2><div class="list">'+(d.servicios&&d.servicios.error?caja('err','La API del CDN no respondió: '+d.servicios.error):sv.length?sv.map(s=>'<div class="it"><div class="p">'+esc(s.path)+'</div><div class="m"><span>Vence '+fecha(s.expira)+'</span><span>Origen: '+esc(s.origin||'—')+'</span></div><div></div></div>').join(''):'<div class="hint">No tiene ningún servicio CDN.</div>')+'</div>'+
+      (d.keys&&d.keys.length?'<h2 style="margin-top:14px">Keys del script ('+d.keys.length+')</h2><div class="list">'+d.keys.map(k=>'<div class="it"><div class="p">'+esc(k.key)+'</div><div class="m"><span>'+k.dias+' días'+(k.regalo?' · regalo':'')+'</span><span>'+fecha(k.creado)+'</span></div><div></div></div>').join('')+'</div>':'')+
       '<h2 style="margin-top:14px">En Mercado Pago (últimos 45 días)</h2><div class="list" id="pmp">'+filasMp(d.mp)+'</div>'+
       '<h2 style="margin-top:14px">Pagos registrados ('+d.pagos.length+')</h2><div class="list" id="ppag">'+(d.pagos.length?d.pagos.map(filaPago).join(''):'<div class="hint">No hay pagos registrados de este cliente (el registro empezó con esta versión; los pagos anteriores míralos en Mercado Pago o PayPal).</div>')+'</div>'+
       '<h2 style="margin-top:14px">Crearle el CDN sin cobro</h2><p class="sub">Si ya te pagó y su servicio no existe. Pídele el origen y el nombre que eligió.</p>'+
@@ -334,6 +337,46 @@ async function pagos(main){
   const L=d.pagos||[], mal=L.filter(p=>['pendiente','revisar','fallido'].includes(p.estado));
   lst.innerHTML=(mal.length?caja('err',mal.length+' pago'+(mal.length>1?'s':'')+' sin CDN entregado. Pulsa «Entregar ahora» en cada uno.'):'')+(L.length?L.slice(0,150).map(filaPago).join(''):'<div class="empty"><b>Aún no hay pagos registrados</b>Desde esta versión cada pago aprobado aparece aquí con el estado de su CDN.</div>');
   botonesEntrega(lst,()=>pagos(main));
+}
+
+// ---- Script VPS: planes (días y precio), conexión con el bot y keys vendidas ----
+async function scriptAdm(main){
+  main.innerHTML=cabecera('Script VPS','Planes de keys del Jitterx Script que se venden en la web.','<button class="ghost" id="rec" type="button">Actualizar</button>')+'<div id="sc"><div class="hint">Cargando…</div></div>';
+  $('#rec').onclick=()=>scriptAdm(main);
+  const d=await api('/api/admin?que=script').catch(()=>({error:'Sin conexión.'}));
+  if(!(await revisar(d))) return;
+  const sc=$('#sc'); if(d.error) return sc.innerHTML=caja('err',d.error);
+  const m=d.moneda||'ARS';
+  const botTxt=d.bot.ok?caja('ok','Conectado con el servidor de keys ('+d.bot.url+'). Las keys se entregan solas al aprobarse el pago.'):caja('err','La web todavía no puede generar keys: '+String(d.bot.error||'sin conexión').replace(/\.$/,'')+'. Mientras tanto la venta queda cerrada. Mira los pasos en el PR del bot.');
+  const filaPlan=(p,i)=>'<div class="card" style="padding:14px;margin:10px 0 0" data-i="'+i+'"><div class="grid2" style="margin-top:0;grid-template-columns:repeat(auto-fit,minmax(150px,1fr))">'+
+    '<div class="fld"><label>Días</label><input class="inp sd" inputmode="numeric" value="'+esc(p.dias)+'"></div>'+
+    '<div class="fld"><label>Precio tarjeta / Mercado Pago</label><div class="pre"><b>'+esc(m)+'</b><input class="sa" inputmode="numeric" value="'+esc(p.ars)+'"></div></div>'+
+    '<div class="fld"><label>Precio PayPal'+(d.paypal?'':' (PayPal desactivado)')+'</label><div class="pre"><b>USD</b><input class="su" inputmode="decimal" placeholder="vacío = sin PayPal" value="'+esc(p.usd??'')+'"></div></div></div>'+
+    '<div class="row-act"><label class="sw"><input type="checkbox" class="sx"'+(p.activo?' checked':'')+'> A la venta</label><button class="btn sm alt sdel" type="button">Quitar plan</button></div><input type="hidden" class="sid" value="'+esc(p.id)+'"></div>';
+  let planes=d.planes.slice();
+  const ks=d.keys||[];
+  sc.innerHTML='<div class="card"><h2>Conexión con el bot</h2>'+botTxt+'</div>'+
+    '<div class="card"><h2>Planes y precios</h2><p class="sub">Cambia los días y el precio de cada plan. Se aplica en segundos en la web; los pagos en curso con el precio anterior se aceptan 7 días.</p><div id="spl"></div>'+
+      '<div class="row-act"><button class="btn alt" id="sadd" type="button">+ Añadir plan</button><button class="btn" id="sgu" type="button">Guardar planes</button><span class="hint" style="margin:0">'+(d.actualizado?'Último cambio: '+fecha(d.actualizado)+(d.por?' por '+esc(d.por):''):'Precios iniciales: 30 días $2.000 · 80 días $4.000 · 1 año $7.000')+'</span></div><div id="smsg"></div></div>'+
+    '<div class="card"><h2>Regalar una key</h2><p class="sub">Genera una key sin cobro y se la enviamos por correo. Aparece en su sección «Script VPS».</p><div class="row-act" style="margin-top:12px"><input class="inp" id="rge" type="email" placeholder="cliente@gmail.com" autocomplete="off" autocapitalize="none" spellcheck="false" style="flex:1;min-width:200px"><input class="inp" id="rgd" inputmode="numeric" placeholder="días" style="width:90px"><button class="btn" id="rgb" type="button">Regalar</button></div><div id="rgm"></div></div>'+
+    '<div class="card"><h2>Keys vendidas ('+ks.length+')</h2><input class="inp search" id="sq" placeholder="Buscar por correo o key" autocomplete="off" autocapitalize="none" spellcheck="false"><div class="list" id="skl"></div></div>';
+  const pintarPlanes=()=>{ $('#spl').innerHTML=planes.map(filaPlan).join(''); $('#spl').querySelectorAll('.sdel').forEach(b=>b.onclick=()=>{ leerPlanes(); planes.splice(Number(b.closest('[data-i]').dataset.i),1); pintarPlanes(); }); };
+  const leerPlanes=()=>{ planes=[...$('#spl').querySelectorAll('[data-i]')].map(c=>({id:c.querySelector('.sid').value,dias:Number(c.querySelector('.sd').value),ars:Number(String(c.querySelector('.sa').value).replace(/[.\s]/g,'')),usd:c.querySelector('.su').value.trim()?Number(c.querySelector('.su').value.replace(',','.')):null,activo:c.querySelector('.sx').checked})); return planes; };
+  pintarPlanes();
+  $('#sadd').onclick=()=>{ leerPlanes(); if(planes.length>=8) return; planes.push({id:'',dias:'',ars:'',usd:null,activo:true}); pintarPlanes(); };
+  $('#sgu').onclick=async()=>{ const l=leerPlanes(); if(!l.length) return $('#smsg').innerHTML=caja('err','Deja al menos un plan.');
+    if(l.some(p=>!(p.dias>=1)||!(p.ars>0))) return $('#smsg').innerHTML=caja('err','Revisa los días y precios de cada plan.');
+    const b=$('#sgu'); b.disabled=true; const j=await post('/api/admin',{accion:'script_planes',planes:l}); b.disabled=false;
+    if(!j.ok) return $('#smsg').innerHTML=caja('err',j.error||'No se pudo guardar.');
+    planes=j.planes; pintarPlanes(); $('#smsg').innerHTML=caja('ok','Planes guardados. Ya se ven en la web.'); };
+  $('#rgb').onclick=async()=>{ const email=$('#rge').value.trim().toLowerCase(), dias=Number($('#rgd').value);
+    if(!email||!(dias>=1)) return $('#rgm').innerHTML=caja('err','Escribe el correo y los días.');
+    if(!confirm('¿Regalar una key de '+dias+' días a '+email+'?')) return;
+    const b=$('#rgb'); b.disabled=true; const j=await post('/api/admin',{accion:'script_regalar',email,dias}); b.disabled=false;
+    $('#rgm').innerHTML=j.ok?caja('ok','Key '+j.key+' creada para '+email+(j.avisado?'. Le enviamos un correo.':'. (No se pudo enviar el correo: pásasela tú.)')):caja('err',j.error||'No se pudo crear.'); };
+  const pintarKeys=f=>{ const l=ks.filter(k=>!f||[k.email,k.key].some(x=>String(x||'').toLowerCase().includes(f)));
+    $('#skl').innerHTML=l.length?l.map(k=>'<div class="it"><div style="min-width:0"><div class="p">'+esc(k.key)+'</div><div class="e">'+esc(k.email||'—')+'</div></div><div class="m"><div><span class="pill'+(k.regalo?' o':'')+'">'+(k.regalo?'Regalo':'Venta')+'</span></div><span>'+k.dias+' días · '+fecha(k.creado)+'</span></div><div></div></div>').join(''):'<div class="empty"><b>'+(f?'Sin resultados':'Aún no se vendieron keys')+'</b>'+(f?'Prueba con otra búsqueda.':'Cuando alguien compre una key en la web aparecerá aquí.')+'</div>'; };
+  pintarKeys(''); $('#sq').oninput=e=>pintarKeys(e.target.value.trim().toLowerCase());
 }
 
 // ---- Servicios y tráfico (todos los clientes) ----

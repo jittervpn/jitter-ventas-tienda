@@ -27,10 +27,10 @@ export default async function handler(req, res) {
     const pay = await r.json().catch(() => ({}));
     if (!r.ok) return res.status(404).json({ error: "No se encontró ese pago." });
     if (String(pay.external_reference || "").split(":")[0] !== user.uid) return res.status(403).json({ error: "Ese pago no es de tu cuenta." });
-    if (pay.status !== "approved") return res.status(200).json({ status: pay.status, entregada: false });
+    if (pay.status !== "approved") return res.status(200).json({ status: pay.status, entregada: false, tipo: String(pay.external_reference).split(":")[1] === "scr" ? "script" : "cdn" });
 
     const e = await entregar(pay);
-    return res.status(200).json({ status: "approved", entregada: !!e.ok, op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
+    return res.status(200).json({ status: "approved", entregada: !!e.ok, tipo: String(pay.external_reference).split(":")[1] === "scr" ? "script" : "cdn", op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
   } catch (e) {
     console.error("api/confirmar error:", e.message);
     return res.status(502).json({ error: "No se pudo confirmar el pago." });

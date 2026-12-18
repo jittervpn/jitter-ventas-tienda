@@ -10,6 +10,8 @@
 //   POST {accion:"pago_entregar", id}  -> reintenta (o fuerza, si está en «revisar») la entrega de un pago
 //   POST {accion:"mp_entregar", id}   -> consulta ese pago en Mercado Pago y crea/renueva su CDN (idempotente)
 //   POST {accion:"cliente_crear", email, origen, ruta} -> crea SIN cobro un CDN en la cuenta de un cliente
+//   GET  ?que=script                   -> planes de keys del script, estado del bot y keys vendidas
+//   POST {accion:"script_planes", planes:[{id,dias,ars,usd,activo}]} · {accion:"script_regalar", email, dias}
 // Las pruebas de 1 hora y crear sin cobro siguen en /api/cdn (ya restringidas al admin).
 // Cada sección nueva del admin se añade aquí para no gastar funciones del plan (máximo 12).
 import { cors } from "../lib/cors.js";
@@ -22,6 +24,8 @@ import { uidDeEmail } from "../lib/auth.js";
 import { lista as listaPagos, anotar } from "../lib/pagos.js";
 import { reintentar, entregar } from "../lib/entrega.js";
 import { mpPago, mpPagosDe, vistaMp } from "../lib/mp.js";
+import { cargarScript, guardarPlanes, probarBot, todasLasKeys, keysDe, entregarScript } from "../lib/script.js";
+import { enviarKeyScript } from "../lib/correo.js";
 import { registro, mapPrueba, esDePruebas } from "../lib/pruebas.js";
 import { contadorCdn } from "../lib/contador.js";
 import { traficoDe, diagnostico } from "../lib/trafico.js";
@@ -38,9 +42,9 @@ const EMAIL_RE = /^[^\s@"<>(),;:\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$/i;
 function pagosVista(l, dir) {
   return [...l].reverse().map((p) => {
     const pf = p.uid ? prefijo(p.uid) : null;
-    const [, , tipo, a, b] = String(p.ref || "").split(":");
+    const [, plan, tipo, a, b] = String(p.ref || "").split(":");
     return { id: p.id, metodo: p.metodo, estado: p.estado, monto: p.monto, moneda: p.moneda, cupon: !!p.cupon, error: p.error || null, creado: p.creado, actualizado: p.actualizado, intentos: p.intentos || 0, manual: !!p.manual,
-      email: (pf && dir && dir[pf] && dir[pf].email) || p.email || null, prefijo: pf, pedido: tipo === "r" ? "Renovación de " + a : tipo === "n" ? "Nuevo: /" + pf + b + " → " + a : "—" };
+      email: (pf && dir && dir[pf] && dir[pf].email) || p.email || null, prefijo: pf, pedido: plan === "scr" ? "Key del script · " + a + " días" : tipo === "r" ? "Renovación de " + a : tipo === "n" ? "Nuevo: /" + pf + b + " → " + a : "—" };
   });
 }
 
@@ -100,6 +104,23 @@ export default async function handler(req, res) {
         console.log("admin: entrega del pago MP", id, "por", u.email, "->", r.ok ? "ok" : r.error);
         return res.status(r.ok ? 200 : 502).json(r.ok ? { ok: true, op: r.op || null } : { error: r.error || "No se pudo crear el servicio.", devuelto: !!r.devuelto });
       }
+      if (b.accion === "script_planes") {
+        const c = await guardarPlanes(b.planes, u.email);
+        console.log("admin: planes del script cambiados por", u.email);
+        return res.status(200).json({ ok: true, planes: c.planes });
+      }
+      if (b.accion === "script_regalar") {
+        const email = String(b.email || "").trim().toLowerCase(), dias = Math.round(Number(b.dias));
+        if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
+        if (!(dias >= 1 && dias <= 3650)) return res.status(400).json({ error: "Días inválidos (1 a 3650)." });
+        const uid = uidDeEmail(email);
+        const r = await entregarScript({ id: "adm-" + Date.now().toString(36) + crypto.randomBytes(3).toString("hex"), external_reference: `${uid}:scr:regalo:${dias}` }, { email, regalo: true });
+        if (!r.ok) return res.status(502).json({ error: r.error });
+        let avisado = false;
+        if (b.avisar !== false) { try { await enviarKeyScript(email, { key: r.key, dias }); avisado = true; } catch (e) { console.error("admin: correo de key", e.message); } }
+        console.log("admin: key de", dias, "días regalada a", email, "por", u.email);
+        return res.status(200).json({ ok: true, key: r.key, avisado });
+      }
       if (b.accion === "cliente_crear") {
         const email = String(b.email || "").trim().toLowerCase();
         if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
@@ -133,11 +154,17 @@ export default async function handler(req, res) {
         servicios: Array.isArray(sv) ? sv.filter((s) => esMio(uid, s)) : { error: sv.error },
         cupon: cup && !cup.error ? cup.cupon : null,
         pagos: pagosVista(l.filter((p) => p.uid === uid), dir),
+        keys: (await keysDe(uid).catch(() => [])).map((k) => ({ key: k.key, dias: k.dias, creado: k.creado, regalo: !!k.regalo })),
         mp: Array.isArray(mp) ? mp.map((p) => { const v = vistaMp(p); const rec = l.find((x) => x.id === "mp-" + v.id);
           if (v.pedido && v.pedido.tipo === "nuevo") v.pedido.path = "/" + pf + v.pedido.ruta;
-          const existe = v.pedido && Array.isArray(sv) && (v.pedido.tipo === "nuevo" ? sv.some((s) => s.path === v.pedido.path) : sv.some((s) => String(s.id) === v.pedido.servicio));
+          const existe = v.pedido && (v.pedido.tipo === "script" ? (rec && rec.estado === "entregado") : Array.isArray(sv) && (v.pedido.tipo === "nuevo" ? sv.some((s) => s.path === v.pedido.path) : sv.some((s) => String(s.id) === v.pedido.servicio)));
           return { ...v, registro: rec ? rec.estado : null, existe: !!existe }; }) : { error: mp.error },
       });
+    }
+    if (q.que === "script") {
+      const [c, bot, ks] = await Promise.all([cargarScript({ forzar: true }), probarBot(), todasLasKeys()]);
+      return res.status(200).json({ planes: c.planes, actualizado: c.actualizado, por: c.por, moneda: MONEDA, paypal: ppActivo(), bot,
+        keys: ks.slice(0, 200).map((k) => ({ key: k.key, email: k.email, dias: k.dias, creado: k.creado, regalo: !!k.regalo, orden: k.orden })) });
     }
     if (q.que === "cupones") { await cargarPrecios({ forzar: true }); return res.status(200).json({ ...(await listaAdmin()), moneda: MONEDA, normal: { ars: precioCdn(), usd: precioUsd() } }); }
     if (q.que === "precios") {
