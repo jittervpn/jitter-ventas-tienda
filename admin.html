@@ -38,7 +38,7 @@ svg { display: block; }
 .top { position: sticky; top: 0; z-index: 10; background: rgba(12,15,23,.82); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .top .in { max-width: 1200px; margin: 0 auto; padding: 12px var(--gutter); display: flex; align-items: center; gap: 12px; }
 .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: -.02em; color: var(--ink); text-decoration: none; }
-.logo .mk { width: 34px; height: 34px; border-radius: 10px; background: var(--grad); display: grid; place-items: center; }
+.logo .mk { flex: none; width: 38px; height: 38px; background: #0a0f1c url(/img/jx-avatar.webp) center / cover no-repeat; border-radius: 50%; box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 6px 18px -4px rgba(34, 211, 238, 0.55); }
 .logo .mk svg { width: 18px; height: 18px; color: #fff; }
 .logo small { display: block; font-size: .6875rem; font-weight: 600; color: var(--muted); letter-spacing: .04em; text-transform: uppercase; line-height: 1; margin-top: 2px; }
 .top .sp { flex: 1; }
@@ -134,7 +134,7 @@ pre.raw { margin: 12px 0 0; max-height: 420px; overflow: auto; padding: 14px; bo
 </head>
 <body>
 <header class="top"><div class="in">
-  <a class="logo" href="/admin"><span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span><span>Jitterx<small>Administración</small></span></a>
+  <a class="logo" href="/admin"><span class="mk" aria-hidden="true"></span><span>Jitterx<small>Administración</small></span></a>
   <span class="sp"></span>
   <span class="who" id="who" hidden></span>
   <a class="ghost" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg><span class="t">Ver la web</span></a>
