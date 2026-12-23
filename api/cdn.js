@@ -72,7 +72,7 @@ export default async function handler(req, res) {
       try { prueba = await miPrueba(u.email, todos); } catch (e) { console.error("pruebas:", e.message); }
       if (puedeCrear(u)) {
         try { const [pool, { pruebas: l = [] }] = await Promise.all([poolEstado(todos), registro({ accion: "lista" })]); pruebas = { pool, lista: l.slice(0, 60).map(mapPrueba), reposo: REPOSO() }; }
-        catch (e) { pruebas = { error: "No se pudo leer el registro de pruebas (¿conectaste el Blob store al proyecto?). " + e.message }; }
+        catch (e) { pruebas = { error: "No se pudo leer el registro de pruebas (¿está conectada la base de datos Neon?). " + e.message }; }
       }
       let cupon = null, mio = { ars: precio, usd: null, cupon: false };
       try { [cupon, mio] = await Promise.all([cuponDe(u.uid), precioPara(u.uid)]); } catch (e) { console.error("cupones:", e.message); }

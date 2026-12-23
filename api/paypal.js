@@ -2,7 +2,7 @@
 //   {accion:"crear", cdn:{origen,ruta}|{renovar:id}} -> valida el pedido y crea la orden de PayPal (USD). Devuelve {id}.
 //   {accion:"crear", script:{plan}}                 -> lo mismo para una key del Jitterx Script (si el plan tiene precio en USD).
 //   {accion:"capturar", id}                         -> cobra la orden aprobada y entrega el CDN. Se puede repetir sin cobrar dos veces.
-// El pedido se guarda en Blob ligado a la orden y a la cuenta: el navegador no puede cambiar qué se entrega ni el importe.
+// El pedido se guarda en la base de datos ligado a la orden y a la cuenta: el navegador no puede cambiar qué se entrega ni el importe.
 import { requireUser } from "../lib/auth.js";
 import { limit } from "../lib/ratelimit.js";
 import { cors } from "../lib/cors.js";
