@@ -21,7 +21,7 @@ import { esAdmin } from "../lib/admin.js";
 import crypto from "node:crypto";
 import { cdn, CAMPOS, listaServicios, mapService, mensaje, estadoHttp, operacionId, prefijo, esMio, rutaDe, limpiarSlug, SLUG_RE, origenValido } from "../lib/cdn.js";
 import { uidDeEmail } from "../lib/auth.js";
-import { lista as listaPagos, anotar } from "../lib/pagos.js";
+import { lista as listaPagos, pagosDe, pago as pagoPorId, anotar } from "../lib/pagos.js";
 import { reintentar, entregar } from "../lib/entrega.js";
 import { mpPago, mpPagosDe, vistaMp } from "../lib/mp.js";
 import { cargarScript, guardarPlanes, probarBot, todasLasKeys, keysDe, entregarScript } from "../lib/script.js";
@@ -87,7 +87,7 @@ export default async function handler(req, res) {
         return res.status(200).json({ ok: true, ...(await guardarCampana(b)) });
       }
       if (b.accion === "pago_entregar") {
-        const p = (await listaPagos()).find((x) => x.id === String(b.id || ""));
+        const p = await pagoPorId(String(b.id || ""));
         if (!p) return res.status(404).json({ error: "No encontramos ese pago." });
         const r = await reintentar(p, { forzar: true });
         console.log("admin: entrega manual del pago", p.id, "por", u.email, "->", r.ok ? "ok" : r.error);
@@ -100,7 +100,7 @@ export default async function handler(req, res) {
         if (pay.status !== "approved") return res.status(400).json({ error: "Ese pago no está aprobado en Mercado Pago (estado: " + pay.status + ")." });
         if ((pay.transaction_amount_refunded || 0) > 0) return res.status(400).json({ error: "Ese pago ya fue devuelto (total o parcialmente)." });
         let r = await entregar(pay);
-        if (r.revisar) { const rec = (await listaPagos()).find((x) => x.id === "mp-" + id); r = await reintentar(rec, { forzar: true }); }
+        if (r.revisar) { const rec = await pagoPorId("mp-" + id); r = await reintentar(rec, { forzar: true }); }
         console.log("admin: entrega del pago MP", id, "por", u.email, "->", r.ok ? "ok" : r.error);
         return res.status(r.ok ? 200 : 502).json(r.ok ? { ok: true, op: r.op || null } : { error: r.error || "No se pudo crear el servicio.", devuelto: !!r.devuelto });
       }
@@ -148,12 +148,12 @@ export default async function handler(req, res) {
       const email = String(q.email || "").trim().toLowerCase();
       if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
       const uid = uidDeEmail(email), pf = prefijo(uid);
-      const [sv, l, dir, cup, mp] = await Promise.all([seguro(async () => listaServicios(await cdn("GET", "/v1/services"))), listaPagos(), seguro(directorio), seguro(() => cuponDe(uid)), seguro(() => mpPagosDe(uid))]);
+      const [sv, l, dir, cup, mp] = await Promise.all([seguro(async () => listaServicios(await cdn("GET", "/v1/services"))), pagosDe(uid), seguro(directorio), seguro(() => cuponDe(uid)), seguro(() => mpPagosDe(uid))]);
       return res.status(200).json({
         email, prefijo: pf, registrado: !!(dir && dir[pf]), visto: dir && dir[pf] ? dir[pf].visto : null,
         servicios: Array.isArray(sv) ? sv.filter((s) => esMio(uid, s)) : { error: sv.error },
         cupon: cup && !cup.error ? cup.cupon : null,
-        pagos: pagosVista(l.filter((p) => p.uid === uid), dir),
+        pagos: pagosVista(l, dir),
         keys: (await keysDe(uid).catch(() => [])).map((k) => ({ key: k.key, dias: k.dias, creado: k.creado, regalo: !!k.regalo })),
         mp: Array.isArray(mp) ? mp.map((p) => { const v = vistaMp(p); const rec = l.find((x) => x.id === "mp-" + v.id);
           if (v.pedido && v.pedido.tipo === "nuevo") v.pedido.path = "/" + pf + v.pedido.ruta;
