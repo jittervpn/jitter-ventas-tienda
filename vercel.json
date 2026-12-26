@@ -67,6 +67,15 @@
     },
     "api/admin.js": {
       "maxDuration": 60
+    },
+    "api/planes.js": {
+      "maxDuration": 60
     }
-  }
+  },
+  "crons": [
+    {
+      "path": "/api/planes?que=avisos",
+      "schedule": "7 14 * * *"
+    }
+  ]
 }

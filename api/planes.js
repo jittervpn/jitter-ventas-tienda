@@ -7,6 +7,8 @@ import { limit } from "../lib/ratelimit.js";
 import { checkEnv, clean, listActive, getTotal } from "../lib/cf.js";
 import { ppActivo, ppClientId, ppPrecio, PP_MONEDA } from "../lib/paypal.js";
 import { planesPublicos } from "../lib/script.js";
+import { correrAvisos } from "../lib/avisos.js";
+import crypto from "node:crypto";
 
 // Contador de subdominios (antes /api/stats; vercel.json reenvía /api/stats aquí con ?que=stats).
 async function stats(req, res) {
@@ -26,6 +28,14 @@ export default async function handler(req, res) {
   if (cors(req, res)) return;
   const over = limit(req, { max: 40, windowMs: 60000 });
   if (over) return res.status(429).json({ error: over });
+  if (req.query && req.query.que === "avisos") {
+    // Cron diario de Vercel (vercel.json → crons). Vercel manda «Authorization: Bearer <CRON_SECRET>».
+    const sec = (process.env.CRON_SECRET || "").trim(), got = String(req.headers.authorization || "");
+    const ok = sec && got.length === sec.length + 7 && crypto.timingSafeEqual(Buffer.from(got), Buffer.from("Bearer " + sec));
+    if (!ok) return res.status(401).json({ error: "No autorizado" });
+    try { const r = await correrAvisos(); console.log("avisos:", JSON.stringify(r)); return res.status(200).json(r); }
+    catch (e) { console.error("avisos: falló", e.message); return res.status(500).json({ error: "falló" }); }
+  }
   if (req.query && req.query.que === "stats") return stats(req, res);
   await cargarPrecios();
   await vencerPruebas(); // cada visita (o un cron externo) cierra las pruebas de 1 hora que ya vencieron

@@ -9,10 +9,13 @@ import { esAdmin } from "../lib/admin.js";
 import { traficoDe } from "../lib/trafico.js";
 import { cuponDe, precioPara, reclamar } from "../lib/cupones.js";
 import { limit } from "../lib/ratelimit.js";
-import { pendientes } from "../lib/pagos.js";
 import { reintentar } from "../lib/entrega.js";
 import { keysDe, estadoKeys } from "../lib/script.js";
 import { requireUser } from "../lib/auth.js";
+import { probarCdn } from "../lib/probar.js";
+import { leerCuenta, guardarPrefs } from "../lib/cuenta.js";
+import { pendientes, pagosDe } from "../lib/pagos.js";
+import { q as dbq } from "../lib/db.js";
 import { CATALOGO, MONEDA, PLAN_CDN, cargarPrecios } from "../lib/precios.js";
 import { registro, mapPrueba, poolEstado, vencerPruebas, miPrueba, esDePruebas, REPOSO, DURACION_MS, NOMBRE_RESERVADO } from "../lib/pruebas.js";
 import { cdn, CAMPOS, pick, mensaje, estadoHttp, listaServicios, mapService, operacionId, prefijo, esMio, SLUG_RE, origenValido, MAX_POR_CLIENTE, limpiarSlug, rutaDe } from "../lib/cdn.js";
@@ -43,6 +46,19 @@ export default async function handler(req, res) {
         const o = j.operation || j;
         const err = pick(o, "error", "error_code");
         return res.json({ estado: String(pick(o, "status", "state") || "").toLowerCase(), error: err ? mensaje(String(pick(typeof err === "object" ? err : { code: err }, "code") || err).toUpperCase()) : undefined });
+      }
+      if (req.query && req.query.que === "cuenta") {
+        // Perfil y Pagos: historial de pagos, preferencias, inicios de sesión y desde cuándo es cliente
+        const [pg, cta, alta] = await Promise.all([
+          pagosDe(u.uid).catch(() => []), leerCuenta(u.uid).catch(() => ({ prefs: { aviso: true }, sesiones: [] })),
+          dbq(`SELECT alta FROM jx_clientes WHERE prefijo = $1`, [prefijo(u.uid)]).then((r) => (r[0] ? Number(r[0].alta) : null)).catch(() => null),
+        ]);
+        const pagos = pg.filter((p) => p.estado !== "revisar").reverse().slice(0, 50).map((p) => {
+          const [, plan, tipo, a] = String(p.ref || "").split(":");
+          return { id: p.id, metodo: p.metodo, estado: p.estado, monto: p.monto, moneda: p.moneda, cupon: !!p.cupon, creado: p.creado,
+            tipo: plan === "scr" ? "script" : "cdn", detalle: plan === "scr" ? "Key Jitterx Script · " + a + " días" : tipo === "r" ? "Renovación de CDN" : "CDN nuevo" };
+        });
+        return res.json({ pagos, prefs: cta.prefs, sesiones: cta.sesiones, alta });
       }
       if (req.query && req.query.que === "script") {
         // Mis keys del Jitterx Script (+ reintento de entregas pendientes de este cliente)
@@ -124,6 +140,21 @@ export default async function handler(req, res) {
       if (p.estado === "activa") { await cdn("PATCH", "/v1/services/" + encodeURIComponent(p.servicio) + "/origin", CAMPOS.origen(REPOSO()), { "idempotency-key": `reposo-${p.id}-${p.vence}` }); await registro({ accion: "terminar", id: p.id }); }
       else await registro({ accion: "cancelar", id: p.id });
       return res.json({ ok: true });
+    }
+
+    if (b.accion === "prefs") {
+      try { return res.json({ ok: true, prefs: await guardarPrefs(u.uid, b.prefs || {}) }); }
+      catch { return res.status(502).json({ error: "No se pudo guardar. Inténtalo de nuevo." }); }
+    }
+
+    // ---------- probar la conexión de un servicio (pedido WebSocket real, como las apps) ----------
+    if (b.accion === "probar") {
+      if (limit(req, { max: 10, windowMs: 600000, key: "probar:" + u.uid })) return res.status(429).json({ error: "Probaste muchas veces seguidas. Espera unos minutos." });
+      const id = String(b.id || "");
+      if (!/^[\w.-]{3,80}$/.test(id)) return res.status(400).json({ error: "Servicio inválido." });
+      const s = mapService(await cdn("GET", "/v1/services/" + encodeURIComponent(id)));
+      if (!esMio(u.uid, s)) return res.status(404).json({ error: "No encontramos ese servicio." });
+      return res.json(await probarCdn(s.host, s.path));
     }
 
     const gratis = b.accion === "crear" || b.accion === "renovar";

@@ -17,7 +17,7 @@
 <meta name="description" content="CDN CloudFront propio hacia tu servidor para HTTP Custom y NetMod, y subdominios gratis para tu VPS. Pago con tarjeta o Mercado Pago.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Jitterx Panel Cloud: panel oscuro con tarjetas y color */
 :root {
@@ -28,27 +28,27 @@
   --container: 1200px; --gutter: 32px;
   --z-sticky-nav: 300; --z-drawer: 350; --z-modal: 400; --z-toast: 500;
 
-  --bg: #0c0f17; --bg-2: #11151f;
-  --card: #151a26; --card-2: #1b2130; --card-3: #232a3b;
-  --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.12);
-  --ink: #eef1f8; --ink-2: #c3c9d8; --muted: #8b93a7;
-  --accent: #6c7bff; --accent-2: #8b5cf6; --accent-hi: #8391ff; --accent-ink: #ffffff; --accent-soft: rgba(108, 123, 255, 0.14);
-  --grad: linear-gradient(135deg, #6c7bff 0%, #8b5cf6 100%);
+  --bg: #0a0c11; --bg-2: #0e1117;
+  --card: #11141b; --card-2: #141821; --card-3: #1d2230;
+  --line: #1f2430; --line-2: #2a3040;
+  --ink: #e8ebf2; --ink-2: #c3c9d6; --muted: #8a93a6;
+  --accent: #4f7cff; --accent-2: #8b5cf6; --accent-hi: #6690ff; --accent-ink: #ffffff; --accent-soft: rgba(79, 124, 255, 0.14);
+  --grad: linear-gradient(180deg, #5683ff 0%, #4f7cff 100%); --grad-brand: linear-gradient(135deg, #4f7cff 0%, #8b5cf6 100%);
   --ok: #34d399; --ok-soft: rgba(52, 211, 153, 0.14);
   --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.14);
   --err: #f87171; --err-soft: rgba(248, 113, 113, 0.14);
-  --c1: #6c7bff; --c1s: rgba(108, 123, 255, 0.16);
-  --c2: #22d3ee; --c2s: rgba(34, 211, 238, 0.14);
+  --c1: #4f7cff; --c1s: rgba(79, 124, 255, 0.16);
+  --c2: #7da2ff; --c2s: rgba(125, 162, 255, 0.14);
   --c3: #fbbf24; --c3s: rgba(251, 191, 36, 0.14);
   --c4: #34d399; --c4s: rgba(52, 211, 153, 0.14);
   --c5: #f472b6; --c5s: rgba(244, 114, 182, 0.14);
   --c6: #38bdf8; --c6s: rgba(56, 189, 248, 0.14);
   --scrim: rgba(5, 7, 12, 0.7);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow: none;
   --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
-  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-pill: 999px;
+  --r-sm: 10px; --r: 12px; --r-lg: 14px; --r-pill: 999px;
   --ctl: 44px;
   /* nombres usados por el código del panel */
   --space-3xs-alias: 0;
@@ -60,9 +60,9 @@
 html, body { overflow-x: clip; }
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; scrollbar-color: var(--card-3) var(--bg); }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(900px 420px at 15% -8%, rgba(108, 123, 255, 0.16), transparent 60%), radial-gradient(700px 380px at 95% 0%, rgba(139, 92, 246, 0.12), transparent 60%);
+  background-image: none;
   background-repeat: no-repeat; }
-::selection { background: rgba(108, 123, 255, 0.35); }
+::selection { background: rgba(79, 124, 255, 0.35); }
 :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -90,7 +90,7 @@ code, .mono { font-family: var(--font-code); font-size: 0.88em; }
 .c6 .ic, .ic.c6 { background: var(--c6s); color: var(--c6); }
 
 /* ---------- barra superior ---------- */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: rgba(12, 15, 23, 0.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: rgba(12, 15, 21, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .nav .in { display: flex; align-items: center; gap: var(--space-lg); min-height: 68px; }
 .lefty { display: flex; align-items: center; gap: var(--space-sm); }
 .burger { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink); transition: background-color var(--dur-micro) var(--ease-out); }
@@ -98,13 +98,13 @@ code, .mono { font-family: var(--font-code); font-size: 0.88em; }
 .burger:active { transform: scale(0.97); }
 .burger svg { width: 20px; height: 20px; }
 .logo { display: inline-flex; align-items: center; gap: var(--space-sm); text-decoration: none; color: var(--ink); }
-.logo .mk { display: inline-flex; flex: none; width: 42px; height: 42px; background: #0a0f1c url(/img/jx-avatar.webp) center / cover no-repeat; border-radius: 50%; box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.35), 0 6px 18px -4px rgba(34, 211, 238, 0.55); }
+.logo .mk { display: inline-flex; flex: none; width: 42px; height: 42px; background: #0a0f1c url(/img/jx-avatar.webp) center / cover no-repeat; border-radius: 50%; box-shadow: 0 0 0 1px rgba(125, 162, 255, 0.35), 0 6px 18px -4px rgba(125, 162, 255, 0.55); }
 .logo .lt { display: flex; flex-direction: column; font-weight: 800; font-size: var(--text-lg); line-height: 1.15; letter-spacing: -0.02em; }
 .logo small { font-size: var(--text-xs); font-weight: 500; color: var(--muted); letter-spacing: 0; }
 .topnav { display: flex; gap: var(--space-2xs); padding: var(--space-2xs); border-radius: var(--r-pill); background: var(--card); border: 1px solid var(--line); }
 .topnav button { min-height: 36px; padding: 0 var(--space-md); border: 0; border-radius: var(--r-pill); background: transparent; color: var(--muted); font-size: var(--text-sm); font-weight: 600; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 .topnav button:hover { color: var(--ink); }
-.topnav button[aria-current="true"] { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -6px rgba(108, 123, 255, 0.7); }
+.topnav button[aria-current="true"] { background: var(--grad); color: #fff; box-shadow: 0 6px 16px -6px rgba(79, 124, 255, 0.7); }
 .authbtns { margin-left: auto; display: flex; align-items: center; gap: var(--space-sm); }
 .lang { display: inline-flex; padding: 3px; border-radius: var(--r-pill); background: var(--card); border: 1px solid var(--line); }
 .lang button { min-width: 34px; min-height: 28px; padding: 0 8px; border: 0; border-radius: var(--r-pill); background: transparent; color: var(--muted); font-size: var(--text-xs); font-weight: 800; letter-spacing: .04em; }
@@ -119,7 +119,7 @@ code, .mono { font-family: var(--font-code); font-size: 0.88em; }
 #btnLogout, .cta { min-height: 40px; padding: 0 var(--space-md); border-radius: 12px; font-size: var(--text-sm); font-weight: 700; transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), filter var(--dur-micro) var(--ease-out); }
 #btnLogout { border: 1px solid var(--line-2); background: var(--card); color: var(--ink); }
 #btnLogout:hover { background: var(--card-2); }
-.cta { white-space: nowrap; border: 0; background: var(--grad); color: #fff; box-shadow: 0 8px 20px -8px rgba(108, 123, 255, 0.8); }
+.cta { white-space: nowrap; border: 0; background: var(--grad); color: #fff; box-shadow: 0 8px 20px -8px rgba(79, 124, 255, 0.8); }
 .cta:hover { filter: brightness(1.1); }
 .cta:active, #btnLogout:active { transform: translateY(1px); }
 @media (max-width: 60rem) { .topnav { display: none; } .burger { display: inline-flex; } .who { display: none; } }
@@ -157,7 +157,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 
 /* cabecera de pantalla */
 .shead, .greet { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; padding: var(--space-xl) var(--space-lg); margin-bottom: var(--space-lg);
-  background: radial-gradient(500px 200px at 100% 0%, rgba(139, 92, 246, 0.22), transparent 70%), radial-gradient(420px 220px at 0% 100%, rgba(108, 123, 255, 0.18), transparent 70%), var(--card); }
+  background: var(--card); }
 .shead > div, .greet > div { min-width: 0; max-width: 62ch; }
 .shead p, .greet p { margin-top: var(--space-xs); color: var(--ink-2); }
 .greet p::first-letter { text-transform: uppercase; }
@@ -172,7 +172,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 @media (max-width: 40rem) { .greetr { width: 100%; flex-direction: column; align-items: stretch; } .greetr .primary { width: 100%; } .shead > .counter { order: 0; width: 100%; } }
 
 /* ---------- botones ---------- */
-.primary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 100%; min-height: var(--ctl); padding: 0 var(--space-lg); border: 0; border-radius: 12px; background: var(--grad); color: #fff; font-size: var(--text-md); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(108, 123, 255, 0.85); transition: filter var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.primary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 100%; min-height: var(--ctl); padding: 0 var(--space-lg); border: 0; border-radius: 12px; background: var(--grad); color: #fff; font-size: var(--text-md); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: none; transition: filter var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .primary:hover { filter: brightness(1.1); }
 .primary:active { transform: translateY(1px); }
 .primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
@@ -186,8 +186,8 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .btn:hover, .pcopy:hover, .ghostbtn:hover { background: var(--card-3); border-color: rgba(255, 255, 255, 0.2); }
 .btn:active, .pcopy:active { transform: translateY(1px); }
 .btn svg, .pcopy svg { width: 15px; height: 15px; }
-.pcopy[data-cdn="renovar"] { background: var(--accent-soft); border-color: rgba(108, 123, 255, 0.4); color: #c7cdff; }
-.pcopy[data-cdn="renovar"]:hover { background: rgba(108, 123, 255, 0.24); }
+.pcopy[data-cdn="renovar"] { background: var(--accent-soft); border-color: rgba(79, 124, 255, 0.4); color: #c7cdff; }
+.pcopy[data-cdn="renovar"]:hover { background: rgba(79, 124, 255, 0.24); }
 .textlink { color: var(--muted); font-size: var(--text-sm); }
 .textlink:hover { color: var(--ink); }
 
@@ -242,14 +242,14 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .alert svg { width: 18px; height: 18px; color: var(--warn); }
 .homegrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-lg); }
 @media (min-width: 60rem) { .homegrid { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); } }
-.thead, .trow { display: grid; grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr) minmax(0, 1fr); gap: var(--space-sm); align-items: center; padding: var(--space-sm) var(--space-sm); }
+.thead, .trow { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: var(--space-sm); align-items: center; padding: var(--space-sm) var(--space-sm); }
 .thead { font-size: var(--text-xs); font-weight: 700; color: var(--muted); white-space: nowrap; }
 .trow { border-radius: var(--r-sm); background: var(--bg-2); margin-bottom: var(--space-xs); }
 .trow .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .trow > span:last-child, .thead > span:last-child { text-align: right; font-variant-numeric: tabular-nums; }
 .steps3 { display: grid; gap: var(--space-xs); }
 .st { display: flex; gap: var(--space-sm); align-items: center; padding: var(--space-sm); border: 1px solid var(--line); border-radius: var(--r); background: var(--bg-2); color: var(--ink); text-align: left; text-decoration: none; transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
-.st:hover { border-color: rgba(108, 123, 255, 0.45); background: var(--card-2); }
+.st:hover { border-color: rgba(79, 124, 255, 0.45); background: var(--card-2); }
 .st i { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: 10px; background: var(--card-3); font-style: normal; font-size: var(--text-sm); font-weight: 800; color: var(--ink-2); }
 .st.done i { background: var(--ok-soft); color: var(--ok); }
 .st b { display: block; font-size: var(--text-sm); }
@@ -310,21 +310,322 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .days span { color: var(--muted); font-size: var(--text-sm); }
 
 /* ---------- compra del CDN ---------- */
-.cdnprice { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--r); background: linear-gradient(135deg, rgba(108, 123, 255, 0.18), rgba(139, 92, 246, 0.14)); border: 1px solid rgba(108, 123, 255, 0.35); }
+.cdnprice { display: flex; align-items: baseline; gap: var(--space-sm); flex-wrap: wrap; margin-top: var(--space-md); padding: var(--space-md) var(--space-lg); border-radius: var(--r); background: #121a30; border: 1px solid #263048; }
 .cdnprice b { font-size: var(--text-3xl); font-weight: 800; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
 .cdnprice span { font-size: var(--text-sm); color: var(--ink-2); }
 #cdnBrick, #cdnBrick2 { margin-top: var(--space-md); }
-.cupbox { position: relative; overflow: hidden; display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin: 0 0 var(--space-lg); padding: var(--space-md) var(--space-lg); border-radius: var(--r-lg); border: 1px solid rgba(251,191,36,.35); background: linear-gradient(120deg, rgba(251,191,36,.16), rgba(244,114,182,.12) 60%, rgba(108,123,255,.12)); }
-.cupbox .cic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(251,191,36,.2); color: #fbbf24; }
+.cupbox { position: relative; overflow: hidden; display: flex; align-items: center; gap: var(--space-md); flex-wrap: wrap; margin: 0 0 var(--space-lg); padding: var(--space-md) var(--space-lg); border-radius: var(--r-lg); border: 1px solid #4a3b16; background: #15120a; }
+.cupbox .cic { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: #2a210c; color: #fbbf24; }
 .cupbox .cic svg { width: 24px; height: 24px; }
 .cupbox .ctx { flex: 1 1 220px; min-width: 0; }
 .cupbox .ctx b { display: block; font-size: var(--text-md, 1rem); color: var(--ink); }
 .cupbox .ctx span { display: block; font-size: var(--text-sm); color: var(--ink-2); margin-top: 2px; }
 .cupbox .ctx s { color: var(--muted); }
 .cupbox .ctx em { font-style: normal; font-weight: 800; color: #fbbf24; }
-.cupbox button { flex: none; min-height: 42px; padding: 0 18px; border: 0; border-radius: 12px; background: linear-gradient(135deg,#fbbf24,#f472b6); color: #1a1205; font-weight: 800; white-space: nowrap; }
+.cupbox button { flex: none; min-height: 42px; padding: 0 18px; border: 0; border-radius: 10px; background: #fbbf24; color: #1a1205; font-weight: 700; white-space: nowrap; cursor: pointer; }
 .cupbox button:disabled { opacity: .6; cursor: wait; }
 .cupbox .ok { flex: none; font-size: var(--text-xs); font-weight: 800; padding: 6px 10px; border-radius: 999px; background: rgba(52,211,153,.16); color: var(--ok); }
+/* ---- Web app: barra lateral, migas, cupón y pestañas inferiores ---- */
+.snav, .crumb, .btabs { display: none; }
+.snav { position: fixed; inset: 0 auto 0 0; z-index: calc(var(--z-sticky-nav) + 1); width: 256px; flex-direction: column; gap: 2px; padding: var(--space-md) var(--space-sm); background: #0d1016; border-right: 1px solid #1a1e28; overflow-y: auto; }
+.snlogo { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; color: var(--ink); text-decoration: none; }
+.snlogo .mk { flex: none; width: 38px; height: 38px; background: #0a0f1c url(/img/jx-avatar.webp) center / cover no-repeat; border-radius: 11px; box-shadow: 0 0 0 1px #2a3040; }
+.snlogo b { display: block; font-size: 1.02rem; letter-spacing: -0.01em; }
+.snlogo small { display: block; font-size: var(--text-xs); color: var(--muted); }
+.snsec { padding: 16px 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #5d667c; }
+.sl { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); font: inherit; font-size: var(--text-sm); font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; transition: background var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.sl svg { flex: none; width: 19px; height: 19px; opacity: .85; }
+.sl:hover { background: rgba(255, 255, 255, .04); color: var(--ink); }
+.sl[aria-current="true"] { background: #17203a; color: #fff; }
+.sl[aria-current="true"]::before { content: none; }
+.sl[aria-current="true"] svg { color: var(--accent); opacity: 1; }
+.sl > span:not(.snb) { flex: 1; min-width: 0; }
+.sl .snb { flex: none; }
+.sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
+.snb { flex: none; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: transparent; color: #9db4ff; font-size: 11px; font-weight: 700; text-align: center; }
+.snfoot { margin-top: auto; padding-top: var(--space-md); }
+.snu { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+.snu i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: #fff; font-style: normal; font-weight: 800; }
+.snu div { min-width: 0; flex: 1; }
+.snu b { display: block; font-size: var(--text-sm); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.snu small { display: inline-flex; align-items: center; gap: 5px; margin-top: 3px; padding: 1px 8px; border-radius: 999px; background: var(--ok-soft); color: var(--ok); font-size: 11px; font-weight: 700; }
+.snu small::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+.snu button { flex: none; width: 32px; height: 32px; display: grid; place-items: center; border: 1px solid var(--line-2); border-radius: 10px; background: transparent; color: var(--muted); cursor: pointer; }
+.snu button:hover { color: var(--ink); border-color: var(--ink-2); }
+.snu button svg { width: 16px; height: 16px; }
+.snin { width: 100%; }
+.crumb { align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
+.crumb svg { width: 14px; height: 14px; opacity: .7; }
+.crumb b { color: var(--ink); font-weight: 700; }
+.cchip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #4a3b16; border-radius: 9px; background: #1c170b; color: #fbbf24; font: inherit; font-size: var(--text-xs); font-weight: 800; white-space: nowrap; cursor: pointer; transition: background var(--dur-micro) var(--ease-out); }
+.cchip:hover { background: rgba(251, 191, 36, .18); }
+.cchip svg { width: 15px; height: 15px; }
+.cchip b { font-weight: 800; }
+.cchip[hidden] { display: none; }
+@media (min-width: 60rem) {
+  body { padding-left: 256px; }
+  .snav { display: flex; }
+  .nav .lefty, .topnav, .burger { display: none !important; }
+  .crumb { display: inline-flex; margin-right: auto; }
+  #auth .who, #auth #btnLogout { display: none; }
+  .nav .in { max-width: none; padding-inline: clamp(20px, 3vw, 40px); }
+  main.wrap, footer .wrap { max-width: 1180px; padding-inline: clamp(20px, 3vw, 40px); }
+}
+@media (max-width: 60rem) { .cchip { padding: 6px 10px; } }
+@media (max-width: 40rem) {
+  .cchip span { display: none; }
+  .cchip { padding: 6px 9px; gap: 5px; }
+  .nav .in { gap: var(--space-xs); }
+  #auth { gap: 6px; }
+  .nav .lt small { display: none; }
+  .nav .logo .lt { display: none; }
+  .btabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px calc(10px + env(safe-area-inset-bottom)); background: #0f1218; border-top: 1px solid #1a1e28; }
+  .btabs button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 2px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
+  .btabs svg { width: 54px; height: 30px; padding: 5px 16px; border-radius: 15px; transition: background var(--dur-micro) var(--ease-out); }
+  .btabs button[aria-current="true"] { color: var(--ink); }
+  .btabs button[aria-current="true"] svg { color: #cdd9ff; background: #1f2c55; }
+  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
+}
+.pane:not([hidden]) { animation: paneIn .28s var(--ease-out) both; }
+@keyframes paneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .pane:not([hidden]) { animation: none; } }
+/* ---- Resumen: tarjetas de producto ---- */
+.prods { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0; }
+.prod { position: relative; display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); border: 1px solid var(--line); border-radius: 22px; background: var(--card); overflow: hidden; isolation: isolate; }
+.prod::before { content: ""; position: absolute; inset: -40% -20% auto auto; width: 320px; height: 320px; border-radius: 50%; background: radial-gradient(closest-side, rgba(79, 124, 255, .18), transparent); z-index: -1; }
+.prod.p2::before { background: radial-gradient(closest-side, rgba(125, 162, 255, .14), transparent); }
+.ph { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.ph h2 { margin: 0; font-size: 1.12rem; }
+.ptag { flex: none; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(251, 191, 36, .35); background: rgba(251, 191, 36, .10); color: #fcd34d; font-size: 11px; font-weight: 800; }
+.ptag.t2 { border-color: rgba(125, 162, 255, .35); background: rgba(125, 162, 255, .10); color: #67e8f9; }
+.pprice { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; }
+.pprice b { font-size: 2rem; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.pprice span { color: var(--muted); font-weight: 600; }
+.pprice em { font-style: normal; padding: 3px 10px; border-radius: 999px; background: rgba(251, 191, 36, .12); color: #fcd34d; font-size: var(--text-xs); font-weight: 800; }
+.pfeat { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.pfeat li { display: flex; gap: 10px; align-items: flex-start; font-size: var(--text-sm); color: var(--ink-2); }
+.pfeat svg { flex: none; width: 16px; height: 16px; margin-top: 2px; padding: 2px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); box-sizing: content-box; }
+.prod > .primary, .pbtns { margin-top: auto; }
+.pblk { padding: var(--space-sm) var(--space-md); border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); }
+.pblk b { display: block; font-size: var(--text-md); }
+.pblk small { display: block; margin-top: 2px; color: var(--muted); font-size: var(--text-sm); }
+.pplans { display: grid; grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); gap: 6px; margin-top: var(--space-sm); }
+.pplans button { display: flex; flex-direction: column; gap: 1px; padding: 8px 10px; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.pplans button:hover { border-color: var(--accent); }
+.pplans span { font-size: var(--text-xs); color: var(--muted); font-weight: 700; }
+.pplans b { font-size: var(--text-md); font-variant-numeric: tabular-nums; }
+.pbtns { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-xs); }
+.pbtns .primary { margin: 0; }
+.ghost2b { padding: 12px 16px; border: 1px solid var(--line-2); border-radius: 14px; background: transparent; color: var(--ink); font: inherit; font-weight: 700; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out); }
+.ghost2b:hover { border-color: var(--accent); background: var(--accent-soft); }
+@media (max-width: 52rem) { .prods { grid-template-columns: 1fr; } }
+@media (min-width: 60rem) and (max-width: 82rem) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prods { grid-template-columns: 1fr; } }
+@media (max-width: 26rem) { .pbtns { grid-template-columns: 1fr; } .prod { padding: var(--space-md); } }
+/* ---- Inicio (diseño oscuro) ---- */
+.greet { position: relative; min-height: 160px; }
+.greet .gmap { position: absolute; right: 0; top: 0; width: 52%; height: 100%; opacity: .55; pointer-events: none; }
+.greet > div { position: relative; }
+.geye { display: block; font-size: var(--text-sm); color: var(--muted); margin-bottom: 6px; }
+.gtit { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; }
+.gchip { display: inline-block; margin-top: var(--space-sm); padding: 4px 10px; border: 1px solid #263048; border-radius: 999px; font-size: 12px; color: #9db4ff; }
+.kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi2 { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); min-width: 0; }
+.kpi2 label { display: block; font-size: 13px; color: var(--muted); }
+.kpi2 b { display: block; margin: 4px 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi2 small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi2 small.ok { color: var(--ok); }
+.kpi2 small.vi { color: #a78bfa; }
+.kpi2 > div { min-width: 0; }
+.spark { flex: none; width: 110px; height: 44px; }
+.plans3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0 var(--space-sm); }
+.plan3 { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); min-width: 0; }
+.plan3.dest { border: 1.5px solid var(--accent); box-shadow: 0 0 0 4px rgba(79, 124, 255, .10); }
+.plan3 h2 { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 1.05rem; }
+.plan3 .pt p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.recb { padding: 2px 8px; border-radius: 999px; background: #17203a; color: #9db4ff; font-size: 11px; font-weight: 700; }
+.pp { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pp b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+.pp span { font-size: 13px; color: var(--muted); }
+.pp s { font-size: 13px; color: var(--muted); }
+.plan3 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.plan3 li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.plan3 li svg { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--ink-2); }
+.plan3 > button { margin-top: auto; }
+.b2x { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.b2x:hover { border-color: var(--accent); }
+.pnote { margin: 0 auto var(--space-lg); width: fit-content; max-width: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; background: #0f1218; font-size: 13px; color: var(--muted); text-align: center; }
+@media (max-width: 82rem) { .plans3 { grid-template-columns: 1fr; } .plan3.dest { order: -1; } }
+@media (min-width: 60rem) and (max-width: 82rem) { .kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .kpis.k3 { grid-template-columns: 1fr; } .greet .gmap { width: 100%; opacity: .25; } }
+/* ---- Mis servicios: lista + detalle ---- */
+.sv-mcdn { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.sv-mlist { display: flex; flex-direction: column; gap: 10px; }
+.sv-mi { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.sv-mi:hover { border-color: var(--line-2); }
+.sv-mi.on { border-color: var(--accent); background: #121a30; }
+.sv-mt { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+.sv-mt .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-mb { height: 5px; border-radius: 5px; background: #1d2230; overflow: hidden; }
+.sv-mb i { display: block; height: 5px; border-radius: 5px; background: var(--accent); }
+.sv-mf { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.sv-md { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); overflow: hidden; padding: 0; margin: 0; }
+.sv-md::before { content: none; }
+.sv-mh { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #121a30, var(--card)); }
+.sv-ring { flex: none; width: 58px; height: 58px; font-family: var(--font); }
+.sv-mhx { flex: 1 1 200px; min-width: 0; }
+.sv-mhx .name { font-size: 1.2rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.sv-mhs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.sv-mha { display: flex; flex-wrap: wrap; gap: 8px; }
+.sv-mha .primary { width: auto; }
+.sv-md .cdnedit { display: flex; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #0e1117; }
+.sv-md .cdnedit[hidden] { display: none; }
+.sv-md .cdnedit input { flex: 1; min-width: 0; min-height: 42px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); color: var(--ink); font: 16px var(--font-code); }
+.sv-mbody { display: flex; flex-direction: column; gap: 16px; padding: 18px 20px 20px; }
+.sv-fds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sv-fd { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0e1117; min-width: 0; }
+.sv-fd > div { flex: 1; min-width: 0; }
+.sv-fd small { display: block; font-size: 11px; font-weight: 600; color: #6f7890; }
+.sv-fd code { display: block; font: 14px var(--font-code); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; padding: 0; }
+.sv-cp { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--card-2); color: var(--muted); cursor: pointer; }
+.sv-cp:hover { color: #fff; border-color: var(--accent); }
+.sv-cp svg { width: 15px; height: 15px; }
+.sv-cp.done, .sv-md button.done { border-color: var(--ok) !important; color: var(--ok) !important; }
+.sv-code { border: 1px solid #232a3b; border-radius: 12px; overflow: hidden; background: #07090d; }
+.sv-ch, .sv-cf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #0c0f15; }
+.sv-ch { border-bottom: 1px solid #1a1f2b; }
+.sv-cf { border-top: 1px solid #1a1f2b; padding: 10px 12px; gap: 8px; }
+.sv-code .tab { padding: 8px 13px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 600 13px var(--font); cursor: pointer; }
+.sv-code .tab.on { background: #1b2236; color: #fff; }
+.sv-sp { flex: 1; }
+.sv-prb { font-size: 12px; color: var(--muted); max-width: 100%; }
+.sv-prb.ok { color: var(--ok); } .sv-prb.bad { color: var(--err); }
+.sv-prb em { font-style: normal; color: var(--muted); }
+.sv-cb { padding: 14px 0; font-size: 13.5px; line-height: 1.9; overflow-x: auto; }
+.sv-cb > div { display: flex; gap: 16px; padding: 0 16px; white-space: nowrap; }
+.sv-cb .sv-ln { width: 16px; flex: none; text-align: right; color: #3a4152; user-select: none; }
+.sv-cb .sv-tk { color: #6f7890; }
+.b2x.sm, .primary.sm { min-height: 38px; padding: 0 14px; font-size: 13px; width: auto; }
+.primary.sm svg, .b2x svg { width: 15px; height: 15px; }
+.sv-hint2 { font-size: 12px; color: #6f7890; max-width: 46ch; }
+.sv-st3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sv-st3 > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0e1117; font-size: 13px; }
+.sv-st3 small { display: block; font-size: 12px; color: #6f7890; }
+@media (max-width: 64rem) { .sv-mcdn { grid-template-columns: 1fr; } .sv-mlist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; } .sv-mi { flex: 0 0 min(260px, 80%); scroll-snap-align: start; } }
+@media (max-width: 40rem) { .sv-fds { grid-template-columns: 1fr; } .sv-st3 { grid-template-columns: 1fr; } .sv-mha { width: 100%; } .sv-mha > * { flex: 1; } .sv-cf .primary.sm, .sv-cf .b2x.sm { flex: 1 1 100%; justify-content: center; } .sv-mh { padding: 16px; } .sv-mbody { padding: 16px; } }
+/* ---- Perfil y Pagos ---- */
+.pf-hero { padding: 0 !important; overflow: hidden; margin-bottom: var(--space-md); }
+.pf-cover { height: 120px; background: radial-gradient(400px 160px at 20% 0%, rgba(79,124,255,.55), transparent 70%), radial-gradient(420px 180px at 85% 20%, rgba(139,92,246,.45), transparent 70%), #121626; }
+.pf-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 18px; padding: 0 24px 22px; margin-top: -44px; }
+.pf-av { flex: none; width: 96px; height: 96px; border-radius: 26px; display: grid; place-items: center; background: var(--grad-brand); border: 4px solid var(--card); color: #fff; font-size: 40px; font-weight: 800; box-shadow: 0 10px 30px rgba(79,124,255,.35); }
+.pf-id { flex: 1 1 260px; min-width: 0; padding-bottom: 4px; }
+.pf-n { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.pf-n h1 { margin: 0; font-size: 1.6rem; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.pf-id p { margin: 4px 0 0; font-size: 14px; color: var(--muted); overflow-wrap: anywhere; }
+.pf-badge { padding: 3px 10px; border-radius: 999px; background: var(--grad-brand); color: #fff; font-size: 12px; font-weight: 700; }
+.pf-badge.off { background: var(--card-3); color: var(--ink-2); }
+.pf-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: var(--space-md); }
+.pf-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.pf-col { display: flex; flex-direction: column; gap: var(--space-md); min-width: 0; }
+.pf-col .card { padding: 20px 22px; }
+.pf-col .chead h2 { font-size: 1rem; }
+.pg-r { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 11px 0; border-top: 1px solid #1a1e28; }
+.pg-r:first-of-type { border-top: 0; }
+.pg-i { flex: none; width: 38px; height: 38px; border-radius: 10px; display: grid; place-items: center; font-size: 11px; font-weight: 800; }
+.pg-c { background: #17203a; color: #9db4ff; } .pg-k { background: #221a36; color: #c4b5fd; }
+.pg-t { min-width: 0; }
+.pg-t b { display: block; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pg-t b em { font-style: normal; font-size: 11px; font-weight: 700; color: var(--warn); }
+.pg-t small { display: block; font-size: 12px; color: #6f7890; }
+.pg-m { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; }
+.pg-m b { font-size: 14px; font-weight: 600; }
+.pill.warn { background: var(--warn-soft); color: var(--warn); }
+.pf-s { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 10px 0; border-top: 1px solid #1a1e28; }
+.pf-s:first-of-type { border-top: 0; }
+.pf-s b { display: block; font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-bottom: 6px; }
+.pf-s small { font-size: 12px; color: var(--muted); white-space: nowrap; }
+.pf-tg { display: flex; align-items: center; gap: 12px; width: 100%; padding: 4px 0; border: 0; background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.pf-tg span { flex: 1; min-width: 0; }
+.pf-tg b { display: block; font-size: 14px; font-weight: 600; }
+.pf-tg small { display: block; font-size: 12px; color: #6f7890; overflow-wrap: anywhere; }
+.pf-tg i { flex: none; width: 44px; height: 24px; border-radius: 24px; padding: 3px; background: #2a3040; display: flex; transition: background var(--dur-micro) var(--ease-out); }
+.pf-tg i s { width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform var(--dur-micro) var(--ease-out); }
+.pf-tg[aria-pressed="true"] i { background: var(--accent); }
+.pf-tg[aria-pressed="true"] i s { transform: translateX(20px); }
+.pf-ses { display: flex; justify-content: space-between; gap: 10px; padding: 8px 0; border-top: 1px solid #1a1e28; font-size: 14px; }
+.pf-ses:first-of-type { border-top: 0; }
+.pf-ses small { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.pf-ses:first-of-type small { color: var(--ok); }
+.pg-h { margin: var(--space-sm) 0 var(--space-md); }
+.pg-h h1 { margin: 0; font-size: 1.5rem; letter-spacing: -0.02em; }
+.pg-h p { margin: 4px 0 0; color: var(--muted); }
+.pg-sum { display: flex; flex-wrap: wrap; gap: 10px 32px; padding-bottom: 14px; margin-bottom: 6px; border-bottom: 1px solid var(--line); }
+.pg-sum small { display: block; font-size: 12px; color: var(--muted); }
+.pg-sum b { font-size: 1.3rem; }
+@media (max-width: 64rem) { .pf-grid { grid-template-columns: 1fr; } .pf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .pf-row { padding: 0 16px 18px; margin-top: -38px; } .pf-av { width: 78px; height: 78px; font-size: 32px; border-radius: 22px; } .pf-row .b2x { width: 100%; } .pf-col .card { padding: 16px; } }
+/* ---- CDN: asistente por pasos ---- */
+.cw-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); margin: var(--space-sm) 0 var(--space-lg); }
+.cw-hero-t { flex: 1 1 420px; min-width: 0; }
+.cw-eye { display: inline-block; font-size: 12px; font-weight: 600; color: #9db4ff; }
+.cw-hero h1 { margin: 6px 0 8px; font-size: clamp(1.7rem, 4.4vw, 2.6rem); line-height: 1.08; letter-spacing: -0.03em; }
+.cw-dot { color: var(--accent); }
+.cw-hero p { margin: 0; color: var(--ink-2); max-width: 60ch; line-height: 1.55; }
+.cw-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--space-sm); }
+.cw-tags span { font-size: var(--text-xs); font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--card-2); color: var(--ink-2); }
+.cw-wrap, .cw-how, .cw-faq { margin-top: var(--space-lg); }
+.cw-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; margin-bottom: var(--space-sm); }
+.cw-head h2 { margin: 0; font-size: 1.25rem; letter-spacing: -0.02em; }
+.cw-sub { font-size: var(--text-sm); color: var(--muted); }
+.cw-grid { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); gap: var(--space-md); align-items: start; }
+.cw-steps { display: flex; flex-direction: column; gap: var(--space-sm); min-width: 0; }
+.cw-steps #cdnGate:empty { display: none; }
+.cw-steps #cdnGate { padding: var(--space-md); border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+.cw-steps #cdnForm { display: flex; flex-direction: column; gap: var(--space-sm); }
+.cw-steps #cdnForm[hidden] { display: none; }
+.cw-step { display: flex; gap: var(--space-md); padding: var(--space-md); border: 1px solid var(--line); border-radius: 18px; background: var(--card); transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.cw-step:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.cw-num { flex: none; position: relative; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; border: 1.5px solid var(--line-2); background: var(--card-2); font: 800 13px/1 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink-2); transition: all var(--dur-micro) var(--ease-out); }
+.cw-num svg { position: absolute; width: 18px; height: 18px; opacity: 0; transform: scale(.6); transition: all var(--dur-micro) var(--ease-out); }
+.cw-step.done .cw-num { border-color: transparent; background: var(--grad); color: transparent; box-shadow: 0 6px 18px -6px rgba(79, 124, 255, .7); }
+.cw-step.done .cw-num svg { opacity: 1; transform: none; color: #fff; }
+.cw-body { flex: 1; min-width: 0; }
+.cw-body h3 { margin: 2px 0 2px; font-size: 1.02rem; }
+.cw-help { margin: 0 0 var(--space-sm); font-size: var(--text-sm); color: var(--muted); line-height: 1.5; }
+.cw-body .f { margin: 0; }
+.cw-field { position: relative; }
+.cw-chip, .cw-len { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); pointer-events: none; }
+.cw-len { background: transparent; color: var(--muted); font-variant-numeric: tabular-nums; }
+.cw-chip.bad, .cw-len.bad { background: rgba(248, 113, 113, .14); color: var(--err, #f87171); }
+.cw-field input { padding-right: 92px; }
+.cw-sum { position: sticky; top: 84px; padding: var(--space-md) var(--space-md) var(--space-sm); border-radius: var(--r-lg); background: var(--card); border: 1.5px solid var(--accent); box-shadow: 0 0 0 4px rgba(79, 124, 255, .10); }
+.cw-sum-h h3 { margin: 4px 0 var(--space-sm); font-size: 1.15rem; }
+.cw-rows { margin: 0 0 var(--space-sm); display: grid; gap: 0; }
+.cw-rows > div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px dashed var(--line); font-size: var(--text-sm); }
+.cw-rows > div:last-child { border-bottom: 0; }
+.cw-rows dt { color: var(--muted); }
+.cw-rows dd { margin: 0; text-align: right; color: var(--ink); font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.cw-rows code { font: 600 13px/1.4 var(--font-code); color: #9db4ff; }
+.cw-rows code.vacio { color: var(--muted); font-weight: 600; }
+.cw-sum .cdnprice { margin: var(--space-xs) 0 var(--space-sm); }
+.cw-sum .primary { width: 100%; }
+.cw-sum .trust { margin-top: var(--space-sm); }
+.cw-note { margin: var(--space-xs) 0 0; font-size: var(--text-xs); color: var(--muted); text-align: center; }
+.cw-mine { margin-top: var(--space-lg); }
+.cw-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-sm); }
+.cw-cards li { position: relative; padding: var(--space-md); border: 1px solid var(--line); border-radius: 18px; background: var(--card); overflow: hidden; }
+.cw-cards li::after { content: ""; position: absolute; inset: auto -30% -60% auto; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(closest-side, rgba(125, 162, 255, .12), transparent); pointer-events: none; }
+.cw-n { display: inline-block; font: 800 12px/1 ui-monospace, SFMono-Regular, Menlo, monospace; padding: 6px 9px; border-radius: 9px; background: var(--accent-soft); color: var(--accent); }
+.cw-cards h3 { margin: var(--space-sm) 0 4px; font-size: 1rem; }
+.cw-cards p { margin: 0; font-size: var(--text-sm); color: var(--ink-2); line-height: 1.55; }
+.cw-faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); padding: 0 var(--space-md); margin-top: var(--space-xs); }
+.cw-faq summary { cursor: pointer; padding: var(--space-sm) 0; font-weight: 700; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+.cw-faq summary::-webkit-details-marker { display: none; }
+.cw-faq summary::after { content: "+"; color: var(--accent); font-weight: 800; transition: transform var(--dur-micro) var(--ease-out); }
+.cw-faq details[open] summary::after { transform: rotate(45deg); }
+.cw-faq details p { margin: 0 0 var(--space-sm); color: var(--ink-2); font-size: var(--text-sm); line-height: 1.6; }
+@media (max-width: 860px) { .cw-grid { grid-template-columns: 1fr; } .cw-sum { position: static; } .cw-cards { grid-template-columns: 1fr; } }
+@media (max-width: 480px) { .cw-step { gap: var(--space-sm); padding: var(--space-sm); } .cw-num { width: 34px; height: 34px; border-radius: 10px; } }
+@media (prefers-reduced-motion: reduce) { .cw-step, .cw-num, .cw-num svg { transition: none; } }
 .scrplanes { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: var(--space-xs); margin: var(--space-xs) 0 0; }
 .scrplan { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; padding: var(--space-sm) clamp(10px, 2.6vw, var(--space-md)); border: 1.5px solid var(--line-2); border-radius: 14px; background: var(--card-2); color: var(--ink); text-align: left; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), background var(--dur-micro) var(--ease-out); }
 .scrplan:hover { border-color: var(--accent); }
@@ -335,7 +636,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .scrplan .tag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg,#fbbf24,#f472b6); color: #1a1205; }
 .scrkey { padding: var(--space-md); border: 1px solid var(--line); border-radius: 14px; background: var(--card-2); margin-top: var(--space-sm); }
 .scrkey .k { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
-.scrkey .k code { font: 700 1.05rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; color: var(--accent-2, #22d3ee); word-break: break-all; }
+.scrkey .k code { font: 700 1.05rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; color: #7da2ff; word-break: break-all; }
 .scrkey .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: var(--text-sm); color: var(--ink-2); }
 .scrkey .cmd { margin-top: var(--space-sm); padding: 10px 12px; border-radius: 10px; background: var(--bg, #0a0f1c); border: 1px solid var(--line); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); word-break: break-all; }
 .scrkey a.pcopy { text-decoration: none; }
@@ -383,7 +684,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .gsec { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--text-xs); font-weight: 800; color: var(--accent-hi); }
 .gsec:first-child { margin-top: 0; }
 .faq details { margin-bottom: var(--space-xs); border-radius: var(--r); background: var(--bg-2); border: 1px solid var(--line); transition: border-color var(--dur-micro) var(--ease-out); }
-.faq details[open] { border-color: rgba(108, 123, 255, 0.4); }
+.faq details[open] { border-color: rgba(79, 124, 255, 0.4); }
 .faq details p { padding: 0 var(--space-md) var(--space-md); color: var(--ink-2); font-size: var(--text-sm); }
 .tg { display: inline-flex; align-items: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border-radius: 12px; background: var(--c6s); color: var(--c6); font-weight: 700; text-decoration: none; }
 .tg:hover { background: rgba(56, 189, 248, 0.24); }
@@ -394,7 +695,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .guest svg { width: 40px; height: 40px; margin: 0 auto var(--space-sm); color: var(--card-3); }
 .guest .primary { margin-top: var(--space-md); }
 .phead { display: flex; align-items: center; gap: var(--space-md); }
-.avatar { width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; background: var(--grad); color: #fff; font-size: var(--text-xl); font-weight: 800; box-shadow: 0 10px 24px -10px rgba(108, 123, 255, 0.8); }
+.avatar { width: 56px; height: 56px; display: inline-flex; align-items: center; justify-content: center; border-radius: 16px; background: var(--grad); color: #fff; font-size: var(--text-xl); font-weight: 800; box-shadow: 0 10px 24px -10px rgba(79, 124, 255, 0.8); }
 .info { min-width: 0; }
 .info b { display: block; font-size: var(--text-lg); }
 .info small { color: var(--muted); font-size: var(--text-sm); word-break: break-all; }
@@ -405,7 +706,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .plist .it b { font-size: var(--text-lg); font-variant-numeric: tabular-nums; word-break: break-all; }
 .subh { margin: var(--space-lg) 0 var(--space-sm); font-size: var(--text-md); }
 .upg, .danger { display: flex; align-items: center; justify-content: center; width: 100%; min-height: var(--ctl); margin-top: var(--space-md); border: 0; border-radius: 12px; font-weight: 700; transition: filter var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
-.upg { background: var(--grad); color: #fff; box-shadow: 0 10px 24px -10px rgba(108, 123, 255, 0.85); }
+.upg { background: var(--grad); color: #fff; box-shadow: 0 10px 24px -10px rgba(79, 124, 255, 0.85); }
 .upg:hover { filter: brightness(1.1); }
 .danger { margin-top: var(--space-sm); background: var(--err-soft); color: var(--err); }
 .danger:hover { background: rgba(248, 113, 113, 0.22); }
@@ -423,7 +724,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .toast .tx b { display: block; }
 .toast .tx span { color: var(--ink-2); }
 .toast .go { flex: none; min-height: 32px; padding: 0 var(--space-sm); border: 0; border-radius: var(--r-sm); background: var(--accent-soft); color: #c7cdff; font-size: var(--text-xs); font-weight: 700; }
-.toast .go:hover { background: rgba(108, 123, 255, 0.26); }
+.toast .go:hover { background: rgba(79, 124, 255, 0.26); }
 .toast .x, .modal .x, #dclose { flex: none; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; border: 0; border-radius: var(--r-sm); background: transparent; color: var(--muted); }
 .toast .x:hover, .modal .x:hover, #dclose:hover { color: var(--ink); background: var(--card-3); }
 .toast .x svg, .modal .x svg, #dclose svg { width: 16px; height: 16px; }
@@ -457,7 +758,7 @@ body.dopen .dbg { opacity: 1; pointer-events: auto; }
 .dmas .chev { margin-left: auto; transition: transform var(--dur-short) var(--ease-out); }
 .dmas[open] .chev { transform: rotate(180deg); }
 .dmas > .dlink:not(summary) { padding-left: 42px; font-weight: 500; min-height: 40px; }
-.dprem { display: flex; align-items: center; gap: var(--space-sm); width: 100%; margin-top: var(--space-lg); padding: var(--space-md); border: 1px solid rgba(108, 123, 255, 0.35); border-radius: var(--r); background: linear-gradient(135deg, rgba(108, 123, 255, 0.2), rgba(139, 92, 246, 0.16)); color: var(--ink); text-align: left; transition: filter var(--dur-micro) var(--ease-out); }
+.dprem { display: flex; align-items: center; gap: var(--space-sm); width: 100%; margin-top: var(--space-lg); padding: var(--space-md); border: 1px solid rgba(79, 124, 255, 0.35); border-radius: var(--r); background: linear-gradient(135deg, rgba(79, 124, 255, 0.2), rgba(139, 92, 246, 0.16)); color: var(--ink); text-align: left; transition: filter var(--dur-micro) var(--ease-out); }
 .dprem:hover { filter: brightness(1.15); }
 .dprem .gem { display: inline-flex; width: 38px; height: 38px; align-items: center; justify-content: center; border-radius: 10px; background: var(--grad); color: #fff; }
 .dprem .gem svg { width: 18px; height: 18px; }
@@ -479,7 +780,7 @@ body.dopen .dbg { opacity: 1; pointer-events: auto; }
 .modal.open { display: flex; }
 .modal .box { position: relative; width: min(420px, 100%); padding: var(--space-xl) var(--space-lg) var(--space-lg); background: var(--card); border: 1px solid var(--line-2); border-radius: 22px; box-shadow: var(--shadow-lg); transition: opacity var(--dur-long) var(--ease-out), transform var(--dur-long) var(--ease-out); }
 @starting-style { .modal.open .box { opacity: 0; transform: translateY(10px) scale(0.98); } }
-.modal .box::before { content: ""; display: block; width: 48px; height: 48px; margin-bottom: var(--space-md); border-radius: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E") center / 24px 24px no-repeat, var(--grad); box-shadow: 0 10px 24px -10px rgba(108, 123, 255, 0.8); }
+.modal .box::before { content: ""; display: block; width: 48px; height: 48px; margin-bottom: var(--space-md); border-radius: 14px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='2'/%3E%3Cpath d='m3 7 9 6 9-6'/%3E%3C/svg%3E") center / 24px 24px no-repeat, var(--grad); box-shadow: 0 10px 24px -10px rgba(79, 124, 255, 0.8); }
 .modal .x { position: absolute; top: var(--space-sm); right: var(--space-sm); }
 .modal h3 { font-size: var(--text-2xl); font-weight: 800; }
 .modal .s { margin-top: var(--space-xs); color: var(--muted); font-size: var(--text-sm); }
@@ -512,13 +813,30 @@ footer a:hover { color: var(--ink); }
      crossorigin="anonymous"></script>
 </head>
 <body>
+<aside class="snav" id="snav" aria-label="Navegación del panel">
+  <a class="snlogo" href="/" aria-label="Jitterx Panel Cloud, inicio"><span class="mk" aria-hidden="true"></span><span><b>Jitterx Cloud</b><small>jitterxcloud.shop</small></span></a>
+  <div class="snsec">Panel</div>
+  <button class="sl" type="button" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Inicio</span><i class="sdot" aria-hidden="true"></i></button>
+  <button class="sl" type="button" data-tab="cdn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>Mis CDN</span><span class="snb" id="snbCdn" hidden></span></button>
+  <button class="sl" type="button" data-tab="script"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Script VPS</span><span class="snb" id="snbScr" hidden></span></button>
+  <button class="sl" type="button" data-tab="dns"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg><span>Dominio</span></button>
+  <div class="snsec">Cuenta</div>
+  <button class="sl" type="button" data-tab="perfil"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button>
+  <button class="sl" type="button" data-tab="pagos"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg><span>Pagos</span></button>
+  <a class="sl" href="/guias.html"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14Z"/><path d="M8 7h8M8 11h6"/></svg><span>Guías</span></a>
+  <button class="sl" type="button" data-tab="faq"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01"/></svg><span>FAQ</span></button>
+  <a class="sl" href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M9.8 15.4 9.6 19c.4 0 .6-.2.8-.4l1.9-1.8 3.9 2.9c.7.4 1.2.2 1.4-.7l2.6-12.2c.3-1.1-.4-1.6-1.1-1.3L3.9 11.3c-1.1.4-1.1 1.1-.2 1.3l4 1.3 9.3-5.9c.4-.3.8-.1.5.2"/></svg><span>Soporte Telegram</span></a>
+  <div class="snfoot" id="snUser"></div>
+</aside>
 
 <nav class="nav" aria-label="Principal"><div class="in wrap">
   <div class="lefty"><button class="burger" id="burger" type="button" aria-label="Abrir menú"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="/" aria-label="Jitterx Panel Cloud, inicio"><span class="mk" aria-hidden="true"></span><span class="lt">Jitterx Panel<small>Cloud CDN</small></span></a></div>
+  <div class="crumb" id="crumb"><span>Panel</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg><b id="crumbT">Resumen</b></div>
   <div class="topnav" role="navigation" aria-label="Secciones">
     <button type="button" data-tab="home">Resumen</button><button type="button" data-tab="cdn">CDN</button><button type="button" data-tab="script">Script VPS</button><button type="button" data-tab="dns">Dominio</button><button type="button" data-tab="perfil">Perfil</button>
   </div>
   <div class="authbtns" id="auth">
+    <button class="cchip" id="cChip" type="button" hidden><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg><span id="cChipT"></span><b id="cChipP"></b></button>
     <div class="lang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-lang="es" aria-pressed="true" title="Español">ES</button><button type="button" data-lang="en" aria-pressed="false" title="English">EN</button></div>
     <div class="status" id="status" role="status"><b></b><span id="statusText">Comprobando…</span></div>
     <button class="cta" id="btnLogin" type="button">Entrar</button>
@@ -579,19 +897,39 @@ footer a:hover { color: var(--ink); }
   </div>
 
   <div class="pane" id="paneHome" hidden>
-    <section class="greet"><div><h1 id="hGreet">Hola</h1><p id="hSub"></p></div><div class="greetr"><div class="counter c4" id="hCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><button class="primary" id="hCta" type="button">Contratar CDN</button></div></section>
+    <section class="greet"><svg class="gmap" viewBox="0 0 520 180" aria-hidden="true"><g fill="#2a3245"><circle cx="70" cy="60" r="2"/><circle cx="82" cy="54" r="2"/><circle cx="94" cy="62" r="2"/><circle cx="106" cy="56" r="2"/><circle cx="90" cy="74" r="2"/><circle cx="104" cy="86" r="2"/><circle cx="118" cy="98" r="2"/><circle cx="130" cy="112" r="2"/><circle cx="138" cy="128" r="2"/><circle cx="146" cy="144" r="2"/><circle cx="230" cy="50" r="2"/><circle cx="244" cy="46" r="2"/><circle cx="258" cy="52" r="2"/><circle cx="250" cy="66" r="2"/><circle cx="262" cy="82" r="2"/><circle cx="272" cy="100" r="2"/><circle cx="268" cy="118" r="2"/><circle cx="330" cy="48" r="2"/><circle cx="350" cy="54" r="2"/><circle cx="372" cy="60" r="2"/><circle cx="394" cy="66" r="2"/><circle cx="414" cy="74" r="2"/><circle cx="400" cy="92" r="2"/><circle cx="440" cy="128" r="2"/><circle cx="456" cy="136" r="2"/></g><g fill="none" stroke="#4f7cff" stroke-width="1.2" opacity=".8"><path d="M110 70 Q190 20 250 60"/><path d="M250 60 Q320 30 400 70"/><path d="M130 112 Q200 140 268 110"/><path d="M400 70 Q440 100 448 132"/></g><g fill="#0a0c11" stroke="#7da2ff" stroke-width="2"><circle cx="110" cy="70" r="6"/><circle cx="250" cy="60" r="6"/><circle cx="400" cy="70" r="6"/><circle cx="130" cy="112" r="6"/><circle cx="268" cy="110" r="6"/><circle cx="448" cy="132" r="6"/></g></svg><div><span class="geye" id="hGreet">Hola</span><h1 class="gtit">Tu propio punto de conexión por CloudFront</h1><p id="hSub"></p><span class="gchip">Red de Amazon CloudFront</span></div><div class="greetr"><div class="counter c4" id="hCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><button class="primary" id="hCta" type="button">Contratar CDN</button></div></section>
     <div class="cupbox" id="cupHome" hidden></div>
     <div class="alert" id="hAlert" role="status" hidden></div>
-    <section class="kpis" aria-label="Tu cuenta en cifras">
-      <div class="kpi c1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><div><label>Servicios CDN</label><b id="kA">…</b><small>activos</small></div></div>
-      <div class="kpi c3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><label>Próximo vencimiento</label><b class="sm" id="kB">…</b><small id="kBs">de tus servicios</small></div></div>
-      <div class="kpi c2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></span><div><label>Dominio</label><b class="sm" id="kC">…</b><small id="kCs">registro A</small></div></div>
-      <div class="kpi c4"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><label>Precio CDN</label><b class="sm" id="kD">…</b><small>por 30 días</small></div></div>
+    <section class="kpis k3" aria-label="Tu cuenta en cifras">
+      <div class="kpi2"><div><label>Tráfico de tus CDN</label><b id="kA">—</b><small id="kAs">este ciclo</small></div><svg class="spark" viewBox="0 0 110 44" aria-hidden="true"><path id="kSpark" d="M0 34 L12 30 L24 32 L36 22 L48 26 L60 18 L72 24 L84 12 L96 16 L110 6" fill="none" stroke="#4f7cff" stroke-width="2"/></svg></div>
+      <div class="kpi2"><div><label>Próximo vencimiento</label><b id="kB">—</b><small class="mono" id="kBs">de tus servicios</small></div></div>
+      <div class="kpi2"><div><label>Key del script</label><b id="kC">—</b><small id="kCs">sin key todavía</small></div></div>
     </section>
+    <section class="plans3" aria-label="Planes">
+      <article class="plan3">
+        <div class="pt"><h2>Subdominio</h2><p>Para apuntar un nombre a tu VPS</p></div>
+        <div class="pp"><b>Gratis</b><span>/ 7 días</span></div>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Registro A directo a tu IP</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Propaga en menos de 1 minuto</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sin proxy, solo IPv4</li></ul>
+        <button class="b2x" type="button" data-go="dns">Crear subdominio</button>
+      </article>
+      <article class="plan3 dest">
+        <div class="pt"><h2>CDN CloudFront <span class="recb">Recomendado</span></h2><p>Tu ruta propia hacia tu servidor</p></div>
+        <div class="pp"><b id="pCdnP">—</b><span id="pCdnU">/ 30 días</span></div>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payload listo para HTTP Custom y NetMod</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Puerto 80 WebSocket</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cambio de origen gratis e ilimitado</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Se crea al instante, devolución si falla</li></ul>
+        <button class="primary" type="button" data-go="cdn" id="pCdnB">Contratar CDN CloudFront</button>
+      </article>
+      <article class="plan3">
+        <div class="pt"><h2>Jitterx Script</h2><p>Gestor SSH + BHTTP para tu VPS</p></div>
+        <div class="pp"><b id="pScrP">—</b><span>/ 30 días</span></div>
+        <ul id="pScr"></ul>
+        <button class="b2x" type="button" data-go="script">Ver planes del script</button>
+      </article>
+    </section>
+    <p class="pnote">Pagas con tarjeta, Mercado Pago o PayPal. Si algo falla al crear tu servicio, te devolvemos el dinero solo.</p>
     <div class="homegrid">
       <div class="side">
         <section class="card"><div class="chead"><h2>Mis servicios CDN</h2><a href="#cdn" id="hAll">Ver todos</a></div><div id="hAccs"></div></section>
-        <section class="card"><div class="chead"><h2>Accesos rápidos</h2></div><div class="quick"><button class="qt c1" type="button" data-go="cdn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><b>CDN</b><span>CloudFront hacia tu servidor</span></button><button class="qt c4" type="button" data-go="script"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><b>Script VPS</b><span>Key para tu VPS</span></button><button class="qt c2" type="button" data-go="dns"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></span><b>Dominio</b><span>Subdominio a tu VPS</span></button><button class="qt c3" type="button" data-go="perfil"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><b>Perfil</b><span>Servicios y vencimientos</span></button><a class="qt c5" href="/guias.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><b>Guías</b><span>Paso a paso</span></a><a class="qt c6" href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><b>Telegram</b><span>Soporte y novedades</span></a></div></section>
+        
       </div>
       <div class="side">
         <section class="card"><div class="chead"><h2>Mi dominio</h2></div><div id="hDom"></div></section>
@@ -606,40 +944,81 @@ footer a:hover { color: var(--ink); }
   </div>
 
   <div class="pane" id="paneCdn" hidden>
-    <section class="shead"><div class="counter c4" id="cdnCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><div><h1>CDN CloudFront</h1><p>Tu propio punto de conexión por CloudFront hacia tu servidor. Elige el origen y el nombre de tu ruta, paga y se crea al momento.</p></div></section>
+    <section class="cw-hero">
+      <div class="cw-hero-t">
+        <span class="cw-eye">CloudFront · CDN</span>
+        <h1>De tu servidor a CloudFront<span class="cw-dot">.</span></h1>
+        <p>Tu propio punto de conexión por la red de Amazon, con el payload listo para pegar en tu app. Lo creas en dos pasos y queda activo al momento.</p>
+        <div class="cw-tags"><span>WebSocket</span><span>Puerto 80</span><span>SSL de AWS</span><span>Payload listo</span></div>
+      </div>
+      <div class="counter c4" id="cdnCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div>
+    </section>
     <div class="cupbox" id="cupCdn" hidden></div>
     <div id="cdnPrueba"></div>
-    <div class="grid cdn">
-      <section class="card box-pad">
-        <h2><span class="ic c1" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span>Contratar un servicio</h2>
-        <div class="cdnprice ticks" id="cdnPrice" hidden><b id="cdnPriceN"></b><span id="cdnPriceS">por servicio, 30 días</span></div>
-        <div id="cdnGate" style="margin-top:var(--space-md)"></div>
-        <div id="cdnForm" hidden>
-          <p class="paylbl" id="paySelLbl">1. Elige cómo pagar</p><div class="paysel" id="paySel" role="radiogroup" aria-labelledby="paySelLbl"></div>
-          <p class="paylbl" style="margin-bottom:var(--space-xs)">2. Datos de tu servicio</p>
-          <div class="f"><label for="cdnOrigin">Origen (dominio o IP de tu servidor)</label><div class="field"><input id="cdnOrigin" name="origen" placeholder="mi-servidor.com o 203.0.113.10" autocomplete="off" autocapitalize="none" spellcheck="false"></div></div>
-          <div class="f"><label for="cdnSlug">Nombre de tu ruta</label><div class="field cdnpath"><span id="cdnPre">/</span><input id="cdnSlug" name="ruta" placeholder="miruta" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"></div><div class="hint">2 a 20 letras minúsculas o números, sin guiones ni espacios. Delante va un prefijo propio de tu cuenta.</div></div>
-          <div class="cdnprev" id="cdnPrev" hidden></div>
+
+    <section class="cw-wrap" aria-labelledby="cwTit">
+      <div class="cw-head"><h2 id="cwTit">Crea tu CDN</h2><span class="cw-sub">Completa los pasos; el resumen se actualiza solo.</span></div>
+      <div class="cw-grid">
+        <div class="cw-steps">
+          <div id="cdnGate"></div>
+          <div id="cdnForm" hidden>
+            <div class="cw-step" id="cwS1"><div class="cw-num"><span>01</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="cw-body">
+              <h3>Tu servidor</h3><p class="cw-help">El dominio o la IP pública de tu servidor. Debe aceptar WebSocket en el puerto 80.</p>
+              <div class="f"><label for="cdnOrigin">Origen</label><div class="field cw-field"><input id="cdnOrigin" name="origen" placeholder="mi-servidor.com o 203.0.113.10" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="cw-chip" id="cwTipo" hidden></span></div></div>
+            </div></div>
+            <div class="cw-step" id="cwS2"><div class="cw-num"><span>02</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="cw-body">
+              <h3>Tu ruta</h3><p class="cw-help">2 a 20 letras minúsculas o números. Delante va un prefijo propio de tu cuenta.</p>
+              <div class="f"><label for="cdnSlug">Nombre de la ruta</label><div class="field cdnpath cw-field"><span id="cdnPre">/</span><input id="cdnSlug" name="ruta" placeholder="miruta" maxlength="20" autocomplete="off" autocapitalize="none" spellcheck="false"><span class="cw-len" id="cwLen">0/20</span></div></div>
+            </div></div>
+            <div class="cw-step" id="cwS3"><div class="cw-num"><span>03</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></div><div class="cw-body">
+              <h3 id="paySelLbl">Cómo pagar</h3><p class="cw-help">Tarjeta en la web, Mercado Pago o PayPal.</p>
+              <div class="paysel" id="paySel" role="radiogroup" aria-labelledby="paySelLbl"></div>
+            </div></div>
+          </div>
+        </div>
+
+        <aside class="cw-sum card" aria-labelledby="cwSumT">
+          <div class="cw-sum-h"><span class="cw-eye">Vista previa</span><h3 id="cwSumT">Tu nuevo CDN</h3></div>
+          <dl class="cw-rows">
+            <div><dt>Ruta</dt><dd><code id="cwRuta">/…</code></dd></div>
+            <div><dt>Origen</dt><dd><code id="cwOrig">—</code></dd></div>
+            <div><dt>Host CDN</dt><dd>Se asigna al crearlo</dd></div>
+            <div><dt>Puerto</dt><dd>80</dd></div>
+            <div><dt>Duración</dt><dd>30 días · renovable</dd></div>
+          </dl>
+          <div class="cdnprice ticks" id="cdnPrice" hidden><b id="cdnPriceN"></b><span id="cdnPriceS">por servicio, 30 días</span></div>
           <button class="primary" id="cdnGo" type="button"><span class="spinner"></span><span id="cdnGoT">Pagar y crear mi CDN</span></button>
           <ul class="trust">
-            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Pago seguro con Mercado Pago o PayPal</li>
             <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Se crea al instante</li>
             <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Devolución automática si falla</li>
+            <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cambiar el origen es gratis</li>
           </ul>
+          <p class="cw-note" id="cwMax">Hasta 2 servicios por cuenta.</p>
           <div class="msg" id="cdnMsg" role="status"></div>
           <div id="cdnBrick"></div><div id="cdnBrickPp"></div>
-        </div>
-        <details class="guide"><summary>Cómo usar tu CDN</summary><ol>
-          <li>Escribe el <b>origen</b>: el dominio o la IP pública de tu servidor (debe aceptar WebSocket en el puerto 80).</li>
-          <li>Elige el nombre de tu <b>ruta</b>, paga y espera unos segundos a que el servicio quede <b>Activo</b>.</li>
-          <li>Copia el <b>payload CloudFront</b> de tu servicio y pégalo en tu app (HTTP Custom, NetMod…) con el <b>host CDN</b> y el <b>puerto 80</b>.</li>
-          <li>Antes de que venza, pulsa <b>Renovar</b> para sumar otros 30 días. Cambiar el origen no tiene costo.</li>
-        </ol></details>
-      </section>
-      <section class="card"><div class="chead"><h2>Mis servicios CDN</h2><span class="dim num" id="cdnCount"></span></div><div class="msg" id="cdnMsg2" role="status"></div><div id="cdnRenPay"></div><div id="cdnBrick2"></div><div id="cdnBrick2Pp"></div><div id="cdnList"></div></section>
-    </div>
-  </div>
+        </aside>
+      </div>
+    </section>
 
+    <section class="card cw-mine"><div class="chead"><h2>Mis servicios CDN</h2><span class="dim num" id="cdnCount"></span></div><div class="msg" id="cdnMsg2" role="status"></div><div id="cdnRenPay"></div><div id="cdnBrick2"></div><div id="cdnBrick2Pp"></div><div id="cdnList"></div></section>
+
+    <section class="cw-how" aria-labelledby="cwHowT">
+      <div class="cw-head"><h2 id="cwHowT">Todo listo en tres pasos</h2></div>
+      <ol class="cw-cards">
+        <li><span class="cw-n">01</span><h3>Crea tu CDN</h3><p>Escribe el origen y el nombre de tu ruta, paga y en segundos queda <b>Activo</b>.</p></li>
+        <li><span class="cw-n">02</span><h3>Copia el payload</h3><p>En <b>Mis servicios</b> pulsa <b>Copiar todo</b>: host CDN, puerto 80 y el payload CloudFront.</p></li>
+        <li><span class="cw-n">03</span><h3>Conéctate</h3><p>Pégalo en HTTP Custom, NetMod u otra app compatible y conecta. Antes de que venza, <b>Renovar</b> suma 30 días.</p></li>
+      </ol>
+    </section>
+
+    <section class="cw-faq" aria-labelledby="cwFaqT">
+      <div class="cw-head"><h2 id="cwFaqT">Preguntas rápidas</h2></div>
+      <details><summary>¿Cuánto dura un servicio?</summary><p>30 días desde que se crea. Puedes renovarlo cuando quieras y se suman otros 30 días a lo que te queda.</p></details>
+      <details><summary>¿Puedo cambiar mi servidor después?</summary><p>Sí. En <b>Mis servicios</b> pulsa <b>Cambiar origen</b>; es gratis y la ruta sigue siendo la misma.</p></details>
+      <details><summary>¿Qué pasa si falla la creación?</summary><p>Si el servicio no se puede crear después de pagar, el dinero se devuelve automáticamente al mismo medio de pago.</p></details>
+      <details><summary>¿Cuántos servicios puedo tener?</summary><p>Hasta 2 por cuenta. Si necesitas más, escríbenos por Telegram.</p></details>
+    </section>
+  </div>
   <div class="pane" id="paneScript" hidden>
     <section class="shead"><div><h1>Jitterx Script</h1><p>Gestor SSH + BHTTP para tu VPS. Elige tu plan, paga y recibe tu key al instante.</p></div></section>
     <div class="grid cdn">
@@ -686,19 +1065,11 @@ footer a:hover { color: var(--ink); }
     </section>
   </div>
 
-  <div class="pane" id="panePerfil" hidden>
-    <section class="shead"><div><h1>Mi perfil</h1><p>Tus servicios, tu dominio y tu sesión.</p></div></section>
-    <div class="grid">
-      <section class="card"><div id="perfilBox"></div></section>
-      <aside class="card">
-        <div class="chead"><h2>Seguridad</h2></div>
-        <ul class="rules">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg><span>Entras con un código enviado a tu correo: no hay contraseñas que robar.</span></li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg><span>Sesión activa en este dispositivo.</span></li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-4M12 8h.01"/></svg><span>Soporte: escríbenos por <a href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer">Telegram</a>.</span></li>
-        </ul>
-      </aside>
-    </div>
+  <div class="pane" id="panePerfil" hidden><div id="perfilBox"></div></div>
+
+  <div class="pane" id="panePagos" hidden>
+    <section class="pg-h"><div><h1>Pagos</h1><p>Todo lo que pagaste en Jitterx Cloud y si se entregó.</p></div></section>
+    <section class="card pg-card"><div id="pagosBox"><div class="hint">Cargando…</div></div></section>
   </div>
 
   <ol class="stepsrow" id="steps">
@@ -728,6 +1099,7 @@ footer a:hover { color: var(--ink); }
   <div class="dsec">Cuenta</div>
   <button class="dlink" type="button" data-tab="perfil"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>Perfil</button>
   <details class="dmas" id="dMas"><summary class="dlink"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></svg>Más<svg aria-hidden="true" class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></summary>
+    <button class="dlink" type="button" data-tab="pagos">Pagos</button>
     <button class="dlink" type="button" data-tab="faq">Preguntas frecuentes</button>
     <a class="dlink" href="/guias.html">Guías y tutoriales</a>
     <a class="dlink" href="/guia-cdn-cloudfront.html">Cómo usar tu CDN</a>
@@ -766,6 +1138,7 @@ footer a:hover { color: var(--ink); }
   </div>
 </div>
 
+<nav class="btabs" id="btabs" aria-label="Secciones"><button type="button" data-tab="home"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Inicio</span></button><button type="button" data-tab="cdn"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg><span>CDN</span></button><button type="button" data-tab="script"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg><span>Script</span></button><button type="button" data-tab="dns"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg><span>Dominio</span></button><button type="button" data-tab="perfil"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Perfil</span></button></nav>
 <footer><div class="wrap in"><span><b>Jitterx Panel Cloud</b>, © <span id="year"></span>. CDN CloudFront y subdominios para tu VPS.</span><nav class="fl" aria-label="Enlaces del sitio"><a href="/guias.html">Guías</a><a href="/acerca.html">Acerca de</a><a href="/contacto.html">Contacto</a><a href="/privacidad.html">Política de privacidad</a><a href="/terminos.html">Términos de uso</a></nav></div></footer>
 
 <script>
@@ -867,12 +1240,12 @@ $('#go').onclick=async()=>{
   }
 };
 /* ---------- navegación ---------- */
-const PANES={home:'paneHome',cdn:'paneCdn',script:'paneScript',dns:'paneDns',perfil:'panePerfil',faq:'paneFaq'};
+const PANES={home:'paneHome',cdn:'paneCdn',script:'paneScript',dns:'paneDns',perfil:'panePerfil',pagos:'panePagos',faq:'paneFaq'};
 let vista='home', ultimoDns=null;
 const esc=t=>String(t).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 
 /* ---------- menú lateral ---------- */
-function pintarBadgesMenu(){
+function pintarBadgesMenu(){ pintarNavBadges();
   const e=document.getElementById('bCdn'); if(!e) return;
   const n=((cdnData&&cdnData.services)||[]).length; e.textContent=n; e.hidden=!(sesion&&n>0);
 }
@@ -893,7 +1266,7 @@ $("#burger").onclick=()=>abrirMenu(true);
 $('#dclose').onclick=$('#dbg').onclick=()=>abrirMenu(false);
 document.addEventListener('keydown',e=>{ if(e.key==="Escape") abrirMenu(false); });
 document.querySelectorAll('.dlink[data-tab]').forEach(b=>b.onclick=()=>{ abrirMenu(false); tab(b.dataset.tab); });
-document.querySelectorAll('.topnav [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
+document.querySelectorAll('.topnav [data-tab],.snav [data-tab],.btabs [data-tab]').forEach(b=>b.onclick=()=>tab(b.dataset.tab));
 document.getElementById('dPrem').onclick=()=>{ abrirMenu(false); tab('cdn'); };
 (function(){ // deslizar hacia la izquierda cierra el menú
   const d=document.getElementById('drawer'); let x0=null,y0=0;
@@ -902,10 +1275,12 @@ document.getElementById('dPrem').onclick=()=>{ abrirMenu(false); tab('cdn'); };
 })();
 $("#dAuth").onclick=()=>{ abrirMenu(false); const b=document.querySelector('#btnLogout,#btnLogin'); if(b) b.click(); };
 
+const TITULOS={home:'Inicio',cdn:'Mis CDN',script:'Script VPS',dns:'Dominio',perfil:'Perfil',pagos:'Pagos',faq:'Preguntas frecuentes'};
 function tab(which){
   if(!PANES[which]) which='home';
   vista=which;
-  document.querySelectorAll('.topnav [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===which));
+  document.querySelectorAll('.topnav [data-tab],.snav [data-tab],.btabs [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===which));
+  const ct=document.getElementById('crumbT'); if(ct) ct.textContent=TITULOS[which]||'';
   for(const [k,id] of Object.entries(PANES)) $('#'+id).hidden = k!==which;
   history.replaceState(null,'','#'+which);
   // La cabecera con contador solo acompaña a la vista de subdominios
@@ -916,7 +1291,8 @@ function tab(which){
   if(which==='cdn'){ pintarCdn(); cdnRecargar(); }
   if(which==='script'){ pintarScript(); scrRecargar(); }
   if(which==='home'){ pintarHome(); if(sesion&&!cdnData&&!cdnCargando) cdnRecargar(); }
-  if(which==='perfil'){ paintPerfil(); if(sesion&&!cdnData&&!cdnCargando) cdnRecargar(); }
+  if(which==='perfil'){ paintPerfil(); if(sesion&&!cdnData&&!cdnCargando) cdnRecargar(); cargarCuenta(); if(sesion&&!scrData) scrRecargar(); }
+  if(which==='pagos'){ pintarPagos(); cargarCuenta(); }
 }
 
 /* ---------- contador de subdominios ---------- */
@@ -973,40 +1349,72 @@ function cerrarBrick(){ if(brickCtl){try{brickCtl.unmount()}catch{}brickCtl=null
 const RECHAZO={cc_rejected_insufficient_amount:'Fondos insuficientes en la tarjeta.',cc_rejected_bad_filled_card_number:'Revisa el número de la tarjeta.',cc_rejected_bad_filled_date:'Revisa la fecha de vencimiento.',cc_rejected_bad_filled_security_code:'Revisa el código de seguridad.',cc_rejected_high_risk:'Pago rechazado por seguridad. Prueba con otra tarjeta.',cc_rejected_card_disabled:'La tarjeta está inhabilitada para compras online.'};
 
 /* ---------- perfil ---------- */
+let cuentaData=null, cuentaCargando=false;
+async function cargarCuenta(){
+  if(!sesion||cuentaCargando) return; cuentaCargando=true;
+  try{ const j=await api('/api/cdn?que=cuenta'); if(!j.error) cuentaData=j; }catch{} finally{ cuentaCargando=false; }
+  if(vista==='perfil') paintPerfil(); if(vista==='pagos') pintarPagos();
+}
+const MET={mp:'Mercado Pago',paypal:'PayPal'};
+const EPAGO={entregado:['Entregado',''],pendiente:['En proceso',' warn'],devuelto:['Devuelto',' off'],fallido:['Revisión',' off']};
+function montoTxt(p){ return p.moneda==='USD'?usd(p.monto):money(p.monto); }
+function filaPago(p,full){
+  const [et,cl]=EPAGO[p.estado]||[p.estado,''], ic=p.tipo==='script'?['KEY','pg-k']:['CDN','pg-c'];
+  return '<div class="pg-r'+(full?' full':'')+'"><span class="pg-i '+ic[1]+'">'+ic[0]+'</span><div class="pg-t"><b>'+esc(p.detalle)+(p.cupon?' <em>con cupón</em>':'')+'</b><small>'+new Date(p.creado).toLocaleDateString(JX_LOC,{day:'numeric',month:'short',year:'numeric'})+' · '+esc(MET[p.metodo]||p.metodo)+'</small></div><div class="pg-m"><b class="mono">'+esc(montoTxt(p))+'</b><span class="pill'+cl+'">'+et+'</span></div></div>';
+}
+function pintarPagos(){
+  const box=document.getElementById('pagosBox'); if(!box) return;
+  if(!sesion){ box.innerHTML='<div class="empty">Inicia sesión para ver tus pagos.<br><button class="primary inline" type="button" id="pgIn">Entrar</button></div>'; document.getElementById('pgIn').onclick=()=>openModal('login'); return; }
+  if(!cuentaData){ box.innerHTML='<div class="hint">Cargando tus pagos…</div>'; return; }
+  const l=cuentaData.pagos||[];
+  const ars=l.filter(p=>p.estado==='entregado'&&p.moneda!=='USD').reduce((t,p)=>t+Number(p.monto||0),0), us=l.filter(p=>p.estado==='entregado'&&p.moneda==='USD').reduce((t,p)=>t+Number(p.monto||0),0);
+  box.innerHTML=(l.length?'<div class="pg-sum"><div><small>Pagos</small><b>'+l.length+'</b></div><div><small>Total en pesos</small><b>'+money(ars)+'</b></div>'+(us?'<div><small>Total en dólares</small><b>'+usd(us)+'</b></div>':'')+'</div>'+l.map(p=>filaPago(p,true)).join(''):'<div class="empty">Todavía no hay pagos registrados.<br><small>Los pagos se registran desde diciembre de 2026.</small></div>');
+}
 function paintPerfil(){
   const box=$('#perfilBox');
   if(!sesion){
-    box.innerHTML='<div class="guest"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'+
-      '<p>Inicia sesión para ver tu perfil, tus servicios CDN y tu dominio.</p>'+
-      '<button class="primary inline" id="pLogin" type="button">Entrar o registrarme</button></div>';
+    box.innerHTML='<section class="card"><div class="guest"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'+
+      '<p>Inicia sesión para ver tu perfil, tus servicios y tus pagos.</p>'+
+      '<button class="primary inline" id="pLogin" type="button">Entrar o registrarme</button></div></section>';
     $('#pLogin').onclick=()=>openModal('login');
     return;
   }
-  const nombre=sesion.nombre||sesion.email.split('@')[0];
-  const ini=(nombre[0]||'U').toUpperCase();
-  const sv=(cdnData&&cdnData.services)||[];
-  const dom=JSON.parse(localStorage.getItem('jx_record')||'null');
-  const prox=sv.filter(x=>x.expira).sort((a,b)=>a.expira-b.expira)[0];
-  const tarjetas=sv.map(x=>{
-    const [et,cl]=cdnEstado(x.estado);
-    if(!x.expira) return '<div class="rec"><div class="top"><span class="name">'+esc(x.path)+'</span><span class="pill'+cl+'">'+et+'</span></div></div>';
-    const r=restante(x.expira), pct=Math.max(2,Math.min(100,Math.round(r.left/(30*864e5)*100))), pronto=r.left<=3*864e5;
-    return '<div class="rec"><div class="top"><span class="name">'+esc(x.path)+'</span><span class="pill'+cl+'">'+et+'</span></div>'+
-      '<div class="time"><small>Quedan <b>'+r.txt+'</b>, vence el '+fmt(x.expira)+'</small><div class="bar"><i class="'+(pronto?'low':'')+'" style="width:'+pct+'%"></i></div>'+
-      (pronto?'<small class="warnline">Vence pronto: renuévalo desde la sección CDN.</small>':'')+'</div></div>';
-  }).join('');
+  const nombre=sesion.nombre||sesion.email.split('@')[0], ini=(nombre[0]||'U').toUpperCase();
+  const sv=((cdnData&&cdnData.services)||[]).filter(x=>!x.dePruebas), ks=(scrData&&scrData.keys)||[];
+  const kAct=ks.filter(k=>k.estado&&k.estado.expira&&k.estado.expira*1000>Date.now());
+  const svAct=sv.filter(x=>x.expira&&x.expira>Date.now());
+  const pro=svAct.length>0||kAct.length>0;
+  const c=cuentaData||{}, alta=c.alta, pagos=c.pagos||[];
+  const dias=alta?Math.max(1,Math.floor((Date.now()-alta)/864e5)):null;
+  const tb=sv.reduce((t,x)=>t+(x.trafico&&x.trafico.bytes?Number(x.trafico.bytes):0),0), hayT=sv.some(x=>x.trafico&&x.trafico.bytes!=null);
+  const desde=alta?new Date(alta).toLocaleDateString(JX_LOC,{month:'long',year:'numeric'}):'';
+  const tg=(id,on,t,d)=>'<button type="button" class="pf-tg" data-pref="'+id+'" aria-pressed="'+on+'"><span><b>'+t+'</b><small>'+d+'</small></span><i aria-hidden="true"><s></s></i></button>';
+  const svs=[...sv.map(x=>{ const r=x.expira?restante(x.expira):null; return {t:x.path,k:'CDN',d:r?(r.left>0?r.txt:'Vencido'):'—',pct:r?Math.max(2,Math.min(100,Math.round(r.left/(30*864e5)*100))):0,low:r&&r.left<3*864e5}; }),
+    ...ks.map(k=>{ const e=k.estado||{}, ms=e.expira?e.expira*1000:0, left=ms-Date.now(); return {t:k.key,k:'KEY',d:ms?(left>0?restaTxt(left):'Vencida'):'Sin activar',pct:ms?Math.max(2,Math.min(100,Math.round(left/(k.dias*864e5)*100))):100,low:ms&&left<3*864e5}; })];
   box.innerHTML=
-    '<div class="phead"><div class="avatar">'+esc(ini)+'</div><div class="info"><b>'+esc(nombre)+'</b><small>'+esc(sesion.email)+'</small></div></div>'+
-    '<div class="plist">'+
-      '<div class="it"><span>Servicios CDN</span><b>'+(sv.length||'—')+'</b></div>'+
-      '<div class="it"><span>Dominio activo</span><b>'+(dom&&dom.expiresAt>Date.now()?esc(dom.name):'—')+'</b></div>'+
-      '<div class="it"><span>Próximo vencimiento</span><b>'+(prox?restante(prox.expira).txt:'—')+'</b></div>'+
-    '</div>'+
-    (sv.length?'<h3 class="subh">Mis servicios CDN y días restantes</h3>'+tarjetas:'<p class="hint" style="margin-top:var(--space-md)">'+(cdnCargando?'Cargando tus servicios…':'Todavía no tienes servicios CDN.')+'</p>')+
-    '<button class="upg" id="pUpg">'+(sv.length?'Renovar o contratar otro CDN':'Contratar mi CDN')+'</button>'+
-    '<button class="danger" id="pOut">Cerrar sesión</button>';
-  $('#pUpg').onclick=()=>tab('cdn');
-  $('#pOut').onclick=()=>cerrarSesion();
+    '<section class="card pf-hero"><div class="pf-cover"></div><div class="pf-row"><div class="pf-av">'+esc(ini)+'</div><div class="pf-id"><div class="pf-n"><h1>'+esc(nombre)+'</h1><span class="pf-badge'+(pro?'':' off')+'">'+(pro?'Cliente Pro':'Cliente')+'</span></div><p>'+esc(sesion.email)+(desde?' · cliente desde '+esc(desde):'')+' · prefijo <span class="mono">/'+esc((cdnData&&cdnData.prefijo)||'…')+'</span></p></div><button class="b2x" type="button" id="pfOut">Cerrar sesión</button></div></section>'+
+    '<section class="pf-stats">'+
+      '<div class="kpi2"><div><label>Servicios activos</label><b>'+(svAct.length+kAct.length)+'</b><small>'+svAct.length+' CDN · '+kAct.length+(kAct.length===1?' key':' keys')+'</small></div></div>'+
+      '<div class="kpi2"><div><label>Días con nosotros</label><b>'+(dias??'—')+'</b><small>'+(desde?'desde '+esc(desde):'—')+'</small></div></div>'+
+      '<div class="kpi2"><div><label>Tráfico de tus CDN</label><b>'+(hayT?esc(fmtBytes(tb)):'—')+'</b><small>este ciclo</small></div></div>'+
+      '<div class="kpi2"><div><label>Pagos</label><b>'+pagos.length+'</b><small>'+(pagos.some(p=>p.cupon)?'con cupón incluido':'registrados')+'</small></div></div>'+
+    '</section>'+
+    '<section class="pf-grid"><div class="pf-col">'+
+      '<div class="card"><div class="chead"><h2>Últimos pagos</h2>'+(pagos.length>4?'<a href="#pagos" id="pfAll">Ver todos</a>':'')+'</div>'+(cuentaData?(pagos.length?pagos.slice(0,4).map(p=>filaPago(p)).join(''):'<p class="hint">Todavía no hay pagos registrados.</p>'):'<p class="hint">Cargando…</p>')+'</div>'+
+      '<div class="card"><div class="chead"><h2>Tus servicios</h2></div>'+(svs.length?svs.map(v=>'<div class="pf-s"><span class="pg-i '+(v.k==='KEY'?'pg-k':'pg-c')+'">'+v.k+'</span><div><b class="mono">'+esc(v.t)+'</b><span class="sv-mb"><i style="width:'+v.pct+'%'+(v.low?';background:var(--warn)':'')+'"></i></span></div><small>'+esc(v.d)+'</small></div>').join(''):'<p class="hint">Todavía no tienes servicios. <a href="#cdn" class="textlink" id="pfCdn">Contrata tu CDN</a>.</p>')+'</div>'+
+    '</div><div class="pf-col">'+
+      '<div class="card"><div class="chead"><h2>Avisos</h2></div>'+tg('aviso',c.prefs?c.prefs.aviso!==false:true,'Avisarme antes de que venza','Te escribimos 3 días antes, a '+esc(sesion.email))+'<div class="msg" id="pfMsg" role="status"></div></div>'+
+      '<div class="card"><div class="chead"><h2>Inicios de sesión recientes</h2></div>'+((c.sesiones||[]).length?(c.sesiones||[]).slice(0,5).map((x,i)=>'<div class="pf-ses"><span>'+esc(x.nombre)+'</span><small>'+(x.id===device?'Este dispositivo':new Date(x.t).toLocaleDateString(JX_LOC,{day:'numeric',month:'short'})+' '+new Date(x.t).toLocaleTimeString(JX_LOC,{hour:'2-digit',minute:'2-digit'}))+'</small></div>').join(''):'<p class="hint">Aparecerán aquí desde tu próximo inicio de sesión.</p>')+'<p class="hint" style="margin:8px 0 0">Entras con un código a tu correo, sin contraseñas. ¿Ves algo raro? Escríbenos por <a class="textlink" href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer">Telegram</a>.</p></div>'+
+    '</div></section>';
+  $('#pfOut').onclick=()=>cerrarSesion();
+  const al=document.getElementById('pfAll'); if(al) al.onclick=e=>{e.preventDefault();tab('pagos');};
+  const pc=document.getElementById('pfCdn'); if(pc) pc.onclick=e=>{e.preventDefault();tab('cdn');};
+  box.querySelectorAll('[data-pref]').forEach(b=>b.onclick=async()=>{
+    const on=b.getAttribute('aria-pressed')!=='true'; b.setAttribute('aria-pressed',String(on));
+    const j=await cdnApi('/api/cdn',{accion:'prefs',prefs:{[b.dataset.pref]:on}}).catch(e=>({error:e.message}));
+    if(j.error){ b.setAttribute('aria-pressed',String(!on)); cdnMsg('pfMsg','err',j.error); return; }
+    if(cuentaData) cuentaData.prefs=j.prefs; cdnMsg('pfMsg','ok',on?'Listo: te avisaremos antes de que venza.':'Listo: no te enviaremos avisos de vencimiento.');
+  });
 }
 
 const copyIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
@@ -1078,7 +1486,7 @@ function pintarCdn(){
   const aviso=(txt,btn,fn)=>{ gate.innerHTML='<div class="hint">'+esc(txt)+'</div><button class="primary inline" id="cdnGateBtn" type="button" style="margin-top:var(--space-md)"><span>'+btn+'</span></button>'; g('cdnGateBtn').onclick=fn; form.hidden=true; };
   g('cdnPrice').hidden=!p; if(p) g('cdnPriceN').textContent=p;
   g('cdnCount').textContent='';
-  if(!sesion){ aviso('Inicia sesión para contratar y administrar tus servicios CDN.','Entrar',()=>openModal('login')); lista.innerHTML=''; return; }
+  if(!sesion){ aviso('Inicia sesión para contratar y administrar tus servicios CDN.','Entrar',()=>openModal('login')); lista.innerHTML=''; g('cdnGoT').textContent='Entrar para contratar'; g('cdnGo').disabled=false; return; }
   if(cdnErr){ aviso(cdnErr,'Reintentar',cdnRecargar); lista.innerHTML=''; return; }
   if(!cdnData){ gate.innerHTML='<div class="hint">Cargando…</div>'; form.hidden=true; return; }
   gate.innerHTML=''; form.hidden=false;
@@ -1088,18 +1496,11 @@ function pintarCdn(){
   const lleno=!cdnData.admin&&sv.length>=cdnData.max; g('cdnGo').disabled=lleno||cdnBusy;
   pintarPrueba();
   if(lleno&&!cdnBusy&&g('cdnMsg').className==='msg') cdnMsg('cdnMsg','err','Ya tienes el máximo de servicios ('+cdnData.max+'). Renueva uno de los que tienes.');
-  lista.innerHTML=sv.length?sv.map(x=>{
-    const [et,cl]=cdnEstado(x.estado), pay='GET '+x.path+' HTTP/1.1[crlf]Host: '+x.host+'[lf]Connection: Upgrade[lf]Upgrade: websocket[crlf][crlf]';
-    return '<div class="rec ticks"><div class="top"><span class="name">'+esc(x.path)+'</span>'+(x.dePruebas?'<span class="pill prem">Servicio de pruebas</span>':'<span class="pill'+cl+'">'+et+'</span>')+'</div>'+
-      (x.expira?(()=>{ const r=restante(x.expira), pct=Math.max(2,Math.min(100,Math.round(r.left/(30*864e5)*100))); return '<div class="cdntime" style="margin:0 0 var(--space-md)"><div class="days"><b>'+(r.d>0?r.d:r.txt)+'</b><span>'+(r.d>0?(r.d===1?'día restante':'días restantes'):'restantes')+', vence el '+new Date(x.expira).toLocaleDateString(JX_LOC)+'</span></div><div class="bar"><i class="'+(r.left<3*864e5?'low':'')+'" style="width:'+pct+'%"></i></div></div>'; })():'')+
-      '<div class="cred">'+(x.host?row('Host CDN',x.host)+row('Puerto',80):'')+row('Ruta',x.path)+row('Origen',x.origin||'—')+(x.trafico?'<div class="row"><span>Tráfico</span><code>'+esc(fmtTrafico(x.trafico))+'</code></div>':'')+'</div>'+
-      (x.host?payBlock('Payload CloudFront',pay)+'<button class="pcopy" type="button" data-copy="'+esc(x.host+':80\n'+pay)+'" style="margin-left:var(--space-xs);margin-top:var(--space-sm)">'+copyIcon+'Copiar todo</button>':'')+
-      (x.dePruebas?'<p class="hint">Se presta a los clientes de prueba durante 1 hora. Su origen lo maneja el sistema: no lo cambies a mano.</p><div class="cdnact">'+''+'</div>'
-      :'<div class="cdnact"><button class="pcopy" type="button" data-cdn="renovar" data-id="'+esc(x.id)+'">Renovar'+(p?' por '+p:'')+'</button>'+''+'<button class="pcopy" type="button" data-cdn="origen" data-id="'+esc(x.id)+'">Cambiar origen</button></div>')+
-      '<div class="cdnedit" hidden><input class="cdnoin" placeholder="nuevo.dominio.com o IP" value="'+esc(x.origin||'')+'" autocapitalize="none" spellcheck="false"><button class="pcopy" type="button" data-cdn="guardar" data-id="'+esc(x.id)+'">Guardar</button></div></div>';
-  }).join(''):'<div class="empty">Aún no tienes servicios CDN.<br>Contrata el primero con el formulario de arriba.</div>';
-  lista.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy));
+  lista.innerHTML=sv.length?cdnVistaServicios(sv,p):'<div class="empty">Aún no tienes servicios CDN.<br>Contrata el primero con el formulario de arriba.</div>';
+  lista.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>copiarBtn(b,b.dataset.copy));
   lista.querySelectorAll('button[data-cdn]').forEach(b=>b.onclick=()=>cdnAccion(b));
+  lista.querySelectorAll('button[data-sel]').forEach(b=>b.onclick=()=>{ cdnSel=b.dataset.sel; pintarCdn(); });
+  lista.querySelectorAll('button[data-app]').forEach(b=>b.onclick=()=>{ cdnApp=b.dataset.app; try{localStorage.setItem('jx_app',cdnApp)}catch{} pintarCdn(); });
 }
 // Operaciones gratuitas: cambiar origen (cualquier cliente) y crear/renovar sin cobro (solo administrador).
 async function cdnLanzar(body,msgOk,msgId){
@@ -1151,8 +1552,49 @@ function pintarPrueba(){
   tick(); pruebaTimer=setInterval(tick,1000);
 }
 
+// ---------- Mis servicios: lista + detalle con payload por app ----------
+let cdnSel=null, cdnApp='hc', cdnPrueba={};
+try{ const a=localStorage.getItem('jx_app'); if(a) cdnApp=a; }catch{}
+const APPS={hc:{n:'HTTP Custom',h:'En HTTP Custom: pega el payload en «Payload» y en «Remote proxy» pon el host CDN con el puerto 80.'},nm:{n:'NetMod',h:'En NetMod: elige SSH + Payload, pega el payload y usa el host CDN como proxy con el puerto 80.'},hi:{n:'HTTP Injector',h:'En HTTP Injector: pega el payload en «Payload» y pon el host CDN en «Proxy remoto», puerto 80.'}};
+function copiarBtn(b,t){ navigator.clipboard.writeText(t).then(()=>{ b.classList.add('done'); setTimeout(()=>b.classList.remove('done'),1400); }).catch(()=>{}); }
+function cdnVistaServicios(sv,p){
+  if(!sv.some(x=>x.id===cdnSel)) cdnSel=sv[0].id;
+  const x=sv.find(y=>y.id===cdnSel)||sv[0];
+  const lst=sv.map(y=>{ const [et,cl]=y.dePruebas?['Pruebas',' prem']:cdnEstado(y.estado), r=y.expira?restante(y.expira):null, pct=r?Math.max(2,Math.min(100,Math.round(r.left/(30*864e5)*100))):0;
+    return '<button type="button" class="sv-mi'+(y.id===x.id?' on':'')+'" data-sel="'+esc(y.id)+'"><span class="sv-mt"><span class="mono">'+esc(y.path)+'</span><span class="pill'+cl+'">'+et+'</span></span>'+
+      (r?'<span class="sv-mb"><i style="width:'+pct+'%"></i></span><span class="sv-mf"><span>'+(r.d>0?r.d+(r.d===1?' día':' días'):r.txt)+' restantes</span><span>'+(y.trafico&&y.trafico.bytes!=null?esc(fmtBytes(y.trafico.bytes)):'')+'</span></span>':'')+'</button>'; }).join('');
+  const [et,cl]=x.dePruebas?['Servicio de pruebas',' prem']:cdnEstado(x.estado), r=x.expira?restante(x.expira):null;
+  const frac=r?Math.max(0.02,Math.min(1,r.left/(30*864e5))):0, C=2*Math.PI*24;
+  const pay='GET '+x.path+' HTTP/1.1[crlf]Host: '+x.host+'[lf]Connection: Upgrade[lf]Upgrade: websocket[crlf][crlf]';
+  const ln=(n,k,v,t,ck,cv)=>'<div><span class="sv-ln">'+n+'</span><span><span style="color:'+ck+'">'+esc(k)+'</span><span style="color:'+cv+'">'+esc(v)+'</span><span class="sv-tk">'+t+'</span></span></div>';
+  const code=x.host?ln(1,'GET ',x.path+' HTTP/1.1','[crlf]','#c084fc','#e8ebf2')+ln(2,'Host: ',x.host,'[lf]','#7da2ff','#34d399')+ln(3,'Connection: ','Upgrade','[lf]','#7da2ff','#e8ebf2')+ln(4,'Upgrade: ','websocket','[crlf][crlf]','#7da2ff','#e8ebf2'):'';
+  const fld=(k,v)=>'<div class="sv-fd"><div><small>'+k+'</small><code>'+esc(v)+'</code></div><button type="button" class="sv-cp" data-copy="'+esc(v)+'" aria-label="Copiar '+k+'">'+copyIcon+'</button></div>';
+  const pr=cdnPrueba[x.id];
+  const prTxt=!pr?'':pr.cargando?'<span class="sv-prb">Probando conexión…</span>':'<span class="sv-prb '+(pr.ok?'ok':'bad')+'">'+(pr.ok?'✓ ':'✕ ')+esc(pr.mensaje)+(pr.ms?' <em>'+pr.ms+' ms</em>':'')+'</span>';
+  const det='<div class="rec sv-md"><div class="sv-mh">'+
+      (r?'<svg class="sv-ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="#1d2230" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#4f7cff" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#e8ebf2">'+(r.d>0?r.d+'d':'<1d')+'</text></svg>':'')+
+      '<div class="sv-mhx"><div class="name mono">'+esc(x.path)+'</div><div class="sv-mhs"><span class="pill'+cl+'">'+et+'</span>'+(x.expira?'Vence el '+new Date(x.expira).toLocaleDateString(JX_LOC,{day:'numeric',month:'short',year:'numeric'}):'')+(x.trafico&&x.trafico.bytes!=null?' · tráfico '+esc(fmtBytes(x.trafico.bytes)):'')+'</div></div>'+
+      (x.dePruebas?'':'<div class="sv-mha"><button class="b2x" type="button" data-cdn="origen" data-id="'+esc(x.id)+'">Cambiar origen</button><button class="primary" type="button" data-cdn="renovar" data-id="'+esc(x.id)+'">Renovar'+(p?' · '+p:' 30 días')+'</button></div>')+
+    '</div>'+
+    '<div class="cdnedit" hidden><input class="cdnoin" placeholder="nuevo.dominio.com o IP" value="'+esc(x.origin||'')+'" autocapitalize="none" spellcheck="false"><button class="pcopy" type="button" data-cdn="guardar" data-id="'+esc(x.id)+'">Guardar origen</button></div>'+
+    '<div class="sv-mbody">'+
+      '<div class="sv-fds">'+(x.host?fld('Host CDN',x.host)+fld('Puerto','80'):'')+fld('Ruta',x.path)+fld('Origen',x.origin||'—')+'</div>'+
+      (x.host?'<div class="sv-code"><div class="sv-ch">'+Object.entries(APPS).map(([k,a])=>'<button type="button" class="tab'+(cdnApp===k?' on':'')+'" data-app="'+k+'">'+a.n+'</button>').join('')+'<span class="sv-sp"></span>'+prTxt+'<button type="button" class="b2x sm" data-cdn="probar" data-id="'+esc(x.id)+'">Probar conexión</button></div>'+
+        '<div class="sv-cb mono">'+code+'</div>'+
+        '<div class="sv-cf"><button class="primary sm" type="button" data-copy="'+esc(pay)+'">'+copyIcon+'Copiar payload</button><button class="b2x sm" type="button" data-copy="'+esc(x.host+':80\n'+pay)+'">Copiar host + puerto + payload</button><span class="sv-sp"></span><span class="sv-hint2">'+esc((APPS[cdnApp]||APPS.hc).h)+'</span></div></div>'
+      :'<p class="hint">El host CDN aparece cuando el servicio termina de crearse (unos segundos).</p>')+
+      (x.dePruebas?'<p class="hint">Se presta a los clientes de prueba durante 1 hora. Su origen lo maneja el sistema: no lo cambies a mano.</p>':'<div class="sv-st3"><div><small>1 · Copia</small>El payload para tu app</div><div><small>2 · Pega</small>Host CDN y puerto 80</div><div><small>3 · Conecta</small>Y listo, sin configurar más</div></div>')+
+    '</div></div>';
+  return '<div class="sv-mcdn"><div class="sv-mlist">'+lst+'</div>'+det+'</div>';
+}
+async function cdnProbar(id){
+  cdnPrueba[id]={cargando:true}; pintarCdn();
+  const j=await cdnApi('/api/cdn',{accion:'probar',id}).catch(e=>({error:e.message}));
+  cdnPrueba[id]=j.error?{ok:false,mensaje:j.error}:j; pintarCdn();
+}
 async function cdnAccion(b){
   const card=b.closest('.rec'), id=b.dataset.id;
+  if(b.dataset.cdn==='probar') return cdnProbar(id);
   if(b.dataset.cdn==='origen'){ card.querySelector('.cdnedit').hidden=false; return; }
   if(b.dataset.cdn==='renovar') return elegirRenovar(id,card);
   const origen=card.querySelector('.cdnoin').value.trim();
@@ -1281,15 +1723,19 @@ async function cdnTrasPago(j,msgId){
 document.getElementById('cdnGo').onclick=()=>{ const p=cdnPedidoNuevo(); if(p) pagarCon(METODO,p,'cdnBrick','cdnMsg'); };
 document.getElementById('cdnSlug').addEventListener('input',e=>{ const v=e.target.value.toLowerCase().replace(/[^a-z0-9]/g,''); if(v!==e.target.value) e.target.value=v; cdnVista(); });
 document.getElementById('cdnOrigin').addEventListener('input',cdnVista);
-// Vista previa de lo que se va a crear (antes de pagar)
+// Resumen en vivo de lo que se va a crear (antes de pagar) y pasos que se marcan solos
 function cdnVista(){
-  const box=document.getElementById('cdnPrev'); if(!box||!cdnData) return;
-  const o=document.getElementById('cdnOrigin').value.trim().toLowerCase(), r=document.getElementById('cdnSlug').value.trim();
-  if(!o&&!r){ box.hidden=true; return; }
-  const ip=/^\d{1,3}(\.\d{1,3}){3}$/.test(o), dom=/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(o);
-  box.hidden=false;
-  box.innerHTML='Tu ruta: <code>/'+esc(cdnData.prefijo)+esc(r||'…')+'</code>'+(r&&r.length<2?' <span class="tipo bad">mínimo 2</span>':'')+
-    '<br>Origen: <code>'+esc(o||'…')+'</code>'+(o?'<span class="tipo'+(ip||dom?'':' bad')+'">'+(ip?'IP':dom?'Dominio':'Revisa el formato')+'</span>':'');
+  const g=id=>document.getElementById(id); if(!g('cwRuta')) return;
+  const pre=cdnData?cdnData.prefijo:'';
+  const o=g('cdnOrigin').value.trim().toLowerCase(), r=g('cdnSlug').value.trim();
+  const ip=/^\d{1,3}(\.\d{1,3}){3}$/.test(o)&&o.split('.').every(n=>Number(n)<=255), dom=/^([a-z0-9]([a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}$/.test(o);
+  const okO=ip||dom, okR=r.length>=2;
+  g('cwRuta').textContent='/'+pre+(r||'…'); g('cwRuta').classList.toggle('vacio',!r);
+  g('cwOrig').textContent=o||'—'; g('cwOrig').classList.toggle('vacio',!o);
+  const t=g('cwTipo'); t.hidden=!o; t.textContent=ip?'IP':dom?'Dominio':'Revisa el formato'; t.className='cw-chip'+(o&&!okO?' bad':'');
+  const L=g('cwLen'); L.textContent=r.length+'/20'; L.classList.toggle('bad',r.length===1);
+  g('cwS1').classList.toggle('done',okO); g('cwS2').classList.toggle('done',okR); g('cwS3').classList.toggle('done',okO&&okR);
+  if(cdnData&&g('cwMax')) g('cwMax').textContent=cdnData.admin?'Eres administrador: sin límite de servicios.':'Hasta '+cdnData.max+' servicios por cuenta.';
 }
 document.getElementById('cdnSlug').addEventListener('keydown',e=>{ if(e.key==='Enter') document.getElementById('cdnGo').click(); });
 
@@ -1320,14 +1766,14 @@ function pintarScript(){
   sel.querySelectorAll('.payopt').forEach(b=>b.onclick=()=>{ scrMet=b.dataset.pm; try{localStorage.setItem('jx_pago',scrMet)}catch{} cerrarBrick(); scrMsgSet('scrMsg'); pintarScript(); });
   const p=scrPlanSel(), g=document.getElementById('scrGoT'); document.getElementById('scrGo').disabled=false;
   g.textContent=!sesion?'Entrar para comprar':scrMet==='paypal'?'Pagar '+usd(p.usd)+' con PayPal':scrMet==='mp'?'Pagar '+money(p.ars)+' en Mercado Pago':'Pagar '+money(p.ars)+' · key de '+scrDias(p.dias);
-  pintarKeys();
+  pintarKeys(); pintarNavBadges();
 }
 function scrMsgSet(id,tipo,t){ const m=document.getElementById(id); if(!m) return; m.className='msg'+(tipo?' '+tipo:''); m.textContent=t||''; }
 async function scrRecargar(){
   if(!sesion){ scrData=null; return pintarKeys(); }
   if(scrCargando) return; scrCargando=true;
   try{ const j=await api('/api/cdn?que=script'); if(!j.error) scrData=j; }catch{} finally{ scrCargando=false; }
-  pintarKeys();
+  pintarKeys(); pintarNavBadges(); if(vista==='home') pintarHome(); if(vista==='perfil') paintPerfil();
 }
 function pintarKeys(){
   const box=document.getElementById('scrKeys'); if(!box) return;
@@ -1428,6 +1874,16 @@ function pintarContador(d){
 /* ---------- resumen ---------- */
 function saludo(){const h=new Date().getHours();return h<6?'Buenas noches':h<12?'Buenos días':h<19?'Buenas tardes':'Buenas noches'}
 const restaTxt=ms=>{const m=Math.max(0,Math.floor(ms/60000)),d=Math.floor(m/1440),h=Math.floor(m%1440/60);return d?d+'d '+h+'h':h+'h '+(m%60)+'m'};
+function pintarProds(){
+  const g=id=>document.getElementById(id); if(!g('pCdnP')) return;
+  const normal=cdnData&&cdnData.precioNormal?money(cdnData.precioNormal):precioTxt();
+  const cup=CUPON&&CUPON.ars&&(!CUPON.hasta||CUPON.hasta>Date.now())?money(CUPON.ars):null;
+  g('pCdnP').textContent=normal||'—'; g('pCdnU').textContent='/ 30 días'+(PAYPAL&&PAYPAL.precio?' (USD '+Number(PAYPAL.precio).toFixed(2).replace(/\.00$/,'')+')':'');
+  g('pCdnB').textContent=cup?'Contratar CDN · '+cup+' con cupón':'Contratar CDN CloudFront';
+  const pl=SCR_PLANES||[]; g('pScrP').textContent=pl.length?'desde '+money(Math.min(...pl.map(p=>p.ars))):'—';
+  const ck='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  g('pScr').innerHTML=pl.map(p=>'<li>'+ck+esc(scrDias(p.dias))+' · '+esc(money(p.ars))+'</li>').join('')+'<li>'+ck+'Key al instante y por correo</li>';
+}
 function pintarHome(){
   const g=id=>document.getElementById(id); pintarBadgesMenu(); if(!g('paneHome')) return;
   const nombre=sesion?(sesion.nombre||String(sesion.email).split('@')[0]):'';
@@ -1438,10 +1894,13 @@ function pintarHome(){
   const cta=g('hCta'); cta.textContent=sesion?'Contratar CDN':'Entrar'; cta.onclick=()=>sesion?tab('cdn'):openModal('login');
   const prox=sv.filter(x=>x.expira).sort((a,b)=>a.expira-b.expira)[0];
   const dom=JSON.parse(localStorage.getItem('jx_record')||'null'), domOk=dom&&dom.expiresAt>Date.now();
-  g('kA').textContent=sesion?sv.length:'—';
-  g('kB').textContent=prox?restaTxt(prox.expira-Date.now()):'—'; g('kBs').textContent=prox?prox.path:'de tus servicios';
-  g('kC').textContent=domOk?'Activo':'—'; g('kCs').textContent=domOk?dom.name:'registro A';
-  g('kD').textContent=p||'—';
+  const tb=sv.reduce((t,x)=>t+(x.trafico&&x.trafico.bytes?Number(x.trafico.bytes):0),0), hayT=sv.some(x=>x.trafico&&x.trafico.bytes!=null);
+  g('kA').textContent=!sesion?'—':hayT?fmtBytes(tb):sv.length?sv.length+(sv.length===1?' servicio':' servicios'):'0 GB';
+  const kas=g('kAs'); kas.textContent=!sesion?'inicia sesión':sv.length?'● '+sv.length+(sv.length===1?' servicio activo':' servicios activos'):'sin servicios todavía'; kas.className=sv.length?'ok':'';
+  g('kB').textContent=prox?restaTxt(prox.expira-Date.now()):'—'; g('kBs').textContent=prox?prox.path+' · '+new Date(prox.expira).toLocaleDateString(JX_LOC,{day:'numeric',month:'short'}):'de tus servicios';
+  const ks=(scrData&&scrData.keys)||[], kAct=ks.find(k=>k.estado&&k.estado.expira&&k.estado.expira*1000>Date.now()), kNew=ks.find(k=>k.estado&&k.estado.existe&&!k.estado.expira);
+  g('kC').textContent=kAct?restaTxt(kAct.estado.expira*1000-Date.now()):kNew?'Sin activar':'—';
+  const kcs=g('kCs'); kcs.textContent=kAct?(kAct.estado.ip?'Activa en '+kAct.estado.ip:'Activa'):kNew?kNew.dias+' días al activarla':'Compra tu key desde $2.000'; kcs.className=kAct?'vi':'';
   const al=g('hAlert'), pronto=prox&&prox.expira-Date.now()<3*864e5, pr=cdnData&&cdnData.prueba; al.hidden=!(sesion&&(pronto||pr));
   if(sesion&&pr) al.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>'+(pr.estado==='activa'?'Tu prueba del CDN está activa: quedan <b>'+restaTxt(pr.vence-Date.now())+'</b>.':'Tienes una <b>prueba gratis de 1 hora</b> del CDN.')+' <a href="#cdn" onclick="tab(\'cdn\');return false">Ir a CDN</a></span>';
   else if(sesion&&pronto) al.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Tu CDN <b>'+esc(prox.path)+'</b> vence en <b>'+restaTxt(prox.expira-Date.now())+'</b>. Renuévalo desde la sección CDN.</span>';
@@ -1457,6 +1916,7 @@ function pintarHome(){
   g('hDom').innerHTML=domOk?'<div class="srow"><span class="dot"></span><div><b>'+esc(dom.name)+'</b><small>Apunta a '+esc(dom.ip)+'</small></div><span class="res">Vence en<br>'+restaTxt(dom.expiresAt-Date.now())+'</span></div>'
     :'<div class="empty">No tienes un subdominio activo.<br><button class="primary" id="hE2" type="button">Crear subdominio gratis</button></div>';
   const e2=g('hE2'); if(e2) e2.onclick=()=>tab('dns');
+  pintarProds();
 }
 document.querySelectorAll('#paneHome [data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
 document.querySelectorAll('#hSteps [data-st]').forEach(b=>b.onclick=()=>{ if(!sesion) return openModal('login'); tab('cdn'); });
@@ -1468,7 +1928,25 @@ const getTok=()=>{try{return localStorage.getItem(TOKEN_KEY)}catch{return null}}
 const setTok=t=>{try{t?localStorage.setItem(TOKEN_KEY,t):localStorage.removeItem(TOKEN_KEY)}catch{}};
 const showMsgM=(cls,txt)=>{const m=$('#mMsg');m.className='msg '+cls;m.innerHTML=(cls==='ok'?ICON_OK:ICON_ERR)+'<span>'+esc(txt)+'</span>'};
 
+function pintarSnUser(){
+  const u=document.getElementById('snUser'); if(!u) return;
+  if(sesion){ u.innerHTML='<div class="snu"><i aria-hidden="true">'+esc((sesion.email||'?')[0].toUpperCase())+'</i><div><b title="'+esc(sesion.email)+'">'+esc(sesion.email)+'</b><small>Sesión activa</small></div><button type="button" id="snOut" aria-label="Salir" title="Salir"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></button></div>'; document.getElementById('snOut').onclick=()=>cerrarSesion(); }
+  else { u.innerHTML='<button class="primary snin" type="button" id="snIn">Entrar o crear cuenta</button>'; document.getElementById('snIn').onclick=()=>openModal('login'); }
+}
+function pintarChip(){
+  const c=document.getElementById('cChip'); if(!c) return;
+  const on=CUPON&&CUPON.ars&&(!CUPON.hasta||CUPON.hasta>Date.now());
+  c.hidden=!on; if(!on) return;
+  document.getElementById('cChipT').textContent='Cupón: CDN 30 días '; document.getElementById('cChipP').textContent=money(CUPON.ars);
+  c.onclick=()=>tab('cdn');
+}
+function pintarNavBadges(){
+  const a=document.getElementById('snbCdn'), b=document.getElementById('snbScr');
+  const n=cdnData&&cdnData.services?cdnData.services.length:0, k=scrData&&scrData.keys?scrData.keys.length:0;
+  if(a){ a.hidden=!(sesion&&n); a.textContent=n; } if(b){ b.hidden=!(sesion&&k); b.textContent=k; }
+}
 function paintAuth(){
+  pintarSnUser(); pintarNavBadges();
   const box=$('#auth');
   box.querySelectorAll('.who,#btnLogout,#btnLogin').forEach(n=>n.remove());
   if(sesion){
@@ -1559,12 +2037,12 @@ $('#mCode').addEventListener('keydown',e=>{if(e.key==='Enter')verificar()});
 function resetEstado(){ sesion=null; cdnData=null; cdnErr=''; cdnPedido=null; cerrarBrick(); }
 function aplicarSesion(user){
   if(!user){
-    resetEstado(); scrData=null; paintAuth(); pintarHome(); pintarCdn(); pintarScript(); pintarBadgesMenu(); if(vista==='perfil') paintPerfil();
+    resetEstado(); scrData=null; cuentaData=null; paintAuth(); pintarHome(); pintarCdn(); pintarScript(); pintarBadgesMenu(); if(vista==='perfil') paintPerfil();
     cargarMiRegistro();
     return;
   }
   sesion=user; paintAuth(); pintarHome(); if(vista==='perfil') paintPerfil();
-  confirmarPago(); cdnRecargar(); cargarMiRegistro(); pintarScript(); scrRecargar();
+  confirmarPago(); cdnRecargar(); cargarMiRegistro(); pintarScript(); scrRecargar(); if(vista==='perfil'||vista==='pagos') cargarCuenta();
 }
 function cerrarSesion(){ setTok(null); aplicarSesion(null); }
 
@@ -1607,7 +2085,7 @@ async function confirmarPago(){
   if(j.status==='approved') return j.tipo==='script'?scrTrasPago(j,'scrMsg'):cdnTrasPago(j,'cdnMsg');
 }
 
-fetch(API_BASE+'/api/planes').then(r=>r.json()).then(c=>{MONEDA=c.moneda||MONEDA;PUBKEY=c.publicKey||'';PAYPAL=c.paypal||null;CUPON=c.cupon||null;pintarContador(c.cdn);SCR_PLANES=Array.isArray(c.script)?c.script:[];pintarScript();setTimeout(pintarCupon,0);const it=(c.items||[]).find(x=>x.id==='cdn30');PRECIO_CDN=it?it.precio:0;pintarPrecios();pintarCdn();pintarHome()}).catch(()=>{});
+fetch(API_BASE+'/api/planes').then(r=>r.json()).then(c=>{MONEDA=c.moneda||MONEDA;PUBKEY=c.publicKey||'';PAYPAL=c.paypal||null;CUPON=c.cupon||null;pintarChip();pintarContador(c.cdn);SCR_PLANES=Array.isArray(c.script)?c.script:[];pintarScript();pintarProds();setTimeout(pintarCupon,0);const it=(c.items||[]).find(x=>x.id==='cdn30');PRECIO_CDN=it?it.precio:0;pintarPrecios();pintarCdn();pintarHome()}).catch(()=>{});
 const pagoQ=(location.search.match(/[?&]pago=(\w+)/)||[])[1];
 window._payId=(location.search.match(/[?&](?:payment_id|collection_id)=(\d+)/)||[])[1]||null;
 const tipoQ=(location.search.match(/[?&]tipo=(\w+)/)||[])[1];
@@ -1625,7 +2103,7 @@ iniciarSesion();
 // ---------- idioma ES / EN ----------
 // La web está escrita en español; en inglés se traducen los textos (también los que aparecen después) con este diccionario.
 (()=>{
-const EN=[["key de", "key for"],["Activa", "Active"],["Gestor SSH + BHTTP para tu VPS. Elige tu plan, paga y recibe tu key al instante.", "SSH + BHTTP manager for your VPS. Pick your plan, pay and get your key instantly."],["Compra tu key: aparece en", "Buy your key: it shows up in"],["y te llega por correo.", "and is emailed to you."],["Entra a tu VPS como", "Log in to your VPS as"],["y pega el", "and paste the"],["comando de instalación", "install command"],["de tu key (ya lleva la key puesta).", "of your key (the key is already included)."],["O, si prefieres, pulsa", "Or, if you prefer, tap"],["Instalar en mi VPS", "Install on my VPS"],["y sigue los pasos.", "and follow the steps."],["Abre el menú con el comando", "Open the menu with the command"],[". La key queda ligada a esa VPS y los días empiezan a contar al activarla.", ". The key is bound to that VPS and the days start counting when you activate it."],["Cómo instalar el script", "How to install the script"],["Comprar una key", "Buy a key"],["1. Elige tu plan", "1. Choose your plan"],["2. Elige cómo pagar", "2. Choose how to pay"],["Comprar mi key", "Buy my key"],["Key al instante", "Key instantly"],["Los días cuentan desde que la activas", "Days count from activation"],["También te llega por correo", "Also sent by email"],["Mis keys", "My keys"],["Cargando planes…", "Loading plans…"],["La venta de keys no está disponible ahora mismo. Escríbenos por Telegram.", "Key sales aren't available right now. Message us on Telegram."],["Mejor precio", "Best price"],["Entrar para comprar", "Log in to buy"],["Inicia sesión para ver tus keys.", "Log in to see your keys."],["Entras con un código enviado a tu correo.", "You log in with a code sent to your email."],["Cargando tus keys…", "Loading your keys…"],["Todavía no tienes keys.", "You don't have any keys yet."],["Elige un plan a la izquierda y la recibes al instante.", "Choose a plan and get it instantly."],["Esta key ya no existe en el servidor. Escríbenos por Telegram.", "This key no longer exists on the server. Message us on Telegram."],["desde que la actives en tu VPS", "from when you activate it on your VPS"],["Sin activar", "Not activated"],["Eliminada", "Deleted"],["Vencida", "Expired"],["Vence el", "Expires on"],["Plan de", "Plan:"],["regalo", "gift"],["Copiar key", "Copy key"],["Copiar comando", "Copy command"],["Instalar con el bot", "Install with the bot"],["Tu key ya está en «Mis keys» y te la enviamos por correo.", "Your key is in \"My keys\" and we emailed it to you."],["Tu key se está generando; aparecerá en «Mis keys» en unos segundos.", "Your key is being generated; it will show up in \"My keys\" in a few seconds."],["Ver mis keys", "View my keys"],["¡Listo! Tu key está en «Mis keys». También te la enviamos por correo.", "Done! Your key is in \"My keys\". We also emailed it to you."],["¡Listo! Tu key está en «Mis keys».", "Done! Your key is in \"My keys\"."],["Pago aprobado. Tu key se está generando; aparecerá en «Mis keys» en unos segundos.", "Payment approved. Your key is being generated; it will show up in \"My keys\" in a few seconds."],["Pago recibido. Tu key se está generando; aparecerá en «Mis keys» en unos segundos.", "Payment received. Your key is being generated; it will show up in \"My keys\" in a few seconds."],["Pulsa el botón de PayPal para pagar.", "Tap the PayPal button to pay."],["Key de", "Key for"],["Key para tu VPS", "Key for your VPS"],["Script VPS", "VPS Script"],["con la key en camino. Aparecerá aquí sola en unos minutos.", "with the key on its way. It will show up here in a few minutes."],["1 año", "1 year"],["años", "years"],["/ mes", "/ month"],["Espera unos segundos y revisa la sección CDN. Si pagaste desde Mercado Pago, vuelve a la web con el botón de regreso para que se confirme. Si el servicio no se pudo crear (por ejemplo, porque el origen no es válido), te devolvemos el dinero automáticamente. Si pasados unos minutos no aparece, escríbenos por Telegram con tu correo y el comprobante.","Wait a few seconds and check the CDN section. If you paid on Mercado Pago, come back to the site with the return button so it gets confirmed. If the service couldn't be created (for example, because the origin isn't valid), we refund you automatically. If it still doesn't show up after a few minutes, message us on Telegram with your email and the receipt."],["Escribe el dominio o la IP de tu servidor y pulsa Activar. Durante 1 hora tendrás un CDN CloudFront apuntando a tu servidor para probarlo en tu app. La hora empieza a contar al activarla.","Type your server's domain or IP and tap Activate. For 1 hour you'll have a CloudFront CDN pointing to your server so you can try it in your app. The hour starts when you activate it."],["Es un punto de conexión propio en la red de CloudFront que reenvía el tráfico a tu servidor. Te da un host CDN, una ruta y un payload listo para pegar en apps como HTTP Custom o NetMod.","It's your own endpoint on the CloudFront network that forwards traffic to your server. You get a CDN host, a path and a payload ready to paste into apps like HTTP Custom or NetMod."],["El dominio o la IPv4 pública de tu servidor. Tu servidor debe aceptar conexiones WebSocket en el puerto 80. Si usas un dominio, tiene que apuntar ya a tu servidor.","Your server's domain or public IPv4. Your server must accept WebSocket connections on port 80. If you use a domain, it must already point to your server."],["Con tarjeta de crédito o débito dentro de la web, o desde la página de Mercado Pago. En los dos casos el servicio se crea automáticamente al aprobarse el pago.","With a credit or debit card right here, on the Mercado Pago page, or with PayPal. In every case the service is created automatically once the payment is approved."],["Das una prueba a un correo; el cliente la activa en su sección CDN con su servidor y el servicio de pruebas le apunta durante 1 hora. Al terminar vuelve a","You give a trial to an email; the customer activates it in their CDN section with their server and the trial service points to it for 1 hour. When it ends it goes back to"],["Es una dirección fácil de recordar, como mi-servidor, que apunta a la IP pública de tu servidor. Lo creas gratis en la sección Dominio y dura 7 días.","It's an easy-to-remember address, like my-server, that points to your server's public IP. You create it for free in the Domain section and it lasts 7 days."],["Tu propio punto de conexión por CloudFront hacia tu servidor. Elige el origen y el nombre de tu ruta, paga y se crea al momento.","Your own CloudFront endpoint to your server. Choose the origin and your path name, pay, and it's created right away."],["Servicios, movimientos de créditos y saldo tal como los devuelve la API. Copia y envía este texto si algo sale mal.","Services, credit movements and balance exactly as the API returns them. Copy and send this text if something goes wrong."],["El nombre que quieres, usando solo letras minúsculas, números y guiones, y la IPv4 pública de tu servidor.","The name you want, using only lowercase letters, numbers and hyphens, and your server's public IPv4."],["Se presta a los clientes de prueba durante 1 hora. Su origen lo maneja el sistema: no lo cambies a mano.","It's lent to trial customers for 1 hour. The system manages its origin: don't change it by hand."],["2 a 20 letras minúsculas o números, sin guiones ni espacios. Delante va un prefijo propio de tu cuenta.","2 to 20 lowercase letters or numbers, no hyphens or spaces. A prefix unique to your account goes in front."],["en tu servicio y paga de nuevo. Se suman 30 días y conservas el mismo host, ruta y payload.","on your service and pay again. 30 days are added and you keep the same host, path and payload."],["Un registro A gratis durante 7 días, sin proxy, que apunta directo a la IP de tu servidor.","A free A record for 7 days, without proxy, pointing straight to your server's IP."],["PayPal todavía no confirmó el pago. Si se te cobró, escríbenos por Telegram con tu correo.","PayPal hasn't confirmed the payment yet. If you were charged, message us on Telegram with your email."],[": el dominio o la IP pública de tu servidor (debe aceptar WebSocket en el puerto 80).",": your server's domain or public IP (it must accept WebSocket on port 80)."],["Demasiados códigos incorrectos para este correo. Espera una hora y pide uno nuevo.","Too many wrong codes for this email. Wait an hour and request a new one."],["La ruta debe tener 2 a 20 letras minúsculas o números, sin guiones ni espacios.","The path must have 2 to 20 lowercase letters or numbers, no hyphens or spaces."],["Hiciste demasiados intentos de pago. Espera una hora o escríbenos por Telegram.","You made too many payment attempts. Wait an hour or message us on Telegram."],["Pago recibido. Estamos creando tu servicio; aparecerá abajo en unos segundos.","Payment received. We're creating your service; it will appear below in a few seconds."],["Pago aprobado. Estamos creando tu servicio; aparecerá aquí en unos segundos.","Payment approved. We're creating your service; it will appear here in a few seconds."],["Entras con un código enviado a tu correo: no hay contraseñas que robar.","You log in with a code sent to your email: there are no passwords to steal."],["Tu pago está pendiente. Cuando se acredite, el servicio se creará solo.","Your payment is pending. Once it clears, the service will be created automatically."],["Tu servicio CDN ya se está creando. Copia su payload en la sección CDN.","Your CDN service is being created. Copy its payload in the CDN section."],["Pago aprobado. Tu servicio sigue procesándose; actualiza en un minuto.","Payment approved. Your service is still processing; refresh in a minute."],["Los correos temporales no están permitidos. Usa tu correo personal.","Temporary emails aren't allowed. Use your personal email."],["Los nombres que empiezan por «prueba» están reservados. Elige otro.","Names starting with \"prueba\" are reserved. Choose another."],["Eres administrador: precios, pruebas y todos los servicios están en","You're an admin: prices, trials and all services are in"],["Lo activamos en breve y te avisamos por correo. Luego tu CDN cuesta","We'll activate it shortly and email you. Then your CDN costs"],["Inicia sesión para ver tu perfil, tus servicios CDN y tu dominio.","Log in to see your profile, your CDN services and your domain."],["¿Te gustó? Contrata tu propio CDN abajo y sigue usándolo 30 días.","Liked it? Get your own CDN below and keep using it for 30 days."],["Te enviamos un código de 6 dígitos a tu correo. Sin contraseñas.","We'll email you a 6-digit code. No passwords."],["de tu servicio y pégalo en tu app (HTTP Custom, NetMod…) con el","of your service and paste it into your app (HTTP Custom, NetMod…) with the"],["Pago aprobado. Creando tu servicio… puede tardar unos segundos.","Payment approved. Creating your service… it may take a few seconds."],["Sigue en proceso. Actualiza en un minuto para ver el resultado.","Still processing. Refresh in a minute to see the result."],["No se pudo enviar el correo. Inténtalo de nuevo en un momento.","The email couldn't be sent. Try again in a moment."],["Inicia sesión para contratar y administrar tus servicios CDN.","Log in to buy and manage your CDN services."],["Estamos creando tu servicio CDN; aparecerá en unos segundos.","We're creating your CDN service; it will appear in a few seconds."],["Todavía no tienes un servicio de pruebas. Créalo una vez con","You don't have a trial service yet. Create it once with"],["¡Listo! Tu servicio CDN está activo. Copia su payload abajo.","Done! Your CDN service is active. Copy its payload below."],["Ya pediste varios códigos para este correo. Espera una hora.","You've requested several codes for this email. Wait an hour."],["para sumar otros 30 días. Cambiar el origen no tiene costo.","to add another 30 days. Changing the origin is free."],["Ya puedes contratar tu CDN CloudFront desde la sección CDN.","You can now get your CloudFront CDN from the CDN section."],[". Vence en 10 minutos. Revisa también la carpeta de spam.",". It expires in 10 minutes. Check your spam folder too."],["y dura 30 días. Puedes tener más de un servicio a la vez.","and lasts 30 days. You can have more than one service at a time."],["Solo letras minúsculas, números y guiones. IPv4 pública.","Lowercase letters, numbers and hyphens only. Public IPv4."],["PayPal no respondió. Prueba de nuevo o paga con tarjeta.","PayPal didn't respond. Try again or pay by card."],["El origen debe ser un dominio válido o una IPv4 pública.","The origin must be a valid domain or a public IPv4."],["El pago se aprobó, pero no pudimos crear el servicio (","The payment was approved, but we couldn't create the service ("],["Pago rechazado por seguridad. Prueba con otra tarjeta.","Payment declined for security reasons. Try another card."],["Tu servicio CDN está listo. Copia el payload de abajo.","Your CDN service is ready. Copy the payload below."],["Ya tienes un servicio con esa ruta. Elige otro nombre.","You already have a service with that path. Choose another name."],[", paga y espera unos segundos a que el servicio quede",", pay and wait a few seconds for the service to be"],["Cancelaste el pago con PayPal. No se te cobró nada.","You cancelled the PayPal payment. You weren't charged."],["Ese correo ya tenía una prueba pendiente o activa.","That email already had a pending or active trial."],["El cliente la verá en su sección CDN al entrar con","The customer will see it in their CDN section when logging in with"],["La tarjeta está inhabilitada para compras online.","The card is disabled for online purchases."],["Contrata el primero con el formulario de arriba.","Get your first one with the form above."],["Escribe el origen (dominio o IP de tu servidor).","Type the origin (your server's domain or IP)."],["Ya puedes pagar con descuento en la sección CDN.","You can now pay with the discount in the CDN section."],["El CDN CloudFront, los pagos y los subdominios.","The CloudFront CDN, payments and subdomains."],["en tu servicio y escribe el nuevo dominio o IP.","on your service and type the new domain or IP."],["El pago fue rechazado. Prueba con otra tarjeta.","The payment was declined. Try another card."],["Lo activamos en breve y te avisamos por correo.","We'll activate it shortly and email you."],["¡Listo! Tu servicio se renovó por 30 días más.","Done! Your service was renewed for 30 more days."],["En menos de un minuto tu dominio ya resuelve.","Your domain resolves in under a minute."],["Vence pronto: renuévalo desde la sección CDN.","Expiring soon: renew it from the CDN section."],["El código venció o no existe. Pide uno nuevo.","The code expired or doesn't exist. Request a new one."],["Datos de la API del CDN (solo administrador)","CDN API data (admin only)"],["El pago no se completó. No se te ha cobrado.","The payment wasn't completed. You haven't been charged."],["Saldo de tu cuenta del CDN (solo lo ves tú):","Your CDN account balance (only you can see it):"],["Espera un minuto antes de pedir otro código.","Wait a minute before requesting another code."],[". CDN CloudFront y subdominios para tu VPS.",". CloudFront CDN and subdomains for your VPS."],["). Te devolvimos el dinero automáticamente.","). We refunded you automatically."],["Demasiados intentos. Pide un código nuevo.","Too many attempts. Request a new code."],["La IPv4 pública donde corre tu servidor.","The public IPv4 where your server runs."],["Código incorrecto. Pide un código nuevo.","Wrong code. Request a new one."],["Escribe el subdominio que quieres usar.","Type the subdomain you want to use."],["Escríbenos en nuestro canal de Telegram","Message us on our Telegram channel"],["El servicio de subdominios no responde.","The subdomain service isn't responding."],["No se pudo abrir el formulario de pago.","The payment form couldn't be opened."],["Pago aprobado, pero la operación falló:","Payment approved, but the operation failed:"],["Procesando… puede tardar unos segundos.","Processing… it may take a few seconds."],["Ahora mismo no hay cupones disponibles.","There are no coupons available right now."],["Tus servicios, tu dominio y tu sesión.","Your services, your domain and your session."],["Activando… puede tardar unos segundos.","Activating… it may take a few seconds."],["No se pudo iniciar el pago con PayPal.","The PayPal payment couldn't be started."],["Pruebas de 1 hora (solo administrador)","1-hour trials (admin only)"],["Todavía no has creado ningún registro.","You haven't created any records yet."],["Pago seguro con Mercado Pago o PayPal","Secure payment with Mercado Pago or PayPal"],["Sí, cuando quieras y sin costo: pulsa","Yes, anytime and free of charge: tap"],["Inicia sesión para ver tus servicios.","Log in to see your services."],["Tu prueba del CDN está activa: quedan","Your CDN trial is active:"],["El correo no tiene un formato válido.","The email format isn't valid."],["Crear sin cobro (solo administrador)","Create for free (admin only)"],["Origen (dominio o IP de tu servidor)","Origin (your server's domain or IP)"],["El host aparecerá en unos segundos.","The host will appear in a few seconds."],["Fondos insuficientes en la tarjeta.","Insufficient funds on the card."],["No se pudo cargar el módulo de pago","The payment module couldn't be loaded"],["Mis servicios CDN y días restantes","My CDN services and days left"],["Sesión activa en este dispositivo.","Session active on this device."],["Aparecerá aquí en cuanto lo hagas.","It will show up here as soon as you do."],["Escribe el código que te enviamos.","Type the code we sent you."],["La operación no se pudo completar.","The operation couldn't be completed."],["No se pudo completar la operación.","The operation couldn't be completed."],["Tienes una prueba gratis de 1 hora","You have a free 1-hour trial"],["Ya tienes el máximo de servicios (","You already have the maximum number of services ("],["¿Qué datos necesito para crearlo?","What do I need to create it?"],["). Renueva uno de los que tienes.","). Renew one of the ones you have."],["Escribe el origen de tu servidor.","Type your server's origin."],["Escribe los 6 dígitos del código.","Type the 6 digits of the code."],["Tu sesión venció. Entra de nuevo.","Your session expired. Log in again."],["por servicio, 30 días · con cupón","per service, 30 days · with coupon"],[": nombre de ruta que empiece por",": a path name starting with"],["Todavía no tienes servicios CDN.","You don't have any CDN services yet."],["Tu próximo CDN de 30 días cuesta","Your next 30-day CDN costs"],["Guía paso a paso de HTTP Custom","Step-by-step HTTP Custom guide"],["Pago con tarjeta o Mercado Pago","Pay by card, Mercado Pago or PayPal"],["Confirmando tu pago con PayPal…","Confirming your PayPal payment…"],["No tienes un subdominio activo.","You don't have an active subdomain."],["Revisa el número de la tarjeta.","Check the card number."],["Revisa la fecha de vencimiento.","Check the expiry date."],["· se abre PayPal para confirmar","· PayPal opens to confirm"],["Con tu correo, sin contraseñas","With your email, no passwords"],["Devolución automática si falla","Automatic refund if it fails"],["personas ya contrataron su CDN","people already got their CDN"],["mi-servidor.com o 203.0.113.10","my-server.com or 203.0.113.10"],["Detalle para el administrador:","Admin details:"],["Escribe el correo del cliente.","Type the customer's email."],["Revisa el código de seguridad.","Check the security code."],["y se elimina automáticamente.","and is deleted automatically."],["¿Cuánto cuesta y cuánto dura?","How much does it cost and how long does it last?"],["Disponibilidad de subdominios","Subdomain availability"],["Reclama tu cupón de descuento","Claim your discount coupon"],["CloudFront hacia tu servidor","CloudFront to your server"],["Renovar o contratar otro CDN","Renew or get another CDN"],["Aún no diste ninguna prueba.","You haven't given any trials yet."],["Aún no tienes servicios CDN.","You don't have any CDN services yet."],["Sin conexión. Revisa tu red.","No connection. Check your network."],["Te enviamos un código nuevo.","We sent you a new code."],["Ya tienes un registro activo","You already have an active record"],["Código incorrecto. Te quedan","Wrong code. You have"],["Crear registro A por 7 días","Create A record for 7 days"],["Jitterx Panel Cloud, inicio","Jitterx Panel Cloud, home"],["Activar mi prueba de 1 hora","Activate my 1-hour trial"],["No se pudo iniciar el pago.","The payment couldn't be started."],["minutos restantes. Apunta a","minutes left. Points to"],[", sin proxy de Cloudflare.",", without Cloudflare proxy."],["Pagué y no veo mi servicio","I paid and don't see my service"],["persona ya contrató su CDN","person already got their CDN"],["¿Qué es el CDN CloudFront?","What is the CloudFront CDN?"],["Antes de que venza, pulsa","Before it expires, tap"],["¿Puedo cambiar el origen?","Can I change the origin?"],["Escribe un correo válido.","Type a valid email."],["No se pudo pedir el cupón","Couldn't request the coupon"],["Cómo crear tu subdominio","How to create your subdomain"],["En la sección CDN, pulsa","In the CDN section, tap"],["Entre 2 y 32 caracteres.","Between 2 and 32 characters."],["Servicios y vencimientos","Services and expiry dates"],["Escribe el nuevo origen.","Type the new origin."],["Escríbenos por Telegram.","Message us on Telegram."],["No se pudo cargar PayPal","PayPal couldn't be loaded"],["Pedido de cupón recibido","Coupon request received"],["2. Datos de tu servicio","2. Your service details"],["Propagación en menos de","Propagation in under"],["Soporte: escríbenos por","Support: message us on"],["¿Qué pongo en «origen»?","What do I put in \"origin\"?"],["Cargando tus servicios…","Loading your services…"],["Crear subdominio gratis","Create free subdomain"],["Sin conexión con la API","No connection to the API"],["prueba gratis de 1 hora","free 1-hour trial"],["Tu cupón ya está activo","Your coupon is already active"],["1 registro por usuario","1 record per user"],["Conéctate desde tu app","Connect from your app"],["Política de privacidad","Privacy policy"],["Subdominio para tu VPS","Subdomain for your VPS"],["¿Qué es un subdominio?","What is a subdomain?"],["Abriendo Mercado Pago…","Opening Mercado Pago…"],["no se pudo consultar (","couldn't be checked ("],["¡Tu cupón está activo!","Your coupon is active!"],["Contratar un servicio","Get a service"],["Elige el nombre de tu","Choose the name of your"],["Entrar o crear cuenta","Log in or sign up"],["por servicio, 30 días","per service, 30 days"],["Tu prueba está activa","Your trial is active"],["Entrar o registrarme","Log in or sign up"],["Pagar y crear mi CDN","Pay and create my CDN"],["Preguntas frecuentes","FAQ"],["Servicios de pruebas","Trial services"],["Cada servicio cuesta","Each service costs"],["tucorreo@ejemplo.com","you@example.com"],["Contratar mi CDN por","Get my CDN for"],["con PayPal) hasta el","with PayPal) until"],[". Vale para un pago.",". Valid for one payment."],["1. Elige cómo pagar","1. Choose how to pay"],["Código de 6 dígitos","6-digit code"],["Pon la IP de tu VPS","Enter your VPS IP"],["Próximo vencimiento","Next expiry"],["Se crea al instante","Created instantly"],["Sin sesión iniciada","Not logged in"],["Soporte y novedades","Support and news"],["Subdominio a tu VPS","Subdomain for your VPS"],["Tu cuenta en cifras","Your account in numbers"],["Origen actualizado.","Origin updated."],["Servicio de pruebas","Trial service"],["Tu CDN vence pronto","Your CDN expires soon"],["con servicio activo","with an active service"],["Ábrelo para cargar…","Open it to load…"],["Tu CDN de 30 días a","Your 30-day CDN for"],["Correo electrónico","Email"],["Guías y tutoriales","Guides and tutorials"],["IP pública del VPS","VPS public IP"],["Verificar y entrar","Verify and log in"],["con 7 días de vida","valid for 7 days"],["payload CloudFront","CloudFront payload"],["¿Cómo puedo pagar?","How can I pay?"],["Cada registro dura","Each record lasts"],["Payload CloudFront","CloudFront payload"],["Servicio renovado.","Service renewed."],["Mis servicios CDN","My CDN services"],["Nombre de tu ruta","Your path name"],["Reenviar código (","Resend code ("],["Registros creados","Records created"],["Renovar sin cobro","Renew for free"],["Sistema operativo","Operating system"],["¿Cómo lo renuevo?","How do I renew it?"],["Enlaces del sitio","Site links"],["Elige cómo pagar:","Choose how to pay:"],["Error desconocido","Unknown error"],["Revisa el formato","Check the format"],["Reclamar mi cupón","Claim my coupon"],["Cómo usar tu CDN","How to use your CDN"],["Usar otro correo","Use another email"],["de tus servicios","of your services"],["Contratar mi CDN","Get my CDN"],["Registro creado:","Record created:"],["Revisa tu correo","Check your email"],["Tiempo restante:","Time left:"],["débito o crédito","debit or credit"],["dinero en cuenta","account balance"],["Accesos rápidos","Quick links"],["Contrata tu CDN","Get your CDN"],["Crear sin cobro","Create for free"],["Elige un nombre","Choose a name"],["Reenviar código","Resend code"],["Renovar 30 días","Renew 30 days"],["Solo IPv4. Modo","IPv4 only. Mode"],["Términos de uso","Terms of use"],["en Mercado Pago","on Mercado Pago"],["¡Pago aprobado!","Payment approved!"],["Últimas pruebas","Latest trials"],["Crear registro","Create record"],["Primeros pasos","Getting started"],["Cambiar origen","Change origin"],["Copiar dominio","Copy domain"],["Copiar payload","Copy payload"],["Dar una prueba","Give a trial"],["Dominio activo","Active domain"],["Servicio nuevo","New service"],["días restantes","days left"],["servicios CDN.","CDN services."],["y crear mi CDN","and create my CDN"],["¡Cupón pedido!","Coupon requested!"],["Activos ahora","Active now"],["Contratar CDN","Get CDN"],["Enviar código","Send code"],["Inicia sesión","Log in"],["Plazas libres","Free slots"],["Servicios CDN","CDN services"],["Buenas noches","Good evening"],["Buenas tardes","Good afternoon"],["Cerrar sesión","Log out"],["Prueba lista.","Trial ready."],["servicio CDN.","CDN service."],["Solo hasta el","Only until"],["Ayuda rápida","Quick help"],["Comprobando…","Checking…"],["cada 7 días.","every 7 days."],["de tu cuenta","of your account"],["Cerrar aviso","Close notice"],["(por ejemplo","(for example"],["día restante","day left"],["Paso a paso","Step by step"],["Subdominios","Subdomains"],["Tu registro","Your record"],["Ver todos (","View all ("],["por 30 días","for 30 days"],["¿Más dudas?","More questions?"],["Buenos días","Good morning"],["Cliente CDN","CDN customer"],["Copiar todo","Copy all"],["Renovar por","Renew for"],["en lugar de","instead of"],["(con cupón)","(with coupon)"],["con PayPal)","with PayPal)"],["Escribe el","Type the"],["Mi dominio","My domain"],["Precio CDN","CDN price"],["Privacidad","Privacy"],["Resultado:","Result:"],["Subdominio","Subdomain"],["Ver perfil","View profile"],["registro A","A record"],["Abrir menú","Open menu"],[") y origen",") and origin"],[", vence el",", expires on"],["Dar prueba","Give trial"],["Tienes una","You have a"],["con PayPal","with PayPal"],["Actualizar","Refresh"],["peticiones","requests"],["Acerca de","About"],["Conéctate","Connect"],["Enviado a","Sent to"],["Mi perfil","My profile"],["Preguntas","FAQ"],["Seguridad","Security"],["Servicios","Services"],["Ver todos","View all"],["puerto 80","port 80"],["Principal","Main"],["Secciones","Sections"],["Cargando…","Loading…"],["Copiado ✓","Copied ✓"],["Pagar USD","Pay USD"],["le quedan","has left"],["restantes","left"],["Vence hoy","Expires today"],["Pendiente","Pending"],["intentos.","attempts left."],["1 minuto","1 minute"],["Contacto","Contact"],["Copia el","Copy the"],["Gratuito","Free"],["Invitado","Guest"],["Términos","Terms"],["en total","in total"],["host CDN","CDN host"],["Apunta a","Points to"],["Ir a CDN","Go to CDN"],["Tu ruta:","Your path:"],["Vence en","Expires in"],["del CDN.","of the CDN."],["mínimo 2","at least 2"],["vence en","expires in"],["Cancelar","Cancel"],["30 días","30 days"],["Dominio","Domain"],["Renovar","Renew"],["Resumen","Overview"],["activos","active"],["Ver CDN","View CDN"],["Tarjeta","Card"],["Vencido","Expired"],["Creando","Creating"],["Activar","Activate"],["Guardar","Save"],["minutos","minutes"],["Tráfico","Traffic"],["7 días","7 days"],["Activo","Active"],["Cuenta","Account"],["Entrar","Log in"],["Perfil","Profile"],["Reglas","Rules"],["origen","origin"],["Cerrar","Close"],["Copiar","Copy"],["En uso","In use"],["Tu CDN","Your CDN"],["Total:","Total:"],["mañana","tomorrow"],["Tienes","You have"],["(o USD","(or USD"],["Guías","Guides"],["Pagos","Payments"],["horas","hours"],["Pagar","Pay"],["Salir","Log out"],["Hola","Hi"],["ruta","path"],["y el","and the"],["Menú","Menu"],["hora","hour"],["días","days"],["Más","More"],["Hoy","Today"],["día","day"]];
+const EN=[["Procesando","Processing"],["Sistema operativo","All systems operational"],["Tu propio punto de conexión por CloudFront","Your own connection point over CloudFront"],["Red de Amazon CloudFront","Amazon CloudFront network"],["Tráfico de tus CDN","Your CDN traffic"],["Key del script","Script key"],["este ciclo","this cycle"],["inicia sesión","log in"],["sin servicios todavía","no services yet"],["servicios activos","active services"],["servicio activo","active service"],["servicios","services"],["servicio","service"],["Compra tu key desde $2.000","Get your key from $2,000"],["días al activarla","days once activated"],["Activa en","Active on"],["Para apuntar un nombre a tu VPS","To point a name at your VPS"],["Registro A directo a tu IP","A record straight to your IP"],["Propaga en menos de 1 minuto","Propagates in under 1 minute"],["Sin proxy, solo IPv4","No proxy, IPv4 only"],["Tu ruta propia hacia tu servidor","Your own path to your server"],["Puerto 80 WebSocket","Port 80 WebSocket"],["Recomendado","Recommended"],["Gratis","Free"],["desde","from"],["Key al instante y por correo","Key instantly and by email"],["Pagas con tarjeta, Mercado Pago o PayPal. Si algo falla al crear tu servicio, te devolvemos el dinero solo.","Pay by card, Mercado Pago or PayPal. If anything fails when creating your service, you're refunded automatically."],["Mis CDN","My CDNs"],["Guardar origen","Save origin"],["Probar conexión","Test connection"],["Probando conexión…","Testing connection…"],["Copiar host + puerto + payload","Copy host + port + payload"],["tráfico","traffic"],["1 · Copia","1 · Copy"],["El payload para tu app","The payload for your app"],["2 · Pega","2 · Paste"],["Host CDN y puerto 80","CDN host and port 80"],["3 · Conecta","3 · Connect"],["Y listo, sin configurar más","Done, nothing else to set up"],["El host CDN aparece cuando el servicio termina de crearse (unos segundos).","The CDN host appears once the service finishes creating (a few seconds)."],["En HTTP Custom: pega el payload en «Payload» y en «Remote proxy» pon el host CDN con el puerto 80.","In HTTP Custom: paste the payload in “Payload” and set the CDN host with port 80 as “Remote proxy”."],["En NetMod: elige SSH + Payload, pega el payload y usa el host CDN como proxy con el puerto 80.","In NetMod: choose SSH + Payload, paste the payload and use the CDN host as proxy on port 80."],["En HTTP Injector: pega el payload en «Payload» y pon el host CDN en «Proxy remoto», puerto 80.","In HTTP Injector: paste the payload in “Payload” and put the CDN host in “Remote proxy”, port 80."],["Responde 101 Switching Protocols: tu servidor acepta la conexión.","Responds 101 Switching Protocols: your server accepts the connection."],["Cliente Pro","Pro customer"],["Cliente","Customer"],["cliente desde","customer since"],["prefijo","prefix"],["Servicios activos","Active services"],["Días con nosotros","Days with us"],["Últimos pagos","Latest payments"],["Tus servicios","Your services"],["Avisos","Alerts"],["Avisarme antes de que venza","Remind me before it expires"],["Te escribimos 3 días antes, a","We email you 3 days before, at"],["Inicios de sesión recientes","Recent sign-ins"],["Este dispositivo","This device"],["Aparecerán aquí desde tu próximo inicio de sesión.","They'll show up here from your next sign-in."],["Entras con un código a tu correo, sin contraseñas. ¿Ves algo raro? Escríbenos por","You sign in with a code sent to your email, no passwords. See something odd? Message us on"],["Listo: te avisaremos antes de que venza.","Done: we'll remind you before it expires."],["Listo: no te enviaremos avisos de vencimiento.","Done: we won't send expiry reminders."],["Todo lo que pagaste en Jitterx Cloud y si se entregó.","Everything you paid on Jitterx Cloud and whether it was delivered."],["Total en pesos","Total in pesos"],["Total en dólares","Total in dollars"],["Entregado","Delivered"],["En proceso","In progress"],["Devuelto","Refunded"],["Revisión","Under review"],["CDN nuevo","New CDN"],["Renovación de CDN","CDN renewal"],["Key Jitterx Script","Jitterx Script key"],["Cargando tus pagos…","Loading your payments…"],["Todavía no hay pagos registrados.","No payments recorded yet."],["Los pagos se registran desde diciembre de 2026.","Payments are recorded since December 2026."],["Inicia sesión para ver tus pagos.","Log in to see your payments."],["Inicia sesión para ver tu perfil, tus servicios y tus pagos.","Log in to see your profile, services and payments."],["Todavía no tienes servicios.","You don't have any services yet."],["registrados","recorded"],["con cupón incluido","coupons included"],["Payload listo para HTTP Custom y NetMod","Payload ready for HTTP Custom and NetMod"],["Puerto 80 WebSocket por la red de Amazon","Port 80 WebSocket over Amazon's network"],["Cambio de origen gratis e ilimitado","Free, unlimited origin changes"],["Se crea al instante, devolución si falla","Created instantly, refund if it fails"],["Tarjeta, Mercado Pago o PayPal","Card, Mercado Pago or PayPal"],["Contratar CDN CloudFront","Order CloudFront CDN"],["CDN CloudFront propio","Your own CloudFront CDN"],["Más elegido","Most popular"],["Script VPS y subdominio","VPS Script & subdomain"],["Herramientas SSH","SSH tools"],["Gestor SSH + BHTTP para tu VPS","SSH + BHTTP manager for your VPS"],["Subdominio gratis 7 días","Free 7-day subdomain"],["Registro A directo a la IP de tu VPS","A record straight to your VPS IP"],["Ver planes del script","See script plans"],["Crear subdominio","Create subdomain"],["con cupón","with coupon"],["Pronto disponible.","Coming soon."],["Soporte Telegram","Telegram support"],["Guías","Guides"],["Sesión activa","Active session"],["Entrar o crear cuenta","Log in or sign up"],["Cupón: CDN 30 días","Coupon: CDN 30 days"],["Preguntas frecuentes","FAQ"],["Inicio","Home"],["Resumen","Overview"],["Dominio","Domain"],["Perfil","Profile"],["SSL de AWS","AWS SSL"],["Payload listo","Payload ready"],["Origen","Origin"],["Ruta","Path"],["Entrar para contratar","Log in to order"],["Tu propio punto de conexión por la red de Amazon, con el payload listo para pegar en tu app. Lo creas en dos pasos y queda activo al momento.","Your own connection point over Amazon's network, with the payload ready to paste into your app. Create it in two steps and it's live right away."],["De tu servidor a CloudFront","From your server to CloudFront"],["Completa los pasos; el resumen se actualiza solo.","Fill in the steps; the summary updates by itself."],["El dominio o la IP pública de tu servidor. Debe aceptar WebSocket en el puerto 80.","Your server's domain or public IP. It must accept WebSocket on port 80."],["2 a 20 letras minúsculas o números. Delante va un prefijo propio de tu cuenta.","2 to 20 lowercase letters or numbers. A prefix unique to your account goes in front."],["Tarjeta en la web, Mercado Pago o PayPal.","Card on the site, Mercado Pago or PayPal."],["Crea tu CDN","Create your CDN"],["Tu servidor","Your server"],["Tu ruta","Your path"],["Nombre de la ruta","Path name"],["Cómo pagar","How to pay"],["Tu nuevo CDN","Your new CDN"],["Host CDN","CDN host"],["Se asigna al crearlo","Assigned on creation"],["Puerto","Port"],["Duración","Duration"],["30 días · renovable","30 days · renewable"],["Cambiar el origen es gratis","Changing the origin is free"],["Hasta 2 servicios por cuenta.","Up to 2 services per account."],["servicios por cuenta.","services per account."],["Hasta","Up to"],["Eres administrador: sin límite de servicios.","You're an admin: no service limit."],["Revisa el formato","Check the format"],["Todo listo en tres pasos","All set in three steps"],["Escribe el origen y el nombre de tu ruta, paga y en segundos queda","Enter the origin and your path name, pay, and in seconds it's"],["Copia el payload","Copy the payload"],["pulsa","tap"],["host CDN, puerto 80 y el payload CloudFront.","CDN host, port 80 and the CloudFront payload."],["Conéctate","Connect"],["Pégalo en HTTP Custom, NetMod u otra app compatible y conecta. Antes de que venza,","Paste it into HTTP Custom, NetMod or another compatible app and connect. Before it expires,"],["suma 30 días.","adds 30 days."],["Preguntas rápidas","Quick questions"],["¿Cuánto dura un servicio?","How long does a service last?"],["30 días desde que se crea. Puedes renovarlo cuando quieras y se suman otros 30 días a lo que te queda.","30 days from creation. You can renew it anytime and another 30 days are added to what's left."],["¿Puedo cambiar mi servidor después?","Can I change my server later?"],["es gratis y la ruta sigue siendo la misma.","it's free and the path stays the same."],["¿Qué pasa si falla la creación?","What if creation fails?"],["Si el servicio no se puede crear después de pagar, el dinero se devuelve automáticamente al mismo medio de pago.","If the service can't be created after you pay, the money is refunded automatically to the same payment method."],["¿Cuántos servicios puedo tener?","How many services can I have?"],["Hasta 2 por cuenta. Si necesitas más, escríbenos por Telegram.","Up to 2 per account. If you need more, message us on Telegram."],["key de","key for"],["Activa","Active"],["Gestor SSH + BHTTP para tu VPS. Elige tu plan, paga y recibe tu key al instante.","SSH + BHTTP manager for your VPS. Pick your plan, pay and get your key instantly."],["Compra tu key: aparece en","Buy your key: it shows up in"],["y te llega por correo.","and is emailed to you."],["Entra a tu VPS como","Log in to your VPS as"],["y pega el","and paste the"],["comando de instalación","install command"],["de tu key (ya lleva la key puesta).","of your key (the key is already included)."],["O, si prefieres, pulsa","Or, if you prefer, tap"],["Instalar en mi VPS","Install on my VPS"],["y sigue los pasos.","and follow the steps."],["Abre el menú con el comando","Open the menu with the command"],[". La key queda ligada a esa VPS y los días empiezan a contar al activarla.",". The key is bound to that VPS and the days start counting when you activate it."],["Cómo instalar el script","How to install the script"],["Comprar una key","Buy a key"],["1. Elige tu plan","1. Choose your plan"],["2. Elige cómo pagar","2. Choose how to pay"],["Comprar mi key","Buy my key"],["Key al instante","Key instantly"],["Los días cuentan desde que la activas","Days count from activation"],["También te llega por correo","Also sent by email"],["Mis keys","My keys"],["Cargando planes…","Loading plans…"],["La venta de keys no está disponible ahora mismo. Escríbenos por Telegram.","Key sales aren't available right now. Message us on Telegram."],["Mejor precio","Best price"],["Entrar para comprar","Log in to buy"],["Inicia sesión para ver tus keys.","Log in to see your keys."],["Entras con un código enviado a tu correo.","You log in with a code sent to your email."],["Cargando tus keys…","Loading your keys…"],["Todavía no tienes keys.","You don't have any keys yet."],["Elige un plan a la izquierda y la recibes al instante.","Choose a plan and get it instantly."],["Esta key ya no existe en el servidor. Escríbenos por Telegram.","This key no longer exists on the server. Message us on Telegram."],["desde que la actives en tu VPS","from when you activate it on your VPS"],["Sin activar","Not activated"],["Eliminada","Deleted"],["Vencida","Expired"],["Vence el","Expires on"],["Plan de","Plan:"],["regalo","gift"],["Copiar key","Copy key"],["Copiar comando","Copy command"],["Instalar con el bot","Install with the bot"],["Tu key ya está en «Mis keys» y te la enviamos por correo.","Your key is in \"My keys\" and we emailed it to you."],["Tu key se está generando; aparecerá en «Mis keys» en unos segundos.","Your key is being generated; it will show up in \"My keys\" in a few seconds."],["Ver mis keys","View my keys"],["¡Listo! Tu key está en «Mis keys». También te la enviamos por correo.","Done! Your key is in \"My keys\". We also emailed it to you."],["¡Listo! Tu key está en «Mis keys».","Done! Your key is in \"My keys\"."],["Pago aprobado. Tu key se está generando; aparecerá en «Mis keys» en unos segundos.","Payment approved. Your key is being generated; it will show up in \"My keys\" in a few seconds."],["Pago recibido. Tu key se está generando; aparecerá en «Mis keys» en unos segundos.","Payment received. Your key is being generated; it will show up in \"My keys\" in a few seconds."],["Pulsa el botón de PayPal para pagar.","Tap the PayPal button to pay."],["Key de","Key for"],["Key para tu VPS","Key for your VPS"],["Script VPS","VPS Script"],["con la key en camino. Aparecerá aquí sola en unos minutos.","with the key on its way. It will show up here in a few minutes."],["1 año","1 year"],["años","years"],["/ mes","/ month"],["Espera unos segundos y revisa la sección CDN. Si pagaste desde Mercado Pago, vuelve a la web con el botón de regreso para que se confirme. Si el servicio no se pudo crear (por ejemplo, porque el origen no es válido), te devolvemos el dinero automáticamente. Si pasados unos minutos no aparece, escríbenos por Telegram con tu correo y el comprobante.","Wait a few seconds and check the CDN section. If you paid on Mercado Pago, come back to the site with the return button so it gets confirmed. If the service couldn't be created (for example, because the origin isn't valid), we refund you automatically. If it still doesn't show up after a few minutes, message us on Telegram with your email and the receipt."],["Escribe el dominio o la IP de tu servidor y pulsa Activar. Durante 1 hora tendrás un CDN CloudFront apuntando a tu servidor para probarlo en tu app. La hora empieza a contar al activarla.","Type your server's domain or IP and tap Activate. For 1 hour you'll have a CloudFront CDN pointing to your server so you can try it in your app. The hour starts when you activate it."],["Es un punto de conexión propio en la red de CloudFront que reenvía el tráfico a tu servidor. Te da un host CDN, una ruta y un payload listo para pegar en apps como HTTP Custom o NetMod.","It's your own endpoint on the CloudFront network that forwards traffic to your server. You get a CDN host, a path and a payload ready to paste into apps like HTTP Custom or NetMod."],["El dominio o la IPv4 pública de tu servidor. Tu servidor debe aceptar conexiones WebSocket en el puerto 80. Si usas un dominio, tiene que apuntar ya a tu servidor.","Your server's domain or public IPv4. Your server must accept WebSocket connections on port 80. If you use a domain, it must already point to your server."],["Con tarjeta de crédito o débito dentro de la web, o desde la página de Mercado Pago. En los dos casos el servicio se crea automáticamente al aprobarse el pago.","With a credit or debit card right here, on the Mercado Pago page, or with PayPal. In every case the service is created automatically once the payment is approved."],["Das una prueba a un correo; el cliente la activa en su sección CDN con su servidor y el servicio de pruebas le apunta durante 1 hora. Al terminar vuelve a","You give a trial to an email; the customer activates it in their CDN section with their server and the trial service points to it for 1 hour. When it ends it goes back to"],["Es una dirección fácil de recordar, como mi-servidor, que apunta a la IP pública de tu servidor. Lo creas gratis en la sección Dominio y dura 7 días.","It's an easy-to-remember address, like my-server, that points to your server's public IP. You create it for free in the Domain section and it lasts 7 days."],["Tu propio punto de conexión por CloudFront hacia tu servidor. Elige el origen y el nombre de tu ruta, paga y se crea al momento.","Your own CloudFront endpoint to your server. Choose the origin and your path name, pay, and it's created right away."],["Servicios, movimientos de créditos y saldo tal como los devuelve la API. Copia y envía este texto si algo sale mal.","Services, credit movements and balance exactly as the API returns them. Copy and send this text if something goes wrong."],["El nombre que quieres, usando solo letras minúsculas, números y guiones, y la IPv4 pública de tu servidor.","The name you want, using only lowercase letters, numbers and hyphens, and your server's public IPv4."],["Se presta a los clientes de prueba durante 1 hora. Su origen lo maneja el sistema: no lo cambies a mano.","It's lent to trial customers for 1 hour. The system manages its origin: don't change it by hand."],["2 a 20 letras minúsculas o números, sin guiones ni espacios. Delante va un prefijo propio de tu cuenta.","2 to 20 lowercase letters or numbers, no hyphens or spaces. A prefix unique to your account goes in front."],["en tu servicio y paga de nuevo. Se suman 30 días y conservas el mismo host, ruta y payload.","on your service and pay again. 30 days are added and you keep the same host, path and payload."],["Un registro A gratis durante 7 días, sin proxy, que apunta directo a la IP de tu servidor.","A free A record for 7 days, without proxy, pointing straight to your server's IP."],["PayPal todavía no confirmó el pago. Si se te cobró, escríbenos por Telegram con tu correo.","PayPal hasn't confirmed the payment yet. If you were charged, message us on Telegram with your email."],[": el dominio o la IP pública de tu servidor (debe aceptar WebSocket en el puerto 80).",": your server's domain or public IP (it must accept WebSocket on port 80)."],["Demasiados códigos incorrectos para este correo. Espera una hora y pide uno nuevo.","Too many wrong codes for this email. Wait an hour and request a new one."],["La ruta debe tener 2 a 20 letras minúsculas o números, sin guiones ni espacios.","The path must have 2 to 20 lowercase letters or numbers, no hyphens or spaces."],["Hiciste demasiados intentos de pago. Espera una hora o escríbenos por Telegram.","You made too many payment attempts. Wait an hour or message us on Telegram."],["Pago recibido. Estamos creando tu servicio; aparecerá abajo en unos segundos.","Payment received. We're creating your service; it will appear below in a few seconds."],["Pago aprobado. Estamos creando tu servicio; aparecerá aquí en unos segundos.","Payment approved. We're creating your service; it will appear here in a few seconds."],["Entras con un código enviado a tu correo: no hay contraseñas que robar.","You log in with a code sent to your email: there are no passwords to steal."],["Tu pago está pendiente. Cuando se acredite, el servicio se creará solo.","Your payment is pending. Once it clears, the service will be created automatically."],["Tu servicio CDN ya se está creando. Copia su payload en la sección CDN.","Your CDN service is being created. Copy its payload in the CDN section."],["Pago aprobado. Tu servicio sigue procesándose; actualiza en un minuto.","Payment approved. Your service is still processing; refresh in a minute."],["Los correos temporales no están permitidos. Usa tu correo personal.","Temporary emails aren't allowed. Use your personal email."],["Los nombres que empiezan por «prueba» están reservados. Elige otro.","Names starting with \"prueba\" are reserved. Choose another."],["Eres administrador: precios, pruebas y todos los servicios están en","You're an admin: prices, trials and all services are in"],["Lo activamos en breve y te avisamos por correo. Luego tu CDN cuesta","We'll activate it shortly and email you. Then your CDN costs"],["Inicia sesión para ver tu perfil, tus servicios CDN y tu dominio.","Log in to see your profile, your CDN services and your domain."],["¿Te gustó? Contrata tu propio CDN abajo y sigue usándolo 30 días.","Liked it? Get your own CDN below and keep using it for 30 days."],["Te enviamos un código de 6 dígitos a tu correo. Sin contraseñas.","We'll email you a 6-digit code. No passwords."],["de tu servicio y pégalo en tu app (HTTP Custom, NetMod…) con el","of your service and paste it into your app (HTTP Custom, NetMod…) with the"],["Pago aprobado. Creando tu servicio… puede tardar unos segundos.","Payment approved. Creating your service… it may take a few seconds."],["Sigue en proceso. Actualiza en un minuto para ver el resultado.","Still processing. Refresh in a minute to see the result."],["No se pudo enviar el correo. Inténtalo de nuevo en un momento.","The email couldn't be sent. Try again in a moment."],["Inicia sesión para contratar y administrar tus servicios CDN.","Log in to buy and manage your CDN services."],["Estamos creando tu servicio CDN; aparecerá en unos segundos.","We're creating your CDN service; it will appear in a few seconds."],["Todavía no tienes un servicio de pruebas. Créalo una vez con","You don't have a trial service yet. Create it once with"],["¡Listo! Tu servicio CDN está activo. Copia su payload abajo.","Done! Your CDN service is active. Copy its payload below."],["Ya pediste varios códigos para este correo. Espera una hora.","You've requested several codes for this email. Wait an hour."],["para sumar otros 30 días. Cambiar el origen no tiene costo.","to add another 30 days. Changing the origin is free."],["Ya puedes contratar tu CDN CloudFront desde la sección CDN.","You can now get your CloudFront CDN from the CDN section."],[". Vence en 10 minutos. Revisa también la carpeta de spam.",". It expires in 10 minutes. Check your spam folder too."],["y dura 30 días. Puedes tener más de un servicio a la vez.","and lasts 30 days. You can have more than one service at a time."],["Solo letras minúsculas, números y guiones. IPv4 pública.","Lowercase letters, numbers and hyphens only. Public IPv4."],["PayPal no respondió. Prueba de nuevo o paga con tarjeta.","PayPal didn't respond. Try again or pay by card."],["El origen debe ser un dominio válido o una IPv4 pública.","The origin must be a valid domain or a public IPv4."],["El pago se aprobó, pero no pudimos crear el servicio (","The payment was approved, but we couldn't create the service ("],["Pago rechazado por seguridad. Prueba con otra tarjeta.","Payment declined for security reasons. Try another card."],["Tu servicio CDN está listo. Copia el payload de abajo.","Your CDN service is ready. Copy the payload below."],["Ya tienes un servicio con esa ruta. Elige otro nombre.","You already have a service with that path. Choose another name."],[", paga y espera unos segundos a que el servicio quede",", pay and wait a few seconds for the service to be"],["Cancelaste el pago con PayPal. No se te cobró nada.","You cancelled the PayPal payment. You weren't charged."],["Ese correo ya tenía una prueba pendiente o activa.","That email already had a pending or active trial."],["El cliente la verá en su sección CDN al entrar con","The customer will see it in their CDN section when logging in with"],["La tarjeta está inhabilitada para compras online.","The card is disabled for online purchases."],["Contrata el primero con el formulario de arriba.","Get your first one with the form above."],["Escribe el origen (dominio o IP de tu servidor).","Type the origin (your server's domain or IP)."],["Ya puedes pagar con descuento en la sección CDN.","You can now pay with the discount in the CDN section."],["El CDN CloudFront, los pagos y los subdominios.","The CloudFront CDN, payments and subdomains."],["en tu servicio y escribe el nuevo dominio o IP.","on your service and type the new domain or IP."],["El pago fue rechazado. Prueba con otra tarjeta.","The payment was declined. Try another card."],["Lo activamos en breve y te avisamos por correo.","We'll activate it shortly and email you."],["¡Listo! Tu servicio se renovó por 30 días más.","Done! Your service was renewed for 30 more days."],["En menos de un minuto tu dominio ya resuelve.","Your domain resolves in under a minute."],["Vence pronto: renuévalo desde la sección CDN.","Expiring soon: renew it from the CDN section."],["El código venció o no existe. Pide uno nuevo.","The code expired or doesn't exist. Request a new one."],["Datos de la API del CDN (solo administrador)","CDN API data (admin only)"],["El pago no se completó. No se te ha cobrado.","The payment wasn't completed. You haven't been charged."],["Saldo de tu cuenta del CDN (solo lo ves tú):","Your CDN account balance (only you can see it):"],["Espera un minuto antes de pedir otro código.","Wait a minute before requesting another code."],[". CDN CloudFront y subdominios para tu VPS.",". CloudFront CDN and subdomains for your VPS."],["). Te devolvimos el dinero automáticamente.","). We refunded you automatically."],["Demasiados intentos. Pide un código nuevo.","Too many attempts. Request a new code."],["La IPv4 pública donde corre tu servidor.","The public IPv4 where your server runs."],["Código incorrecto. Pide un código nuevo.","Wrong code. Request a new one."],["Escribe el subdominio que quieres usar.","Type the subdomain you want to use."],["Escríbenos en nuestro canal de Telegram","Message us on our Telegram channel"],["El servicio de subdominios no responde.","The subdomain service isn't responding."],["No se pudo abrir el formulario de pago.","The payment form couldn't be opened."],["Pago aprobado, pero la operación falló:","Payment approved, but the operation failed:"],["Procesando… puede tardar unos segundos.","Processing… it may take a few seconds."],["Ahora mismo no hay cupones disponibles.","There are no coupons available right now."],["Tus servicios, tu dominio y tu sesión.","Your services, your domain and your session."],["Activando… puede tardar unos segundos.","Activating… it may take a few seconds."],["No se pudo iniciar el pago con PayPal.","The PayPal payment couldn't be started."],["Pruebas de 1 hora (solo administrador)","1-hour trials (admin only)"],["Todavía no has creado ningún registro.","You haven't created any records yet."],["Pago seguro con Mercado Pago o PayPal","Secure payment with Mercado Pago or PayPal"],["Sí, cuando quieras y sin costo: pulsa","Yes, anytime and free of charge: tap"],["Inicia sesión para ver tus servicios.","Log in to see your services."],["Tu prueba del CDN está activa: quedan","Your CDN trial is active:"],["El correo no tiene un formato válido.","The email format isn't valid."],["Crear sin cobro (solo administrador)","Create for free (admin only)"],["Origen (dominio o IP de tu servidor)","Origin (your server's domain or IP)"],["El host aparecerá en unos segundos.","The host will appear in a few seconds."],["Fondos insuficientes en la tarjeta.","Insufficient funds on the card."],["No se pudo cargar el módulo de pago","The payment module couldn't be loaded"],["Mis servicios CDN y días restantes","My CDN services and days left"],["Sesión activa en este dispositivo.","Session active on this device."],["Aparecerá aquí en cuanto lo hagas.","It will show up here as soon as you do."],["Escribe el código que te enviamos.","Type the code we sent you."],["La operación no se pudo completar.","The operation couldn't be completed."],["No se pudo completar la operación.","The operation couldn't be completed."],["Tienes una prueba gratis de 1 hora","You have a free 1-hour trial"],["Ya tienes el máximo de servicios (","You already have the maximum number of services ("],["¿Qué datos necesito para crearlo?","What do I need to create it?"],["). Renueva uno de los que tienes.","). Renew one of the ones you have."],["Escribe el origen de tu servidor.","Type your server's origin."],["Escribe los 6 dígitos del código.","Type the 6 digits of the code."],["Tu sesión venció. Entra de nuevo.","Your session expired. Log in again."],["por servicio, 30 días · con cupón","per service, 30 days · with coupon"],[": nombre de ruta que empiece por",": a path name starting with"],["Todavía no tienes servicios CDN.","You don't have any CDN services yet."],["Tu próximo CDN de 30 días cuesta","Your next 30-day CDN costs"],["Guía paso a paso de HTTP Custom","Step-by-step HTTP Custom guide"],["Pago con tarjeta o Mercado Pago","Pay by card, Mercado Pago or PayPal"],["Confirmando tu pago con PayPal…","Confirming your PayPal payment…"],["No tienes un subdominio activo.","You don't have an active subdomain."],["Revisa el número de la tarjeta.","Check the card number."],["Revisa la fecha de vencimiento.","Check the expiry date."],["· se abre PayPal para confirmar","· PayPal opens to confirm"],["Con tu correo, sin contraseñas","With your email, no passwords"],["Devolución automática si falla","Automatic refund if it fails"],["personas ya contrataron su CDN","people already got their CDN"],["mi-servidor.com o 203.0.113.10","my-server.com or 203.0.113.10"],["Detalle para el administrador:","Admin details:"],["Escribe el correo del cliente.","Type the customer's email."],["Revisa el código de seguridad.","Check the security code."],["y se elimina automáticamente.","and is deleted automatically."],["¿Cuánto cuesta y cuánto dura?","How much does it cost and how long does it last?"],["Disponibilidad de subdominios","Subdomain availability"],["Reclama tu cupón de descuento","Claim your discount coupon"],["CloudFront hacia tu servidor","CloudFront to your server"],["Renovar o contratar otro CDN","Renew or get another CDN"],["Aún no diste ninguna prueba.","You haven't given any trials yet."],["Aún no tienes servicios CDN.","You don't have any CDN services yet."],["Sin conexión. Revisa tu red.","No connection. Check your network."],["Te enviamos un código nuevo.","We sent you a new code."],["Ya tienes un registro activo","You already have an active record"],["Código incorrecto. Te quedan","Wrong code. You have"],["Crear registro A por 7 días","Create A record for 7 days"],["Jitterx Panel Cloud, inicio","Jitterx Panel Cloud, home"],["Activar mi prueba de 1 hora","Activate my 1-hour trial"],["No se pudo iniciar el pago.","The payment couldn't be started."],["minutos restantes. Apunta a","minutes left. Points to"],[", sin proxy de Cloudflare.",", without Cloudflare proxy."],["Pagué y no veo mi servicio","I paid and don't see my service"],["persona ya contrató su CDN","person already got their CDN"],["¿Qué es el CDN CloudFront?","What is the CloudFront CDN?"],["Antes de que venza, pulsa","Before it expires, tap"],["¿Puedo cambiar el origen?","Can I change the origin?"],["Escribe un correo válido.","Type a valid email."],["No se pudo pedir el cupón","Couldn't request the coupon"],["Cómo crear tu subdominio","How to create your subdomain"],["En la sección CDN, pulsa","In the CDN section, tap"],["Entre 2 y 32 caracteres.","Between 2 and 32 characters."],["Servicios y vencimientos","Services and expiry dates"],["Escribe el nuevo origen.","Type the new origin."],["Escríbenos por Telegram.","Message us on Telegram."],["No se pudo cargar PayPal","PayPal couldn't be loaded"],["Pedido de cupón recibido","Coupon request received"],["2. Datos de tu servicio","2. Your service details"],["Propagación en menos de","Propagation in under"],["Soporte: escríbenos por","Support: message us on"],["¿Qué pongo en «origen»?","What do I put in \"origin\"?"],["Cargando tus servicios…","Loading your services…"],["Crear subdominio gratis","Create free subdomain"],["Sin conexión con la API","No connection to the API"],["prueba gratis de 1 hora","free 1-hour trial"],["Tu cupón ya está activo","Your coupon is already active"],["1 registro por usuario","1 record per user"],["Conéctate desde tu app","Connect from your app"],["Política de privacidad","Privacy policy"],["Subdominio para tu VPS","Subdomain for your VPS"],["¿Qué es un subdominio?","What is a subdomain?"],["Abriendo Mercado Pago…","Opening Mercado Pago…"],["no se pudo consultar (","couldn't be checked ("],["¡Tu cupón está activo!","Your coupon is active!"],["Contratar un servicio","Get a service"],["Elige el nombre de tu","Choose the name of your"],["por servicio, 30 días","per service, 30 days"],["Tu prueba está activa","Your trial is active"],["Entrar o registrarme","Log in or sign up"],["Pagar y crear mi CDN","Pay and create my CDN"],["Servicios de pruebas","Trial services"],["Cada servicio cuesta","Each service costs"],["tucorreo@ejemplo.com","you@example.com"],["Contratar mi CDN por","Get my CDN for"],["con PayPal) hasta el","with PayPal) until"],[". Vale para un pago.",". Valid for one payment."],["1. Elige cómo pagar","1. Choose how to pay"],["Código de 6 dígitos","6-digit code"],["Pon la IP de tu VPS","Enter your VPS IP"],["Próximo vencimiento","Next expiry"],["Se crea al instante","Created instantly"],["Sin sesión iniciada","Not logged in"],["Soporte y novedades","Support and news"],["Subdominio a tu VPS","Subdomain for your VPS"],["Tu cuenta en cifras","Your account in numbers"],["Origen actualizado.","Origin updated."],["Servicio de pruebas","Trial service"],["Tu CDN vence pronto","Your CDN expires soon"],["con servicio activo","with an active service"],["Ábrelo para cargar…","Open it to load…"],["Tu CDN de 30 días a","Your 30-day CDN for"],["Correo electrónico","Email"],["Guías y tutoriales","Guides and tutorials"],["IP pública del VPS","VPS public IP"],["Verificar y entrar","Verify and log in"],["con 7 días de vida","valid for 7 days"],["payload CloudFront","CloudFront payload"],["¿Cómo puedo pagar?","How can I pay?"],["Cada registro dura","Each record lasts"],["Payload CloudFront","CloudFront payload"],["Servicio renovado.","Service renewed."],["Mis servicios CDN","My CDN services"],["Nombre de tu ruta","Your path name"],["Reenviar código (","Resend code ("],["Registros creados","Records created"],["Renovar sin cobro","Renew for free"],["¿Cómo lo renuevo?","How do I renew it?"],["Enlaces del sitio","Site links"],["Elige cómo pagar:","Choose how to pay:"],["Error desconocido","Unknown error"],["Reclamar mi cupón","Claim my coupon"],["Cómo usar tu CDN","How to use your CDN"],["Usar otro correo","Use another email"],["de tus servicios","of your services"],["Contratar mi CDN","Get my CDN"],["Registro creado:","Record created:"],["Revisa tu correo","Check your email"],["Tiempo restante:","Time left:"],["débito o crédito","debit or credit"],["dinero en cuenta","account balance"],["Accesos rápidos","Quick links"],["Contrata tu CDN","Get your CDN"],["Crear sin cobro","Create for free"],["Elige un nombre","Choose a name"],["Reenviar código","Resend code"],["Renovar 30 días","Renew 30 days"],["Solo IPv4. Modo","IPv4 only. Mode"],["Términos de uso","Terms of use"],["en Mercado Pago","on Mercado Pago"],["¡Pago aprobado!","Payment approved!"],["Últimas pruebas","Latest trials"],["Crear registro","Create record"],["Primeros pasos","Getting started"],["Cambiar origen","Change origin"],["Copiar dominio","Copy domain"],["Copiar payload","Copy payload"],["Dar una prueba","Give a trial"],["Dominio activo","Active domain"],["Servicio nuevo","New service"],["días restantes","days left"],["servicios CDN.","CDN services."],["y crear mi CDN","and create my CDN"],["¡Cupón pedido!","Coupon requested!"],["Activos ahora","Active now"],["Contratar CDN","Get CDN"],["Enviar código","Send code"],["Inicia sesión","Log in"],["Plazas libres","Free slots"],["Servicios CDN","CDN services"],["Buenas noches","Good evening"],["Buenas tardes","Good afternoon"],["Cerrar sesión","Log out"],["Prueba lista.","Trial ready."],["servicio CDN.","CDN service."],["Solo hasta el","Only until"],["Ayuda rápida","Quick help"],["Comprobando…","Checking…"],["cada 7 días.","every 7 days."],["de tu cuenta","of your account"],["Cerrar aviso","Close notice"],["(por ejemplo","(for example"],["día restante","day left"],["Paso a paso","Step by step"],["Subdominios","Subdomains"],["Tu registro","Your record"],["Ver todos (","View all ("],["por 30 días","for 30 days"],["¿Más dudas?","More questions?"],["Buenos días","Good morning"],["Cliente CDN","CDN customer"],["Copiar todo","Copy all"],["Renovar por","Renew for"],["en lugar de","instead of"],["(con cupón)","(with coupon)"],["con PayPal)","with PayPal)"],["Escribe el","Type the"],["Mi dominio","My domain"],["Precio CDN","CDN price"],["Privacidad","Privacy"],["Resultado:","Result:"],["Subdominio","Subdomain"],["Ver perfil","View profile"],["registro A","A record"],["Abrir menú","Open menu"],[") y origen",") and origin"],[", vence el",", expires on"],["Dar prueba","Give trial"],["Tienes una","You have a"],["con PayPal","with PayPal"],["Actualizar","Refresh"],["peticiones","requests"],["Acerca de","About"],["Enviado a","Sent to"],["Mi perfil","My profile"],["Preguntas","FAQ"],["Seguridad","Security"],["Servicios","Services"],["Ver todos","View all"],["puerto 80","port 80"],["Principal","Main"],["Secciones","Sections"],["Cargando…","Loading…"],["Copiado ✓","Copied ✓"],["Pagar USD","Pay USD"],["le quedan","has left"],["restantes","left"],["Vence hoy","Expires today"],["Pendiente","Pending"],["intentos.","attempts left."],["1 minuto","1 minute"],["Contacto","Contact"],["Copia el","Copy the"],["Gratuito","Free"],["Invitado","Guest"],["Términos","Terms"],["en total","in total"],["host CDN","CDN host"],["Apunta a","Points to"],["Ir a CDN","Go to CDN"],["Tu ruta:","Your path:"],["Vence en","Expires in"],["del CDN.","of the CDN."],["mínimo 2","at least 2"],["vence en","expires in"],["Cancelar","Cancel"],["30 días","30 days"],["Renovar","Renew"],["activos","active"],["Ver CDN","View CDN"],["Tarjeta","Card"],["Vencido","Expired"],["Creando","Creating"],["Activar","Activate"],["Guardar","Save"],["minutos","minutes"],["Tráfico","Traffic"],["7 días","7 days"],["Activo","Active"],["Cuenta","Account"],["Entrar","Log in"],["Reglas","Rules"],["origen","origin"],["Cerrar","Close"],["Copiar","Copy"],["En uso","In use"],["Tu CDN","Your CDN"],["Total:","Total:"],["mañana","tomorrow"],["Tienes","You have"],["(o USD","(or USD"],["Pagos","Payments"],["horas","hours"],["Pagar","Pay"],["Salir","Log out"],["Hola","Hi"],["ruta","path"],["y el","and the"],["Menú","Menu"],["hora","hour"],["días","days"],["Más","More"],["Hoy","Today"],["día","day"],["Vista previa","Preview"]];
 const K='jx_lang';
 const lang=window.JX_LANG||'es';
 const reEsc=t=>t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
