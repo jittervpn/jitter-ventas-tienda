@@ -5,7 +5,10 @@
 <meta charset="utf-8">
 <script>window.JX_LANG=(()=>{try{return localStorage.getItem('jx_lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch{return 'es'}})();window.JX_LOC=window.JX_LANG==='en'?'en-US':'es';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0c0f17">
+<meta name="theme-color" content="#0a0c11">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="icon" type="image/png" href="/icon-192.png">
 <link rel="apple-touch-icon" href="/icon-180.png">
@@ -379,12 +382,6 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
   #auth { gap: 6px; }
   .nav .lt small { display: none; }
   .nav .logo .lt { display: none; }
-  .btabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 4px calc(10px + env(safe-area-inset-bottom)); background: #0f1218; border-top: 1px solid #1a1e28; }
-  .btabs button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 0 2px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 11.5px; font-weight: 600; cursor: pointer; }
-  .btabs svg { width: 54px; height: 30px; padding: 5px 16px; border-radius: 15px; transition: background var(--dur-micro) var(--ease-out); }
-  .btabs button[aria-current="true"] { color: var(--ink); }
-  .btabs button[aria-current="true"] svg { color: #cdd9ff; background: #1f2c55; }
-  body { padding-bottom: calc(78px + env(safe-area-inset-bottom)); }
 }
 .pane:not([hidden]) { animation: paneIn .28s var(--ease-out) both; }
 @keyframes paneIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
@@ -806,6 +803,147 @@ footer a:hover { color: var(--ink); }
   h1 { font-size: var(--text-2xl); }
 }
 
+/* ===== Celular y tablet: web app (sin menú lateral, pestañas abajo) ===== */
+.apptit, .mav, .solo-movil { display: none; }
+@media (max-width: 59.99rem) {
+  html { -webkit-text-size-adjust: 100%; }
+  body { -webkit-tap-highlight-color: transparent; overscroll-behavior-y: none; padding-bottom: calc(84px + env(safe-area-inset-bottom)); }
+  .solo-movil { display: block; }
+  input, select, textarea { font-size: 16px !important; }
+  button, a { touch-action: manipulation; }
+  .drawer, .dbg, footer, .topnav, .status, .who, #btnLogout, .lang, .crumb, .nav .logo .lt { display: none !important; }
+  /* cabecera tipo app */
+  .nav { background: rgba(10, 12, 17, .92); border-bottom-color: #161a23; padding-top: env(safe-area-inset-top); }
+  .nav .in { min-height: 58px; gap: 10px; padding-inline: max(14px, env(safe-area-inset-left)) max(14px, env(safe-area-inset-right)); }
+  .nav .logo .mk { width: 34px; height: 34px; }
+  .apptit { display: block; flex: 1; min-width: 0; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  #auth { margin-left: 0; gap: 8px; }
+  .cchip { padding: 7px 10px; border-radius: 10px; }
+  .cchip span { display: none; }
+  .mav { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 12px; background: linear-gradient(135deg, #4f7cff, #8b5cf6); color: #fff; font: 800 15px Inter, sans-serif; cursor: pointer; }
+  .cta { min-height: 36px; padding: 0 14px; border-radius: 11px; }
+  /* pestañas inferiores Material */
+  .btabs { position: fixed; left: 0; right: 0; bottom: 0; z-index: var(--z-sticky-nav); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px max(4px, env(safe-area-inset-left)) calc(10px + env(safe-area-inset-bottom)) max(4px, env(safe-area-inset-right)); background: rgba(15, 18, 24, .97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-top: 1px solid #1a1e28; }
+  .btabs button { display: flex; flex-direction: column; align-items: center; gap: 4px; min-height: 56px; padding: 0 2px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: 12px; font-weight: 600; cursor: pointer; }
+  .btabs svg { width: 58px; height: 32px; padding: 6px 18px; border-radius: 16px; transition: background var(--dur-micro) var(--ease-out); }
+  .btabs button[aria-current="true"] { color: var(--ink); }
+  .btabs button[aria-current="true"] svg { color: #cdd9ff; background: #1f2c55; }
+  /* contenido */
+  main.wrap { max-width: 720px; padding: 14px max(14px, env(safe-area-inset-left)) 18px max(14px, env(safe-area-inset-right)); }
+  main { padding-block: 14px 18px; }
+  .card { padding: 16px; border-radius: 18px; }
+  h1 { font-size: 1.45rem; }
+  .card h2, .chead h2 { font-size: 1.02rem; }
+  .chead { margin-bottom: 12px; }
+  .pane > * + *, .pane > section, .pane > div { margin-bottom: 12px; }
+  /* Inicio */
+  .greet { padding: 18px; margin-bottom: 12px; border-radius: 18px; background: radial-gradient(320px 150px at 92% 0%, rgba(79, 124, 255, .28), transparent 70%), var(--card); }
+  .greet .gmap { display: none; }
+  .gtit { font-size: 1.3rem; line-height: 1.25; }
+  .greet p { font-size: 14px; }
+  .gchip { display: none; }
+  .greetr { width: 100%; }
+  .greetr .primary { width: 100%; min-height: 48px; border-radius: 14px; }
+  .cupbox { gap: 12px; padding: 14px; border-radius: 16px; margin-bottom: 12px; }
+  .cupbox .cic { width: 38px; height: 38px; }
+  .cupbox .ctx { flex: 1 1 0; }
+  .cupbox .ctx b { font-size: 14px; }
+  .cupbox .ctx span { font-size: 12.5px; }
+  .cupbox button { width: 100%; min-height: 44px; border-radius: 12px; }
+  .kpis.k3 { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+  .kpis.k3 .kpi2:first-child { grid-column: 1 / -1; }
+  .kpi2 { padding: 14px; border-radius: 16px; }
+  .kpi2 b { font-size: 1.25rem; }
+  .plans3 { gap: 10px; margin-bottom: 8px; }
+  .plan3 { padding: 16px; border-radius: 18px; gap: 10px; }
+  .plan3:not(.dest) { display: grid; grid-template-columns: minmax(0, 1fr) auto 14px; align-items: center; gap: 4px 12px; cursor: pointer; }
+  .plan3:not(.dest) ul, .plan3:not(.dest) > button { display: none; }
+  .plan3:not(.dest) .pp { margin: 0; padding: 0; border: 0; text-align: right; }
+  .plan3:not(.dest) .pp b { font-size: 1.05rem; }
+  .plan3:not(.dest) .pp span { display: block; font-size: 11px; }
+  .plan3:not(.dest)::after { content: ""; width: 8px; height: 8px; border-right: 2px solid var(--muted); border-top: 2px solid var(--muted); transform: rotate(45deg); }
+  .plan3:not(.dest):active { background: var(--card-2); }
+  .plan3.dest .pp b { font-size: 1.6rem; }
+  .plan3.dest > button { min-height: 48px; border-radius: 14px; }
+  .pnote { font-size: 12px; margin: 4px 2px 12px; }
+  .homegrid { gap: 12px; }
+  .homegrid .side { gap: 12px; }
+  /* Mis CDN */
+  #paneCdn:not([hidden]) { display: flex; flex-direction: column; }
+  #paneCdn > * { margin-bottom: 12px; }
+  #paneCdn .cw-hero { order: 0; padding: 4px 2px 0; }
+  #paneCdn .cw-hero h1 { font-size: 1.35rem; }
+  #paneCdn .cw-hero p { font-size: 14px; }
+  #paneCdn .cw-tags { display: none; }
+  #cupCdn, #cdnPrueba { order: 1; }
+  #paneCdn .cw-mine { order: 4; margin-top: 0; }
+  #paneCdn.con-sv .cw-mine { order: 2; }
+  #paneCdn.con-sv .cw-hero p { display: none; }
+  #paneCdn .cw-wrap { order: 3; }
+  #paneCdn .cw-how { order: 5; }
+  #paneCdn .cw-faq { order: 6; }
+  .cw-mine { padding: 0; background: none; border: 0; }
+  .cw-mine > .chead { padding: 0 4px; }
+  .sv-mlist { gap: 8px; padding-bottom: 2px; }
+  .sv-mh, .sv-mbody { padding: 14px !important; }
+  .sv-code { font-size: 12px; }
+  .cw-head h2 { font-size: 1.1rem; }
+  .cw-step { padding: 14px; border-radius: 16px; }
+  .cw-sum { border-radius: 18px; }
+  .paysel { gap: 8px; }
+  #paneCdn.con-sv .cw-hero { display: none; }
+  .sv-mha { flex-direction: column; align-items: stretch; }
+  .sv-mha > * { flex: none !important; width: 100%; min-height: 46px; justify-content: center; }
+  .sv-ch .tab { flex: 1 1 0; padding: 9px 2px; font-size: 12.5px; white-space: nowrap; }
+  .sv-ch .sv-sp { display: none; }
+  .sv-ch .b2x, .sv-ch .sv-prb { flex: 1 1 100%; }
+  .sv-ch .b2x { min-height: 42px; justify-content: center; }
+  .sv-cb { padding: 12px 0; font-size: 12px; line-height: 1.8; }
+  .sv-cb > div { gap: 10px; padding: 0 12px; white-space: normal; word-break: break-all; overflow-wrap: anywhere; }
+  .sv-md { padding: 0 !important; }
+  .sv-cf > button { flex: 1 1 100%; min-height: 46px; justify-content: center; }
+  .sv-cf .sv-sp { display: none; }
+  /* Dominio */
+  #hero .primary { display: none; }
+  #hero { padding: 18px; }
+  #hero h1 { font-size: 1.3rem; }
+  #hero p { font-size: 14px; }
+  #stats { gap: 8px; margin-bottom: 12px; }
+  #stats .stat { padding: 12px 10px; border-radius: 14px; }
+  #stats .stat b { font-size: 1.2rem; }
+  .stepsrow { grid-template-columns: 1fr !important; gap: 8px; margin-top: 12px; }
+  .stepsrow .step { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: start; padding: 14px; border-radius: 16px; }
+  .stepsrow .step > :first-child { grid-row: span 2; margin: 0; }
+  .stepsrow .step > * { margin-top: 0; }
+  .sv-st3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 6px; }
+  .sv-st3 > div { padding: 10px; font-size: 12px; }
+  .sv-st3 small { font-size: 11px; }
+  /* Perfil */
+  .pf-hero { border-radius: 18px; }
+  .pf-stats { gap: 10px; }
+  .pf-grid, .pf-col { gap: 12px; }
+  .mm { padding: 6px 16px 12px; }
+  .mm .chead { margin: 10px 0 2px; }
+  .mm-i { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 52px; padding: 0; border: 0; border-bottom: 1px solid #1a1e28; background: transparent; color: var(--ink); font: inherit; font-size: 15px; font-weight: 500; text-align: left; text-decoration: none; cursor: pointer; }
+  .mm-i > svg:first-child { flex: none; width: 34px; height: 34px; padding: 8px; border-radius: 10px; background: #161b27; color: #9db4ff; }
+  .mm-i span { flex: 1; }
+  .mm-fl { width: 16px; height: 16px; color: var(--muted); }
+  .mm-lang .lang { display: inline-flex !important; }
+  .mm-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; padding-top: 12px; font-size: 12px; }
+  .mm-leg a { color: var(--muted); text-decoration: none; }
+  /* toasts y avisos por encima de las pestañas */
+  .toast { bottom: calc(92px + env(safe-area-inset-bottom)) !important; left: 14px; right: 14px; width: auto; }
+  .modal .box { border-radius: 20px; }
+}
+@media (min-width: 40rem) and (max-width: 59.99rem) {
+  .btabs { padding-inline: calc(50vw - 300px); }
+}
+@media (max-width: 22.5rem) {
+  .btabs button { font-size: 11px; }
+  .btabs svg { width: 50px; padding: 6px 14px; }
+  .apptit { font-size: 16px; }
+}
+
 .stat.warn b { color: var(--color-warn); }
 .stat.crit b { color: var(--color-error); }
 </style>
@@ -830,8 +968,8 @@ footer a:hover { color: var(--ink); }
 </aside>
 
 <nav class="nav" aria-label="Principal"><div class="in wrap">
-  <div class="lefty"><button class="burger" id="burger" type="button" aria-label="Abrir menú"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><a class="logo" href="/" aria-label="Jitterx Panel Cloud, inicio"><span class="mk" aria-hidden="true"></span><span class="lt">Jitterx Panel<small>Cloud CDN</small></span></a></div>
-  <div class="crumb" id="crumb"><span>Panel</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg><b id="crumbT">Resumen</b></div>
+  <div class="lefty"><a class="logo" href="/" aria-label="Jitterx Panel Cloud, inicio"><span class="mk" aria-hidden="true"></span><span class="lt">Jitterx Panel<small>Cloud CDN</small></span></a></div>
+  <b class="apptit" id="appTit">Inicio</b><div class="crumb" id="crumb"><span>Panel</span><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg><b id="crumbT">Resumen</b></div>
   <div class="topnav" role="navigation" aria-label="Secciones">
     <button type="button" data-tab="home">Resumen</button><button type="button" data-tab="cdn">CDN</button><button type="button" data-tab="script">Script VPS</button><button type="button" data-tab="dns">Dominio</button><button type="button" data-tab="perfil">Perfil</button>
   </div>
@@ -906,7 +1044,7 @@ footer a:hover { color: var(--ink); }
       <div class="kpi2"><div><label>Key del script</label><b id="kC">—</b><small id="kCs">sin key todavía</small></div></div>
     </section>
     <section class="plans3" aria-label="Planes">
-      <article class="plan3">
+      <article class="plan3" data-go="dns">
         <div class="pt"><h2>Subdominio</h2><p>Para apuntar un nombre a tu VPS</p></div>
         <div class="pp"><b>Gratis</b><span>/ 7 días</span></div>
         <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Registro A directo a tu IP</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Propaga en menos de 1 minuto</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sin proxy, solo IPv4</li></ul>
@@ -918,7 +1056,7 @@ footer a:hover { color: var(--ink); }
         <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payload listo para HTTP Custom y NetMod</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Puerto 80 WebSocket</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cambio de origen gratis e ilimitado</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Se crea al instante, devolución si falla</li></ul>
         <button class="primary" type="button" data-go="cdn" id="pCdnB">Contratar CDN CloudFront</button>
       </article>
-      <article class="plan3">
+      <article class="plan3" data-go="script">
         <div class="pt"><h2>Jitterx Script</h2><p>Gestor SSH + BHTTP para tu VPS</p></div>
         <div class="pp"><b id="pScrP">—</b><span>/ 30 días</span></div>
         <ul id="pScr"></ul>
@@ -1262,7 +1400,6 @@ function abrirMenu(open){
   pintarBadgesMenu(); pintarPrecios();
 }
 document.getElementById('heroGo').onclick=()=>{ const c=document.querySelector('.pane:not([hidden]) .card'); if(c) c.scrollIntoView({behavior:'smooth',block:'start'}); };
-$("#burger").onclick=()=>abrirMenu(true);
 $('#dclose').onclick=$('#dbg').onclick=()=>abrirMenu(false);
 document.addEventListener('keydown',e=>{ if(e.key==="Escape") abrirMenu(false); });
 document.querySelectorAll('.dlink[data-tab]').forEach(b=>b.onclick=()=>{ abrirMenu(false); tab(b.dataset.tab); });
@@ -1280,7 +1417,7 @@ function tab(which){
   if(!PANES[which]) which='home';
   vista=which;
   document.querySelectorAll('.topnav [data-tab],.snav [data-tab],.btabs [data-tab]').forEach(b=>b.setAttribute('aria-current',b.dataset.tab===which));
-  const ct=document.getElementById('crumbT'); if(ct) ct.textContent=TITULOS[which]||'';
+  const ct=document.getElementById('crumbT'); if(ct) ct.textContent=TITULOS[which]||''; const at=document.getElementById('appTit'); if(at) at.textContent=which==='home'?'Jitterx Cloud':(TITULOS[which]||'');
   for(const [k,id] of Object.entries(PANES)) $('#'+id).hidden = k!==which;
   history.replaceState(null,'','#'+which);
   // La cabecera con contador solo acompaña a la vista de subdominios
@@ -1370,13 +1507,32 @@ function pintarPagos(){
   const ars=l.filter(p=>p.estado==='entregado'&&p.moneda!=='USD').reduce((t,p)=>t+Number(p.monto||0),0), us=l.filter(p=>p.estado==='entregado'&&p.moneda==='USD').reduce((t,p)=>t+Number(p.monto||0),0);
   box.innerHTML=(l.length?'<div class="pg-sum"><div><small>Pagos</small><b>'+l.length+'</b></div><div><small>Total en pesos</small><b>'+money(ars)+'</b></div>'+(us?'<div><small>Total en dólares</small><b>'+usd(us)+'</b></div>':'')+'</div>'+l.map(p=>filaPago(p,true)).join(''):'<div class="empty">Todavía no hay pagos registrados.<br><small>Los pagos se registran desde diciembre de 2026.</small></div>');
 }
+function menuMas(){
+  const ic=d=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>';
+  const fl='<svg class="mm-fl" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>';
+  const it=(attr,d,t)=>'<'+(attr.startsWith('href')?'a':'button type="button"')+' class="mm-i" '+attr+'>'+ic(d)+'<span>'+t+'</span>'+fl+'</'+(attr.startsWith('href')?'a':'button')+'>';
+  const lg=(window.jxLang&&window.jxLang())||'es';
+  return '<section class="card mm solo-movil"><div class="chead"><h2>Más</h2></div>'+
+    '<div class="mm-i mm-lang"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg><span>Idioma</span><div class="lang" role="group" aria-label="Idioma / Language" data-noi18n><button type="button" data-ml="es" aria-pressed="'+(lg==='es')+'">ES</button><button type="button" data-ml="en" aria-pressed="'+(lg==='en')+'">EN</button></div></div>'+
+    (sesion?it('data-mm="pagos"','M2 5h20v14H2zM2 10h20M6 15h4','Mis pagos'):'')+
+    it('data-mm="faq"','M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM9.1 9a3 3 0 0 1 5.8 1c0 2-3 2.5-3 4.5M12 17.5h.01','Preguntas frecuentes')+
+    it('href="/guias.html"','M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5v14ZM8 7h8M8 11h6','Guías y tutoriales')+
+    it('href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer"','M22 2 11 13M22 2l-7 20-4-9-9-4 20-7Z','Soporte por Telegram')+
+    it('href="/acerca.html"','M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20ZM12 16v-4M12 8h.01','Acerca de')+
+    it('href="/contacto.html"','M4 4h16v16H4zM4 7l8 6 8-6','Contacto')+
+    '<div class="mm-leg"><a href="/privacidad.html">Política de privacidad</a><a href="/terminos.html">Términos de uso</a></div></section>';
+}
+function enlazarMas(box){
+  box.querySelectorAll('[data-mm]').forEach(b=>b.onclick=()=>tab(b.dataset.mm));
+  box.querySelectorAll('[data-ml]').forEach(b=>b.onclick=()=>{ if(b.getAttribute('aria-pressed')==='true') return; try{localStorage.setItem('jx_lang',b.dataset.ml)}catch{} location.reload(); });
+}
 function paintPerfil(){
   const box=$('#perfilBox');
   if(!sesion){
     box.innerHTML='<section class="card"><div class="guest"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'+
       '<p>Inicia sesión para ver tu perfil, tus servicios y tus pagos.</p>'+
-      '<button class="primary inline" id="pLogin" type="button">Entrar o registrarme</button></div></section>';
-    $('#pLogin').onclick=()=>openModal('login');
+      '<button class="primary inline" id="pLogin" type="button">Entrar o registrarme</button></div></section>'+menuMas();
+    $('#pLogin').onclick=()=>openModal('login'); enlazarMas(box);
     return;
   }
   const nombre=sesion.nombre||sesion.email.split('@')[0], ini=(nombre[0]||'U').toUpperCase();
@@ -1405,7 +1561,8 @@ function paintPerfil(){
     '</div><div class="pf-col">'+
       '<div class="card"><div class="chead"><h2>Avisos</h2></div>'+tg('aviso',c.prefs?c.prefs.aviso!==false:true,'Avisarme antes de que venza','Te escribimos 3 días antes, a '+esc(sesion.email))+'<div class="msg" id="pfMsg" role="status"></div></div>'+
       '<div class="card"><div class="chead"><h2>Inicios de sesión recientes</h2></div>'+((c.sesiones||[]).length?(c.sesiones||[]).slice(0,5).map((x,i)=>'<div class="pf-ses"><span>'+esc(x.nombre)+'</span><small>'+(x.id===device?'Este dispositivo':new Date(x.t).toLocaleDateString(JX_LOC,{day:'numeric',month:'short'})+' '+new Date(x.t).toLocaleTimeString(JX_LOC,{hour:'2-digit',minute:'2-digit'}))+'</small></div>').join(''):'<p class="hint">Aparecerán aquí desde tu próximo inicio de sesión.</p>')+'<p class="hint" style="margin:8px 0 0">Entras con un código a tu correo, sin contraseñas. ¿Ves algo raro? Escríbenos por <a class="textlink" href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer">Telegram</a>.</p></div>'+
-    '</div></section>';
+    '</div></section>'+menuMas();
+  enlazarMas(box);
   $('#pfOut').onclick=()=>cerrarSesion();
   const al=document.getElementById('pfAll'); if(al) al.onclick=e=>{e.preventDefault();tab('pagos');};
   const pc=document.getElementById('pfCdn'); if(pc) pc.onclick=e=>{e.preventDefault();tab('cdn');};
@@ -1491,7 +1648,7 @@ function pintarCdn(){
   if(!cdnData){ gate.innerHTML='<div class="hint">Cargando…</div>'; form.hidden=true; return; }
   gate.innerHTML=''; form.hidden=false;
   if(cdnData.admin&&!g('admLink')){ const l=document.createElement('p'); l.id='admLink'; l.className='hint'; l.innerHTML='Eres administrador: precios, pruebas y todos los servicios están en <a class="textlink" href="/admin">/admin</a>.'; gate.after(l); }
-  const sv=cdnData.services||[]; g('cdnPre').textContent='/'+cdnData.prefijo; cdnVista(); g('cdnCount').textContent=sv.length+' de '+cdnData.max;
+  const sv=cdnData.services||[]; g('cdnPre').textContent='/'+cdnData.prefijo; cdnVista(); g('cdnCount').textContent=sv.length+' de '+cdnData.max; g('paneCdn').classList.toggle('con-sv',sv.length>0);
   pintarSelector();
   const lleno=!cdnData.admin&&sv.length>=cdnData.max; g('cdnGo').disabled=lleno||cdnBusy;
   pintarPrueba();
@@ -1918,7 +2075,7 @@ function pintarHome(){
   const e2=g('hE2'); if(e2) e2.onclick=()=>tab('dns');
   pintarProds();
 }
-document.querySelectorAll('#paneHome [data-go]').forEach(b=>b.onclick=()=>tab(b.dataset.go));
+document.querySelectorAll('#paneHome [data-go]').forEach(b=>b.onclick=e=>{ e.stopPropagation(); tab(b.dataset.go); });
 document.querySelectorAll('#hSteps [data-st]').forEach(b=>b.onclick=()=>{ if(!sesion) return openModal('login'); tab('cdn'); });
 
 /* ---------- sesión de usuario (código por correo) ---------- */
@@ -1948,11 +2105,13 @@ function pintarNavBadges(){
 function paintAuth(){
   pintarSnUser(); pintarNavBadges();
   const box=$('#auth');
-  box.querySelectorAll('.who,#btnLogout,#btnLogin').forEach(n=>n.remove());
+  box.querySelectorAll('.who,#btnLogout,#btnLogin,#mAv').forEach(n=>n.remove());
   if(sesion){
     const w=document.createElement('span'); w.className='who'; w.textContent=sesion.email; box.appendChild(w);
     const b=document.createElement('button'); b.id='btnLogout'; b.textContent='Salir'; box.appendChild(b);
     b.onclick=()=>cerrarSesion();
+    const a=document.createElement('button'); a.id='mAv'; a.className='mav'; a.type='button'; a.setAttribute('aria-label','Mi perfil'); a.textContent=((sesion.nombre||sesion.email)[0]||'U').toUpperCase(); box.appendChild(a);
+    a.onclick=()=>tab('perfil');
   }else{
     const b=document.createElement('button'); b.id='btnLogin'; b.className='cta'; b.textContent='Entrar'; box.appendChild(b);
     b.onclick=()=>openModal('login');
