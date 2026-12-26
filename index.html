@@ -17,7 +17,7 @@
 <meta name="description" content="CDN CloudFront propio hacia tu servidor para HTTP Custom y NetMod, y subdominios gratis para tu VPS. Pago con tarjeta o Mercado Pago.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* Jitterx Panel Cloud: panel oscuro con tarjetas y color */
 :root {
@@ -28,27 +28,27 @@
   --container: 1200px; --gutter: 32px;
   --z-sticky-nav: 300; --z-drawer: 350; --z-modal: 400; --z-toast: 500;
 
-  --bg: #0c0f17; --bg-2: #11151f;
-  --card: #151a26; --card-2: #1b2130; --card-3: #232a3b;
-  --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.12);
-  --ink: #eef1f8; --ink-2: #c3c9d8; --muted: #8b93a7;
-  --accent: #6c7bff; --accent-2: #8b5cf6; --accent-hi: #8391ff; --accent-ink: #ffffff; --accent-soft: rgba(108, 123, 255, 0.14);
-  --grad: linear-gradient(135deg, #6c7bff 0%, #8b5cf6 100%);
+  --bg: #0a0c11; --bg-2: #0e1117;
+  --card: #11141b; --card-2: #141821; --card-3: #1d2230;
+  --line: #1f2430; --line-2: #2a3040;
+  --ink: #e8ebf2; --ink-2: #c3c9d6; --muted: #8a93a6;
+  --accent: #4f7cff; --accent-2: #8b5cf6; --accent-hi: #6690ff; --accent-ink: #ffffff; --accent-soft: rgba(79, 124, 255, 0.14);
+  --grad: linear-gradient(180deg, #5683ff 0%, #4f7cff 100%); --grad-brand: linear-gradient(135deg, #4f7cff 0%, #8b5cf6 100%);
   --ok: #34d399; --ok-soft: rgba(52, 211, 153, 0.14);
   --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.14);
   --err: #f87171; --err-soft: rgba(248, 113, 113, 0.14);
-  --c1: #6c7bff; --c1s: rgba(108, 123, 255, 0.16);
+  --c1: #4f7cff; --c1s: rgba(79, 124, 255, 0.16);
   --c2: #22d3ee; --c2s: rgba(34, 211, 238, 0.14);
   --c3: #fbbf24; --c3s: rgba(251, 191, 36, 0.14);
   --c4: #34d399; --c4s: rgba(52, 211, 153, 0.14);
   --c5: #f472b6; --c5s: rgba(244, 114, 182, 0.14);
   --c6: #38bdf8; --c6s: rgba(56, 189, 248, 0.14);
   --scrim: rgba(5, 7, 12, 0.7);
-  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 32px -12px rgba(0, 0, 0, 0.55);
+  --shadow: none;
   --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
-  --font: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --r-sm: 10px; --r: 14px; --r-lg: 20px; --r-pill: 999px;
+  --r-sm: 10px; --r: 12px; --r-lg: 14px; --r-pill: 999px;
   --ctl: 44px;
   /* nombres usados por el código del panel */
   --space-3xs-alias: 0;
@@ -60,9 +60,9 @@
 html, body { overflow-x: clip; }
 html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; scrollbar-color: var(--card-3) var(--bg); }
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased;
-  background-image: radial-gradient(900px 420px at 15% -8%, rgba(108, 123, 255, 0.16), transparent 60%), radial-gradient(700px 380px at 95% 0%, rgba(139, 92, 246, 0.12), transparent 60%);
+  background-image: none;
   background-repeat: no-repeat; }
-::selection { background: rgba(108, 123, 255, 0.35); }
+::selection { background: rgba(79, 124, 255, 0.35); }
 :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -90,7 +90,7 @@ code, .mono { font-family: var(--font-code); font-size: 0.88em; }
 .c6 .ic, .ic.c6 { background: var(--c6s); color: var(--c6); }
 
 /* ---------- barra superior ---------- */
-.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: rgba(12, 15, 23, 0.78); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+.nav { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: rgba(12, 15, 21, 0.9); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
 .nav .in { display: flex; align-items: center; gap: var(--space-lg); min-height: 68px; }
 .lefty { display: flex; align-items: center; gap: var(--space-sm); }
 .burger { display: none; width: 42px; height: 42px; align-items: center; justify-content: center; border: 1px solid var(--line-2); border-radius: 12px; background: var(--card); color: var(--ink); transition: background-color var(--dur-micro) var(--ease-out); }
@@ -157,7 +157,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 
 /* cabecera de pantalla */
 .shead, .greet { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: var(--space-lg); flex-wrap: wrap; padding: var(--space-xl) var(--space-lg); margin-bottom: var(--space-lg);
-  background: radial-gradient(500px 200px at 100% 0%, rgba(139, 92, 246, 0.22), transparent 70%), radial-gradient(420px 220px at 0% 100%, rgba(108, 123, 255, 0.18), transparent 70%), var(--card); }
+  background: var(--card); }
 .shead > div, .greet > div { min-width: 0; max-width: 62ch; }
 .shead p, .greet p { margin-top: var(--space-xs); color: var(--ink-2); }
 .greet p::first-letter { text-transform: uppercase; }
@@ -172,7 +172,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 @media (max-width: 40rem) { .greetr { width: 100%; flex-direction: column; align-items: stretch; } .greetr .primary { width: 100%; } .shead > .counter { order: 0; width: 100%; } }
 
 /* ---------- botones ---------- */
-.primary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 100%; min-height: var(--ctl); padding: 0 var(--space-lg); border: 0; border-radius: 12px; background: var(--grad); color: #fff; font-size: var(--text-md); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: 0 10px 24px -10px rgba(108, 123, 255, 0.85); transition: filter var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.primary { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); width: 100%; min-height: var(--ctl); padding: 0 var(--space-lg); border: 0; border-radius: 12px; background: var(--grad); color: #fff; font-size: var(--text-md); font-weight: 700; text-decoration: none; white-space: nowrap; box-shadow: none; transition: filter var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
 .primary:hover { filter: brightness(1.1); }
 .primary:active { transform: translateY(1px); }
 .primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; filter: none; }
@@ -327,22 +327,22 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .cupbox .ok { flex: none; font-size: var(--text-xs); font-weight: 800; padding: 6px 10px; border-radius: 999px; background: rgba(52,211,153,.16); color: var(--ok); }
 /* ---- Web app: barra lateral, migas, cupón y pestañas inferiores ---- */
 .snav, .crumb, .btabs { display: none; }
-.snav { position: fixed; inset: 0 auto 0 0; z-index: calc(var(--z-sticky-nav) + 1); width: 256px; flex-direction: column; gap: 2px; padding: var(--space-md) var(--space-sm); background: linear-gradient(180deg, rgba(108, 123, 255, .06), transparent 30%), #0b0f18; border-right: 1px solid var(--line); overflow-y: auto; }
+.snav { position: fixed; inset: 0 auto 0 0; z-index: calc(var(--z-sticky-nav) + 1); width: 256px; flex-direction: column; gap: 2px; padding: var(--space-md) var(--space-sm); background: #0d1016; border-right: 1px solid #1a1e28; overflow-y: auto; }
 .snlogo { display: flex; align-items: center; gap: 10px; padding: 6px 10px 18px; color: var(--ink); text-decoration: none; }
-.snlogo .mk { flex: none; width: 40px; height: 40px; background: #0a0f1c url(/img/jx-avatar.webp) center / cover no-repeat; border-radius: 50%; box-shadow: 0 0 0 1px rgba(34, 211, 238, .35), 0 6px 18px -4px rgba(34, 211, 238, .55); }
+.snlogo .mk { flex: none; width: 38px; height: 38px; background: #0a0f1c url(/img/jx-avatar.webp) center / cover no-repeat; border-radius: 11px; box-shadow: 0 0 0 1px #2a3040; }
 .snlogo b { display: block; font-size: 1.02rem; letter-spacing: -0.01em; }
 .snlogo small { display: block; font-size: var(--text-xs); color: var(--muted); }
-.snsec { padding: 14px 12px 6px; font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.snsec { padding: 16px 12px 6px; font-size: 11px; font-weight: 600; letter-spacing: .04em; color: #5d667c; }
 .sl { position: relative; display: flex; align-items: center; gap: 12px; width: 100%; padding: 10px 12px; border: 0; border-radius: 12px; background: transparent; color: var(--ink-2); font: inherit; font-size: var(--text-sm); font-weight: 600; text-align: left; text-decoration: none; cursor: pointer; transition: background var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 .sl svg { flex: none; width: 19px; height: 19px; opacity: .85; }
 .sl:hover { background: rgba(255, 255, 255, .04); color: var(--ink); }
-.sl[aria-current="true"] { background: var(--accent-soft); color: var(--ink); }
-.sl[aria-current="true"]::before { content: ""; position: absolute; left: -12px; top: 8px; bottom: 8px; width: 3px; border-radius: 0 3px 3px 0; background: var(--grad); }
+.sl[aria-current="true"] { background: #17203a; color: #fff; }
+.sl[aria-current="true"]::before { content: none; }
 .sl[aria-current="true"] svg { color: var(--accent); opacity: 1; }
 .sl > span:not(.snb) { flex: 1; min-width: 0; }
 .sl .snb { flex: none; }
 .sdot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 3px var(--ok-soft); }
-.snb { flex: none; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: var(--card-2); border: 1px solid var(--line-2); color: var(--ink-2); font-size: 11px; font-weight: 800; text-align: center; }
+.snb { flex: none; min-width: 20px; padding: 1px 7px; border-radius: 999px; background: transparent; color: #9db4ff; font-size: 11px; font-weight: 700; text-align: center; }
 .snfoot { margin-top: auto; padding-top: var(--space-md); }
 .snu { display: flex; align-items: center; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
 .snu i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--grad); color: #fff; font-style: normal; font-weight: 800; }
@@ -357,7 +357,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .crumb { align-items: center; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
 .crumb svg { width: 14px; height: 14px; opacity: .7; }
 .crumb b { color: var(--ink); font-weight: 700; }
-.cchip { display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border: 1px solid rgba(251, 191, 36, .35); border-radius: 999px; background: rgba(251, 191, 36, .10); color: #fcd34d; font: inherit; font-size: var(--text-xs); font-weight: 800; white-space: nowrap; cursor: pointer; transition: background var(--dur-micro) var(--ease-out); }
+.cchip { display: inline-flex; align-items: center; gap: 7px; padding: 8px 12px; border: 1px solid #4a3b16; border-radius: 9px; background: #1c170b; color: #fbbf24; font: inherit; font-size: var(--text-xs); font-weight: 800; white-space: nowrap; cursor: pointer; transition: background var(--dur-micro) var(--ease-out); }
 .cchip:hover { background: rgba(251, 191, 36, .18); }
 .cchip svg { width: 15px; height: 15px; }
 .cchip b { font-weight: 800; }
@@ -421,6 +421,97 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 @media (max-width: 52rem) { .prods { grid-template-columns: 1fr; } }
 @media (min-width: 60rem) and (max-width: 82rem) { .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .prods { grid-template-columns: 1fr; } }
 @media (max-width: 26rem) { .pbtns { grid-template-columns: 1fr; } .prod { padding: var(--space-md); } }
+/* ---- Inicio (diseño oscuro) ---- */
+.greet { position: relative; min-height: 160px; }
+.greet .gmap { position: absolute; right: 0; top: 0; width: 52%; height: 100%; opacity: .55; pointer-events: none; }
+.greet > div { position: relative; }
+.geye { display: block; font-size: var(--text-sm); color: var(--muted); margin-bottom: 6px; }
+.gtit { margin: 0; font-size: clamp(1.35rem, 2.6vw, 1.7rem); font-weight: 700; letter-spacing: -0.02em; }
+.gchip { display: inline-block; margin-top: var(--space-sm); padding: 4px 10px; border: 1px solid #263048; border-radius: 999px; font-size: 12px; color: #9db4ff; }
+.kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kpi2 { display: flex; justify-content: space-between; align-items: flex-end; gap: 10px; padding: 18px 20px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); min-width: 0; }
+.kpi2 label { display: block; font-size: 13px; color: var(--muted); }
+.kpi2 b { display: block; margin: 4px 0; font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi2 small { display: block; font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.kpi2 small.ok { color: var(--ok); }
+.kpi2 small.vi { color: #a78bfa; }
+.kpi2 > div { min-width: 0; }
+.spark { flex: none; width: 110px; height: 44px; }
+.plans3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin: var(--space-md) 0 var(--space-sm); }
+.plan3 { display: flex; flex-direction: column; gap: 12px; padding: 22px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); min-width: 0; }
+.plan3.dest { border: 1.5px solid var(--accent); box-shadow: 0 0 0 4px rgba(79, 124, 255, .10); }
+.plan3 h2 { margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 1.05rem; }
+.plan3 .pt p { margin: 2px 0 0; font-size: 13px; color: var(--muted); }
+.recb { padding: 2px 8px; border-radius: 999px; background: #17203a; color: #9db4ff; font-size: 11px; font-weight: 700; }
+.pp { display: flex; align-items: baseline; flex-wrap: wrap; gap: 6px; padding-bottom: 12px; border-bottom: 1px solid var(--line); }
+.pp b { font-size: 1.75rem; font-weight: 800; letter-spacing: -0.02em; }
+.pp span { font-size: 13px; color: var(--muted); }
+.pp s { font-size: 13px; color: var(--muted); }
+.plan3 ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 9px; }
+.plan3 li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; color: var(--ink-2); }
+.plan3 li svg { flex: none; width: 15px; height: 15px; margin-top: 3px; color: var(--ink-2); }
+.plan3 > button { margin-top: auto; }
+.b2x { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 16px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--card-2); color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.b2x:hover { border-color: var(--accent); }
+.pnote { margin: 0 auto var(--space-lg); width: fit-content; max-width: 100%; padding: 8px 14px; border: 1px solid var(--line); border-radius: 9px; background: #0f1218; font-size: 13px; color: var(--muted); text-align: center; }
+@media (max-width: 82rem) { .plans3 { grid-template-columns: 1fr; } .plan3.dest { order: -1; } }
+@media (min-width: 60rem) and (max-width: 82rem) { .kpis.k3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 40rem) { .kpis.k3 { grid-template-columns: 1fr; } .greet .gmap { width: 100%; opacity: .25; } }
+/* ---- Mis servicios: lista + detalle ---- */
+.sv-mcdn { display: grid; grid-template-columns: minmax(0, 290px) minmax(0, 1fr); gap: var(--space-md); align-items: start; }
+.sv-mlist { display: flex; flex-direction: column; gap: 10px; }
+.sv-mi { display: flex; flex-direction: column; gap: 8px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out); }
+.sv-mi:hover { border-color: var(--line-2); }
+.sv-mi.on { border-color: var(--accent); background: #121a30; }
+.sv-mt { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; }
+.sv-mt .mono { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sv-mb { height: 5px; border-radius: 5px; background: #1d2230; overflow: hidden; }
+.sv-mb i { display: block; height: 5px; border-radius: 5px; background: var(--accent); }
+.sv-mf { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.sv-md { border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); overflow: hidden; padding: 0; margin: 0; }
+.sv-md::before { content: none; }
+.sv-mh { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); background: linear-gradient(90deg, #121a30, var(--card)); }
+.sv-ring { flex: none; width: 58px; height: 58px; font-family: var(--font); }
+.sv-mhx { flex: 1 1 200px; min-width: 0; }
+.sv-mhx .name { font-size: 1.2rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.sv-mhs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.sv-mha { display: flex; flex-wrap: wrap; gap: 8px; }
+.sv-mha .primary { width: auto; }
+.sv-md .cdnedit { display: flex; gap: 8px; padding: 12px 20px; border-bottom: 1px solid var(--line); background: #0e1117; }
+.sv-md .cdnedit[hidden] { display: none; }
+.sv-md .cdnedit input { flex: 1; min-width: 0; min-height: 42px; padding: 0 12px; border: 1px solid var(--line-2); border-radius: 10px; background: var(--bg); color: var(--ink); font: 16px var(--font-code); }
+.sv-mbody { display: flex; flex-direction: column; gap: 16px; padding: 18px 20px 20px; }
+.sv-fds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sv-fd { display: flex; align-items: center; gap: 10px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0e1117; min-width: 0; }
+.sv-fd > div { flex: 1; min-width: 0; }
+.sv-fd small { display: block; font-size: 11px; font-weight: 600; color: #6f7890; }
+.sv-fd code { display: block; font: 14px var(--font-code); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: none; padding: 0; }
+.sv-cp { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--line-2); border-radius: 9px; background: var(--card-2); color: var(--muted); cursor: pointer; }
+.sv-cp:hover { color: #fff; border-color: var(--accent); }
+.sv-cp svg { width: 15px; height: 15px; }
+.sv-cp.done, .sv-md button.done { border-color: var(--ok) !important; color: var(--ok) !important; }
+.sv-code { border: 1px solid #232a3b; border-radius: 12px; overflow: hidden; background: #07090d; }
+.sv-ch, .sv-cf { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 8px 10px; background: #0c0f15; }
+.sv-ch { border-bottom: 1px solid #1a1f2b; }
+.sv-cf { border-top: 1px solid #1a1f2b; padding: 10px 12px; gap: 8px; }
+.sv-code .tab { padding: 8px 13px; border: 0; border-radius: 8px; background: transparent; color: var(--muted); font: 600 13px var(--font); cursor: pointer; }
+.sv-code .tab.on { background: #1b2236; color: #fff; }
+.sv-sp { flex: 1; }
+.sv-prb { font-size: 12px; color: var(--muted); max-width: 100%; }
+.sv-prb.ok { color: var(--ok); } .sv-prb.bad { color: var(--err); }
+.sv-prb em { font-style: normal; color: var(--muted); }
+.sv-cb { padding: 14px 0; font-size: 13.5px; line-height: 1.9; overflow-x: auto; }
+.sv-cb > div { display: flex; gap: 16px; padding: 0 16px; white-space: nowrap; }
+.sv-cb .sv-ln { width: 16px; flex: none; text-align: right; color: #3a4152; user-select: none; }
+.sv-cb .sv-tk { color: #6f7890; }
+.b2x.sm, .primary.sm { min-height: 38px; padding: 0 14px; font-size: 13px; width: auto; }
+.primary.sm svg, .b2x svg { width: 15px; height: 15px; }
+.sv-hint2 { font-size: 12px; color: #6f7890; max-width: 46ch; }
+.sv-st3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.sv-st3 > div { padding: 12px 14px; border: 1px solid var(--line); border-radius: 10px; background: #0e1117; font-size: 13px; }
+.sv-st3 small { display: block; font-size: 12px; color: #6f7890; }
+@media (max-width: 64rem) { .sv-mcdn { grid-template-columns: 1fr; } .sv-mlist { flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; } .sv-mi { flex: 0 0 min(260px, 80%); scroll-snap-align: start; } }
+@media (max-width: 40rem) { .sv-fds { grid-template-columns: 1fr; } .sv-st3 { grid-template-columns: 1fr; } .sv-mha { width: 100%; } .sv-mha > * { flex: 1; } .sv-cf .primary.sm, .sv-cf .b2x.sm { flex: 1 1 100%; justify-content: center; } .sv-mh { padding: 16px; } .sv-mbody { padding: 16px; } }
 /* ---- CDN: asistente por pasos ---- */
 .cw-hero { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-md); margin: var(--space-sm) 0 var(--space-lg); }
 .cw-hero-t { flex: 1 1 420px; min-width: 0; }
@@ -754,39 +845,39 @@ footer a:hover { color: var(--ink); }
   </div>
 
   <div class="pane" id="paneHome" hidden>
-    <section class="greet"><div><h1 id="hGreet">Hola</h1><p id="hSub"></p></div><div class="greetr"><div class="counter c4" id="hCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><button class="primary" id="hCta" type="button">Contratar CDN</button></div></section>
+    <section class="greet"><svg class="gmap" viewBox="0 0 520 180" aria-hidden="true"><g fill="#2a3245"><circle cx="70" cy="60" r="2"/><circle cx="82" cy="54" r="2"/><circle cx="94" cy="62" r="2"/><circle cx="106" cy="56" r="2"/><circle cx="90" cy="74" r="2"/><circle cx="104" cy="86" r="2"/><circle cx="118" cy="98" r="2"/><circle cx="130" cy="112" r="2"/><circle cx="138" cy="128" r="2"/><circle cx="146" cy="144" r="2"/><circle cx="230" cy="50" r="2"/><circle cx="244" cy="46" r="2"/><circle cx="258" cy="52" r="2"/><circle cx="250" cy="66" r="2"/><circle cx="262" cy="82" r="2"/><circle cx="272" cy="100" r="2"/><circle cx="268" cy="118" r="2"/><circle cx="330" cy="48" r="2"/><circle cx="350" cy="54" r="2"/><circle cx="372" cy="60" r="2"/><circle cx="394" cy="66" r="2"/><circle cx="414" cy="74" r="2"/><circle cx="400" cy="92" r="2"/><circle cx="440" cy="128" r="2"/><circle cx="456" cy="136" r="2"/></g><g fill="none" stroke="#4f7cff" stroke-width="1.2" opacity=".8"><path d="M110 70 Q190 20 250 60"/><path d="M250 60 Q320 30 400 70"/><path d="M130 112 Q200 140 268 110"/><path d="M400 70 Q440 100 448 132"/></g><g fill="#0a0c11" stroke="#7da2ff" stroke-width="2"><circle cx="110" cy="70" r="6"/><circle cx="250" cy="60" r="6"/><circle cx="400" cy="70" r="6"/><circle cx="130" cy="112" r="6"/><circle cx="268" cy="110" r="6"/><circle cx="448" cy="132" r="6"/></g></svg><div><span class="geye" id="hGreet">Hola</span><h1 class="gtit">Tu propio punto de conexión por CloudFront</h1><p id="hSub"></p><span class="gchip">Red de Amazon CloudFront</span></div><div class="greetr"><div class="counter c4" id="hCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><button class="primary" id="hCta" type="button">Contratar CDN</button></div></section>
     <div class="cupbox" id="cupHome" hidden></div>
     <div class="alert" id="hAlert" role="status" hidden></div>
-    <section class="kpis" aria-label="Tu cuenta en cifras">
-      <div class="kpi c1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><div><label>Servicios CDN</label><b id="kA">…</b><small>activos</small></div></div>
-      <div class="kpi c3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><label>Próximo vencimiento</label><b class="sm" id="kB">…</b><small id="kBs">de tus servicios</small></div></div>
-      <div class="kpi c2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></span><div><label>Dominio</label><b class="sm" id="kC">…</b><small id="kCs">registro A</small></div></div>
-      <div class="kpi c4"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8Z"/><circle cx="7.5" cy="7.5" r="1.5"/></svg></span><div><label>Precio CDN</label><b class="sm" id="kD">…</b><small>por 30 días</small></div></div>
+    <section class="kpis k3" aria-label="Tu cuenta en cifras">
+      <div class="kpi2"><div><label>Tráfico de tus CDN</label><b id="kA">—</b><small id="kAs">este ciclo</small></div><svg class="spark" viewBox="0 0 110 44" aria-hidden="true"><path id="kSpark" d="M0 34 L12 30 L24 32 L36 22 L48 26 L60 18 L72 24 L84 12 L96 16 L110 6" fill="none" stroke="#4f7cff" stroke-width="2"/></svg></div>
+      <div class="kpi2"><div><label>Próximo vencimiento</label><b id="kB">—</b><small class="mono" id="kBs">de tus servicios</small></div></div>
+      <div class="kpi2"><div><label>Key del script</label><b id="kC">—</b><small id="kCs">sin key todavía</small></div></div>
     </section>
-    <section class="prods" aria-label="Servicios">
-      <article class="prod p1">
-        <div class="ph"><h2>CDN CloudFront propio</h2><span class="ptag">Más elegido</span></div>
-        <div class="pprice"><b id="pCdnP">—</b><span>/ 30 días</span><em id="pCdnC" hidden></em></div>
-        <ul class="pfeat">
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payload listo para HTTP Custom y NetMod</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Puerto 80 WebSocket por la red de Amazon</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cambio de origen gratis e ilimitado</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Se crea al instante, devolución si falla</li>
-          <li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Tarjeta, Mercado Pago o PayPal</li>
-        </ul>
-        <button class="primary" type="button" data-go="cdn">Contratar CDN CloudFront</button>
+    <section class="plans3" aria-label="Planes">
+      <article class="plan3">
+        <div class="pt"><h2>Subdominio</h2><p>Para apuntar un nombre a tu VPS</p></div>
+        <div class="pp"><b>Gratis</b><span>/ 7 días</span></div>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Registro A directo a tu IP</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Propaga en menos de 1 minuto</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Sin proxy, solo IPv4</li></ul>
+        <button class="b2x" type="button" data-go="dns">Crear subdominio</button>
       </article>
-      <article class="prod p2">
-        <div class="ph"><h2>Script VPS y subdominio</h2><span class="ptag t2">Herramientas SSH</span></div>
-        <div class="pblk"><b>Jitterx Script</b><small>Gestor SSH + BHTTP para tu VPS</small><div class="pplans" id="pScr"></div></div>
-        <div class="pblk"><b>Subdominio gratis 7 días</b><small>Registro A directo a la IP de tu VPS · <span class="mono" id="pSfx">…</span></small></div>
-        <div class="pbtns"><button class="primary alt2" type="button" data-go="script">Ver planes del script</button><button class="ghost2b" type="button" data-go="dns">Crear subdominio</button></div>
+      <article class="plan3 dest">
+        <div class="pt"><h2>CDN CloudFront <span class="recb">Recomendado</span></h2><p>Tu ruta propia hacia tu servidor</p></div>
+        <div class="pp"><b id="pCdnP">—</b><span id="pCdnU">/ 30 días</span></div>
+        <ul><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Payload listo para HTTP Custom y NetMod</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Puerto 80 WebSocket</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cambio de origen gratis e ilimitado</li><li><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Se crea al instante, devolución si falla</li></ul>
+        <button class="primary" type="button" data-go="cdn" id="pCdnB">Contratar CDN CloudFront</button>
+      </article>
+      <article class="plan3">
+        <div class="pt"><h2>Jitterx Script</h2><p>Gestor SSH + BHTTP para tu VPS</p></div>
+        <div class="pp"><b id="pScrP">—</b><span>/ 30 días</span></div>
+        <ul id="pScr"></ul>
+        <button class="b2x" type="button" data-go="script">Ver planes del script</button>
       </article>
     </section>
+    <p class="pnote">Pagas con tarjeta, Mercado Pago o PayPal. Si algo falla al crear tu servicio, te devolvemos el dinero solo.</p>
     <div class="homegrid">
       <div class="side">
         <section class="card"><div class="chead"><h2>Mis servicios CDN</h2><a href="#cdn" id="hAll">Ver todos</a></div><div id="hAccs"></div></section>
-        <section class="card"><div class="chead"><h2>Accesos rápidos</h2></div><div class="quick"><button class="qt c1" type="button" data-go="cdn"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg></span><b>CDN</b><span>CloudFront hacia tu servidor</span></button><button class="qt c4" type="button" data-go="script"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M13 15h4"/></svg></span><b>Script VPS</b><span>Key para tu VPS</span></button><button class="qt c2" type="button" data-go="dns"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 4 10 15 15 0 0 1-4 10 15 15 0 0 1-4-10 15 15 0 0 1 4-10z"/></svg></span><b>Dominio</b><span>Subdominio a tu VPS</span></button><button class="qt c3" type="button" data-go="perfil"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span><b>Perfil</b><span>Servicios y vencimientos</span></button><a class="qt c5" href="/guias.html"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z"/></svg></span><b>Guías</b><span>Paso a paso</span></a><a class="qt c6" href="https://t.me/jitterxpanelcloud" target="_blank" rel="noopener noreferrer"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg></span><b>Telegram</b><span>Soporte y novedades</span></a></div></section>
+        
       </div>
       <div class="side">
         <section class="card"><div class="chead"><h2>Mi dominio</h2></div><div id="hDom"></div></section>
@@ -1327,18 +1418,11 @@ function pintarCdn(){
   const lleno=!cdnData.admin&&sv.length>=cdnData.max; g('cdnGo').disabled=lleno||cdnBusy;
   pintarPrueba();
   if(lleno&&!cdnBusy&&g('cdnMsg').className==='msg') cdnMsg('cdnMsg','err','Ya tienes el máximo de servicios ('+cdnData.max+'). Renueva uno de los que tienes.');
-  lista.innerHTML=sv.length?sv.map(x=>{
-    const [et,cl]=cdnEstado(x.estado), pay='GET '+x.path+' HTTP/1.1[crlf]Host: '+x.host+'[lf]Connection: Upgrade[lf]Upgrade: websocket[crlf][crlf]';
-    return '<div class="rec ticks"><div class="top"><span class="name">'+esc(x.path)+'</span>'+(x.dePruebas?'<span class="pill prem">Servicio de pruebas</span>':'<span class="pill'+cl+'">'+et+'</span>')+'</div>'+
-      (x.expira?(()=>{ const r=restante(x.expira), pct=Math.max(2,Math.min(100,Math.round(r.left/(30*864e5)*100))); return '<div class="cdntime" style="margin:0 0 var(--space-md)"><div class="days"><b>'+(r.d>0?r.d:r.txt)+'</b><span>'+(r.d>0?(r.d===1?'día restante':'días restantes'):'restantes')+', vence el '+new Date(x.expira).toLocaleDateString(JX_LOC)+'</span></div><div class="bar"><i class="'+(r.left<3*864e5?'low':'')+'" style="width:'+pct+'%"></i></div></div>'; })():'')+
-      '<div class="cred">'+(x.host?row('Host CDN',x.host)+row('Puerto',80):'')+row('Ruta',x.path)+row('Origen',x.origin||'—')+(x.trafico?'<div class="row"><span>Tráfico</span><code>'+esc(fmtTrafico(x.trafico))+'</code></div>':'')+'</div>'+
-      (x.host?payBlock('Payload CloudFront',pay)+'<button class="pcopy" type="button" data-copy="'+esc(x.host+':80\n'+pay)+'" style="margin-left:var(--space-xs);margin-top:var(--space-sm)">'+copyIcon+'Copiar todo</button>':'')+
-      (x.dePruebas?'<p class="hint">Se presta a los clientes de prueba durante 1 hora. Su origen lo maneja el sistema: no lo cambies a mano.</p><div class="cdnact">'+''+'</div>'
-      :'<div class="cdnact"><button class="pcopy" type="button" data-cdn="renovar" data-id="'+esc(x.id)+'">Renovar'+(p?' por '+p:'')+'</button>'+''+'<button class="pcopy" type="button" data-cdn="origen" data-id="'+esc(x.id)+'">Cambiar origen</button></div>')+
-      '<div class="cdnedit" hidden><input class="cdnoin" placeholder="nuevo.dominio.com o IP" value="'+esc(x.origin||'')+'" autocapitalize="none" spellcheck="false"><button class="pcopy" type="button" data-cdn="guardar" data-id="'+esc(x.id)+'">Guardar</button></div></div>';
-  }).join(''):'<div class="empty">Aún no tienes servicios CDN.<br>Contrata el primero con el formulario de arriba.</div>';
-  lista.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>navigator.clipboard.writeText(b.dataset.copy));
+  lista.innerHTML=sv.length?cdnVistaServicios(sv,p):'<div class="empty">Aún no tienes servicios CDN.<br>Contrata el primero con el formulario de arriba.</div>';
+  lista.querySelectorAll('button[data-copy]').forEach(b=>b.onclick=()=>copiarBtn(b,b.dataset.copy));
   lista.querySelectorAll('button[data-cdn]').forEach(b=>b.onclick=()=>cdnAccion(b));
+  lista.querySelectorAll('button[data-sel]').forEach(b=>b.onclick=()=>{ cdnSel=b.dataset.sel; pintarCdn(); });
+  lista.querySelectorAll('button[data-app]').forEach(b=>b.onclick=()=>{ cdnApp=b.dataset.app; try{localStorage.setItem('jx_app',cdnApp)}catch{} pintarCdn(); });
 }
 // Operaciones gratuitas: cambiar origen (cualquier cliente) y crear/renovar sin cobro (solo administrador).
 async function cdnLanzar(body,msgOk,msgId){
@@ -1390,8 +1474,49 @@ function pintarPrueba(){
   tick(); pruebaTimer=setInterval(tick,1000);
 }
 
+// ---------- Mis servicios: lista + detalle con payload por app ----------
+let cdnSel=null, cdnApp='hc', cdnPrueba={};
+try{ const a=localStorage.getItem('jx_app'); if(a) cdnApp=a; }catch{}
+const APPS={hc:{n:'HTTP Custom',h:'En HTTP Custom: pega el payload en «Payload» y en «Remote proxy» pon el host CDN con el puerto 80.'},nm:{n:'NetMod',h:'En NetMod: elige SSH + Payload, pega el payload y usa el host CDN como proxy con el puerto 80.'},hi:{n:'HTTP Injector',h:'En HTTP Injector: pega el payload en «Payload» y pon el host CDN en «Proxy remoto», puerto 80.'}};
+function copiarBtn(b,t){ navigator.clipboard.writeText(t).then(()=>{ b.classList.add('done'); setTimeout(()=>b.classList.remove('done'),1400); }).catch(()=>{}); }
+function cdnVistaServicios(sv,p){
+  if(!sv.some(x=>x.id===cdnSel)) cdnSel=sv[0].id;
+  const x=sv.find(y=>y.id===cdnSel)||sv[0];
+  const lst=sv.map(y=>{ const [et,cl]=y.dePruebas?['Pruebas',' prem']:cdnEstado(y.estado), r=y.expira?restante(y.expira):null, pct=r?Math.max(2,Math.min(100,Math.round(r.left/(30*864e5)*100))):0;
+    return '<button type="button" class="sv-mi'+(y.id===x.id?' on':'')+'" data-sel="'+esc(y.id)+'"><span class="sv-mt"><span class="mono">'+esc(y.path)+'</span><span class="pill'+cl+'">'+et+'</span></span>'+
+      (r?'<span class="sv-mb"><i style="width:'+pct+'%"></i></span><span class="sv-mf"><span>'+(r.d>0?r.d+(r.d===1?' día':' días'):r.txt)+' restantes</span><span>'+(y.trafico&&y.trafico.bytes!=null?esc(fmtBytes(y.trafico.bytes)):'')+'</span></span>':'')+'</button>'; }).join('');
+  const [et,cl]=x.dePruebas?['Servicio de pruebas',' prem']:cdnEstado(x.estado), r=x.expira?restante(x.expira):null;
+  const frac=r?Math.max(0.02,Math.min(1,r.left/(30*864e5))):0, C=2*Math.PI*24;
+  const pay='GET '+x.path+' HTTP/1.1[crlf]Host: '+x.host+'[lf]Connection: Upgrade[lf]Upgrade: websocket[crlf][crlf]';
+  const ln=(n,k,v,t,ck,cv)=>'<div><span class="sv-ln">'+n+'</span><span><span style="color:'+ck+'">'+esc(k)+'</span><span style="color:'+cv+'">'+esc(v)+'</span><span class="sv-tk">'+t+'</span></span></div>';
+  const code=x.host?ln(1,'GET ',x.path+' HTTP/1.1','[crlf]','#c084fc','#e8ebf2')+ln(2,'Host: ',x.host,'[lf]','#7da2ff','#34d399')+ln(3,'Connection: ','Upgrade','[lf]','#7da2ff','#e8ebf2')+ln(4,'Upgrade: ','websocket','[crlf][crlf]','#7da2ff','#e8ebf2'):'';
+  const fld=(k,v)=>'<div class="sv-fd"><div><small>'+k+'</small><code>'+esc(v)+'</code></div><button type="button" class="sv-cp" data-copy="'+esc(v)+'" aria-label="Copiar '+k+'">'+copyIcon+'</button></div>';
+  const pr=cdnPrueba[x.id];
+  const prTxt=!pr?'':pr.cargando?'<span class="sv-prb">Probando conexión…</span>':'<span class="sv-prb '+(pr.ok?'ok':'bad')+'">'+(pr.ok?'✓ ':'✕ ')+esc(pr.mensaje)+(pr.ms?' <em>'+pr.ms+' ms</em>':'')+'</span>';
+  const det='<div class="rec sv-md"><div class="sv-mh">'+
+      (r?'<svg class="sv-ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="#1d2230" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#4f7cff" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#e8ebf2">'+(r.d>0?r.d+'d':'<1d')+'</text></svg>':'')+
+      '<div class="sv-mhx"><div class="name mono">'+esc(x.path)+'</div><div class="sv-mhs"><span class="pill'+cl+'">'+et+'</span>'+(x.expira?'Vence el '+new Date(x.expira).toLocaleDateString(JX_LOC,{day:'numeric',month:'short',year:'numeric'}):'')+(x.trafico&&x.trafico.bytes!=null?' · tráfico '+esc(fmtBytes(x.trafico.bytes)):'')+'</div></div>'+
+      (x.dePruebas?'':'<div class="sv-mha"><button class="b2x" type="button" data-cdn="origen" data-id="'+esc(x.id)+'">Cambiar origen</button><button class="primary" type="button" data-cdn="renovar" data-id="'+esc(x.id)+'">Renovar'+(p?' · '+p:' 30 días')+'</button></div>')+
+    '</div>'+
+    '<div class="cdnedit" hidden><input class="cdnoin" placeholder="nuevo.dominio.com o IP" value="'+esc(x.origin||'')+'" autocapitalize="none" spellcheck="false"><button class="pcopy" type="button" data-cdn="guardar" data-id="'+esc(x.id)+'">Guardar origen</button></div>'+
+    '<div class="sv-mbody">'+
+      '<div class="sv-fds">'+(x.host?fld('Host CDN',x.host)+fld('Puerto','80'):'')+fld('Ruta',x.path)+fld('Origen',x.origin||'—')+'</div>'+
+      (x.host?'<div class="sv-code"><div class="sv-ch">'+Object.entries(APPS).map(([k,a])=>'<button type="button" class="tab'+(cdnApp===k?' on':'')+'" data-app="'+k+'">'+a.n+'</button>').join('')+'<span class="sv-sp"></span>'+prTxt+'<button type="button" class="b2x sm" data-cdn="probar" data-id="'+esc(x.id)+'">Probar conexión</button></div>'+
+        '<div class="sv-cb mono">'+code+'</div>'+
+        '<div class="sv-cf"><button class="primary sm" type="button" data-copy="'+esc(pay)+'">'+copyIcon+'Copiar payload</button><button class="b2x sm" type="button" data-copy="'+esc(x.host+':80\n'+pay)+'">Copiar host + puerto + payload</button><span class="sv-sp"></span><span class="sv-hint2">'+esc((APPS[cdnApp]||APPS.hc).h)+'</span></div></div>'
+      :'<p class="hint">El host CDN aparece cuando el servicio termina de crearse (unos segundos).</p>')+
+      (x.dePruebas?'<p class="hint">Se presta a los clientes de prueba durante 1 hora. Su origen lo maneja el sistema: no lo cambies a mano.</p>':'<div class="sv-st3"><div><small>1 · Copia</small>El payload para tu app</div><div><small>2 · Pega</small>Host CDN y puerto 80</div><div><small>3 · Conecta</small>Y listo, sin configurar más</div></div>')+
+    '</div></div>';
+  return '<div class="sv-mcdn"><div class="sv-mlist">'+lst+'</div>'+det+'</div>';
+}
+async function cdnProbar(id){
+  cdnPrueba[id]={cargando:true}; pintarCdn();
+  const j=await cdnApi('/api/cdn',{accion:'probar',id}).catch(e=>({error:e.message}));
+  cdnPrueba[id]=j.error?{ok:false,mensaje:j.error}:j; pintarCdn();
+}
 async function cdnAccion(b){
   const card=b.closest('.rec'), id=b.dataset.id;
+  if(b.dataset.cdn==='probar') return cdnProbar(id);
   if(b.dataset.cdn==='origen'){ card.querySelector('.cdnedit').hidden=false; return; }
   if(b.dataset.cdn==='renovar') return elegirRenovar(id,card);
   const origen=card.querySelector('.cdnoin').value.trim();
@@ -1675,11 +1800,11 @@ function pintarProds(){
   const g=id=>document.getElementById(id); if(!g('pCdnP')) return;
   const normal=cdnData&&cdnData.precioNormal?money(cdnData.precioNormal):precioTxt();
   const cup=CUPON&&CUPON.ars&&(!CUPON.hasta||CUPON.hasta>Date.now())?money(CUPON.ars):null;
-  g('pCdnP').textContent=normal||'—'; const c=g('pCdnC'); c.hidden=!cup; if(cup) c.textContent=cup+' con cupón';
-  const box=g('pScr');
-  box.innerHTML=SCR_PLANES.length?SCR_PLANES.map(p=>'<button type="button" data-sp="'+esc(p.id)+'"><span>'+esc(scrDias(p.dias))+'</span><b>'+esc(money(p.ars))+'</b></button>').join(''):'<span class="hint" style="margin:0">Pronto disponible.</span>';
-  box.querySelectorAll('[data-sp]').forEach(b=>b.onclick=()=>{ scrPlan=b.dataset.sp; tab('script'); });
-  const sf=document.getElementById('suffix'); const sx=sf?sf.textContent.trim():''; g('pSfx').textContent=sx.length>3&&sx!=='.…'?'tu-nombre'+sx:'tu-nombre.dominio';
+  g('pCdnP').textContent=normal||'—'; g('pCdnU').textContent='/ 30 días'+(PAYPAL&&PAYPAL.precio?' (USD '+Number(PAYPAL.precio).toFixed(2).replace(/\.00$/,'')+')':'');
+  g('pCdnB').textContent=cup?'Contratar CDN · '+cup+' con cupón':'Contratar CDN CloudFront';
+  const pl=SCR_PLANES||[]; g('pScrP').textContent=pl.length?'desde '+money(Math.min(...pl.map(p=>p.ars))):'—';
+  const ck='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+  g('pScr').innerHTML=pl.map(p=>'<li>'+ck+esc(scrDias(p.dias))+' · '+esc(money(p.ars))+'</li>').join('')+'<li>'+ck+'Key al instante y por correo</li>';
 }
 function pintarHome(){
   const g=id=>document.getElementById(id); pintarBadgesMenu(); if(!g('paneHome')) return;
@@ -1691,10 +1816,13 @@ function pintarHome(){
   const cta=g('hCta'); cta.textContent=sesion?'Contratar CDN':'Entrar'; cta.onclick=()=>sesion?tab('cdn'):openModal('login');
   const prox=sv.filter(x=>x.expira).sort((a,b)=>a.expira-b.expira)[0];
   const dom=JSON.parse(localStorage.getItem('jx_record')||'null'), domOk=dom&&dom.expiresAt>Date.now();
-  g('kA').textContent=sesion?sv.length:'—';
-  g('kB').textContent=prox?restaTxt(prox.expira-Date.now()):'—'; g('kBs').textContent=prox?prox.path:'de tus servicios';
-  g('kC').textContent=domOk?'Activo':'—'; g('kCs').textContent=domOk?dom.name:'registro A';
-  g('kD').textContent=p||'—';
+  const tb=sv.reduce((t,x)=>t+(x.trafico&&x.trafico.bytes?Number(x.trafico.bytes):0),0), hayT=sv.some(x=>x.trafico&&x.trafico.bytes!=null);
+  g('kA').textContent=!sesion?'—':hayT?fmtBytes(tb):sv.length?sv.length+(sv.length===1?' servicio':' servicios'):'0 GB';
+  const kas=g('kAs'); kas.textContent=!sesion?'inicia sesión':sv.length?'● '+sv.length+(sv.length===1?' servicio activo':' servicios activos'):'sin servicios todavía'; kas.className=sv.length?'ok':'';
+  g('kB').textContent=prox?restaTxt(prox.expira-Date.now()):'—'; g('kBs').textContent=prox?prox.path+' · '+new Date(prox.expira).toLocaleDateString(JX_LOC,{day:'numeric',month:'short'}):'de tus servicios';
+  const ks=(scrData&&scrData.keys)||[], kAct=ks.find(k=>k.estado&&k.estado.expira&&k.estado.expira*1000>Date.now()), kNew=ks.find(k=>k.estado&&k.estado.existe&&!k.estado.expira);
+  g('kC').textContent=kAct?restaTxt(kAct.estado.expira*1000-Date.now()):kNew?'Sin activar':'—';
+  const kcs=g('kCs'); kcs.textContent=kAct?(kAct.estado.ip?'Activa en '+kAct.estado.ip:'Activa'):kNew?kNew.dias+' días al activarla':'Compra tu key desde $2.000'; kcs.className=kAct?'vi':'';
   const al=g('hAlert'), pronto=prox&&prox.expira-Date.now()<3*864e5, pr=cdnData&&cdnData.prueba; al.hidden=!(sesion&&(pronto||pr));
   if(sesion&&pr) al.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M20 12v10H4V12M2 7h20v5H2zM12 22V7M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7zM12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"/></svg><span>'+(pr.estado==='activa'?'Tu prueba del CDN está activa: quedan <b>'+restaTxt(pr.vence-Date.now())+'</b>.':'Tienes una <b>prueba gratis de 1 hora</b> del CDN.')+' <a href="#cdn" onclick="tab(\'cdn\');return false">Ir a CDN</a></span>';
   else if(sesion&&pronto) al.innerHTML='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Tu CDN <b>'+esc(prox.path)+'</b> vence en <b>'+restaTxt(prox.expira-Date.now())+'</b>. Renuévalo desde la sección CDN.</span>';

@@ -13,6 +13,7 @@ import { pendientes } from "../lib/pagos.js";
 import { reintentar } from "../lib/entrega.js";
 import { keysDe, estadoKeys } from "../lib/script.js";
 import { requireUser } from "../lib/auth.js";
+import { probarCdn } from "../lib/probar.js";
 import { CATALOGO, MONEDA, PLAN_CDN, cargarPrecios } from "../lib/precios.js";
 import { registro, mapPrueba, poolEstado, vencerPruebas, miPrueba, esDePruebas, REPOSO, DURACION_MS, NOMBRE_RESERVADO } from "../lib/pruebas.js";
 import { cdn, CAMPOS, pick, mensaje, estadoHttp, listaServicios, mapService, operacionId, prefijo, esMio, SLUG_RE, origenValido, MAX_POR_CLIENTE, limpiarSlug, rutaDe } from "../lib/cdn.js";
@@ -124,6 +125,16 @@ export default async function handler(req, res) {
       if (p.estado === "activa") { await cdn("PATCH", "/v1/services/" + encodeURIComponent(p.servicio) + "/origin", CAMPOS.origen(REPOSO()), { "idempotency-key": `reposo-${p.id}-${p.vence}` }); await registro({ accion: "terminar", id: p.id }); }
       else await registro({ accion: "cancelar", id: p.id });
       return res.json({ ok: true });
+    }
+
+    // ---------- probar la conexión de un servicio (pedido WebSocket real, como las apps) ----------
+    if (b.accion === "probar") {
+      if (limit(req, { max: 10, windowMs: 600000, key: "probar:" + u.uid })) return res.status(429).json({ error: "Probaste muchas veces seguidas. Espera unos minutos." });
+      const id = String(b.id || "");
+      if (!/^[\w.-]{3,80}$/.test(id)) return res.status(400).json({ error: "Servicio inválido." });
+      const s = mapService(await cdn("GET", "/v1/services/" + encodeURIComponent(id)));
+      if (!esMio(u.uid, s)) return res.status(404).json({ error: "No encontramos ese servicio." });
+      return res.json(await probarCdn(s.host, s.path));
     }
 
     const gratis = b.accion === "crear" || b.accion === "renovar";
