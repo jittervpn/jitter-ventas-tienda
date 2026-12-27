@@ -1,12 +1,12 @@
 {
-  "name": "Jitterx Panel Cloud",
+  "name": "Jitterx Cloud",
   "short_name": "Jitterx",
-  "description": "Cuentas SSH y V2Ray, tienda y subdominios.",
+  "description": "CDN CloudFront propio hacia tu servidor y keys del Jitterx Script para tu VPS.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "background_color": "#26282c",
-  "theme_color": "#26282c",
+  "background_color": "#0c0f17",
+  "theme_color": "#0c0f17",
   "lang": "es",
   "icons": [
     {
@@ -20,5 +20,10 @@
       "type": "image/png",
       "purpose": "any maskable"
     }
+  ],
+  "id": "/",
+  "categories": [
+    "utilities",
+    "productivity"
   ]
 }

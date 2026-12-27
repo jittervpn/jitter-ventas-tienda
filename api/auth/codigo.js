@@ -14,6 +14,14 @@ import { recordarCliente } from "../../lib/clientes.js";
 import { anotarSesion } from "../../lib/cuenta.js";
 
 const EMAIL_RE = /^[^\s@"<>(),;:\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$/i;
+// Código largo para el camino SIN almacén: allí los intentos solo se pueden contar en memoria y cada
+// instancia nueva de la función empieza de cero, así que el código tiene que aguantar por sí solo.
+// 10 letras del alfabeto de Crockford = 50 bits: adivinarlo no es viable ni sin contador.
+const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+const codigoLargo = () => Array.from(crypto.randomBytes(10), (b) => B32[b & 31]).join("");
+/** Deja el código como lo guardamos: mayúsculas, sin separadores y sin las confusiones típicas. */
+const normaliza = (s) => String(s || "").toUpperCase().replace(/[^0-9A-Z]/g, "").replace(/[IL]/g, "1").replace(/O/g, "0").replace(/U/g, "V");
+const CODE_RE = /^(\d{6}|[0-9A-HJKMNP-TV-Z]{10})$/;
 const VENCE_S = 600, MAX_INTENTOS = 5, MAX_FALLOS_DIA = 15; // tope de códigos incorrectos por correo y por hora (frena adivinar sin bloquear días enteros)
 const MAX_DIA = () => parseInt(process.env.MAX_CODES_DAY || "400", 10);
 const secreto = () => (process.env.SESSION_SECRET || "").trim();
@@ -48,9 +56,8 @@ async function pedir(req, email) {
   if (limit(req, { max: 10, windowMs: 3600000, key: "ip:" + clientIp(req) })) throw fallo(429, "Demasiadas solicitudes desde tu red. Inténtalo más tarde.");
   if (limit(req, { max: MAX_DIA(), windowMs: 86400000, key: "dia" })) throw fallo(429, "Hoy se alcanzó el límite de códigos. Inténtalo mañana o escríbenos por Telegram.");
   const now = Math.floor(Date.now() / 1000);
-  const code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
-  const reto = crearReto(email, code, now + VENCE_S);
-  let sinAlmacen = false;
+  let code = String(crypto.randomInt(0, 1000000)).padStart(6, "0");
+  let reto = null, sinAlmacen = false;
   try { await actualizar(doc(email), (act) => {
     const envios = (act?.envios || []).filter((t) => now - t < 3600);
     if (envios.length && now - envios[envios.length - 1] < 60) throw fallo(429, "Espera un minuto antes de pedir otro código.");
@@ -61,6 +68,8 @@ async function pedir(req, email) {
     console.error("auth: almacén no disponible, se usa el reto firmado:", e.message);
     if (limit(req, { max: 4, windowMs: 3600000, key: "pe:" + email })) throw fallo(429, "Ya pediste varios códigos para este correo. Espera una hora.");
     sinAlmacen = true;
+    code = codigoLargo(); // sin almacén no hay contador fiable: el código tiene que ser imposible de adivinar
+    reto = crearReto(email, code, now + VENCE_S);
   }
   try { await enviarCodigo(email, code); }
   catch (e) {
@@ -68,7 +77,7 @@ async function pedir(req, email) {
     if (!sinAlmacen) await actualizar(doc(email), (act) => ({ data: act ? { ...act, h: null } : undefined })).catch(() => {});
     throw fallo(502, "No se pudo enviar el correo. Inténtalo de nuevo en un momento.");
   }
-  return { ok: true, expira: VENCE_S, reto };
+  return { ok: true, expira: VENCE_S, largo: code.length, ...(reto ? { reto } : {}) };
 }
 
 async function verificar(req, email, code, reto) {
@@ -78,7 +87,11 @@ async function verificar(req, email, code, reto) {
   try { r = await actualizar(doc(email), (act) => {
     const dia = Math.floor(now / 3600), fallosHoy = act && act.dia === dia ? act.fallosHoy || 0 : 0;
     if (fallosHoy >= MAX_FALLOS_DIA) throw fallo(429, "Demasiados códigos incorrectos para este correo. Espera una hora y pide uno nuevo.");
-    if (!act || !act.h || act.vence < now) throw fallo(400, "El código venció o no existe. Pide uno nuevo.");
+    // Sin documento = el código se pidió mientras el almacén no respondía: ese es el único caso que
+    // puede caer al reto firmado. Si el documento existe pero ya se usó, venció o agotó los intentos,
+    // el código está muerto y NO se acepta por el otro camino (si no, los 5 intentos no servirían de nada).
+    if (!act) throw Object.assign(fallo(400, "El código venció o no existe. Pide uno nuevo."), { sinDoc: true });
+    if (!act.h || act.vence < now) throw fallo(400, "El código venció o no existe. Pide uno nuevo.");
     if (act.intentos >= MAX_INTENTOS) return { data: { ...act, h: null }, resultado: { error: fallo(429, "Demasiados intentos. Pide un código nuevo.") } };
     const a = Buffer.from(act.h, "hex"), b = Buffer.from(hashCodigo(email, code), "hex");
     if (a.length !== b.length || !crypto.timingSafeEqual(a, b)) {
@@ -88,7 +101,7 @@ async function verificar(req, email, code, reto) {
     return { data: { ...act, h: null, intentos: 0 }, resultado: { ok: true } }; // un solo uso
   }); } catch (e) {
     // almacén caído, o el código se pidió mientras estaba caído: se comprueba el reto firmado
-    const sinDoc = e.publico && /venció o no existe/.test(e.message);
+    const sinDoc = e.sinDoc === true;
     if (!(e.almacen || sinDoc)) throw e;
     if (!reto) throw e.almacen ? fallo(400, "Pide un código nuevo y vuelve a intentarlo.") : e;
     if (limit(req, { max: MAX_FALLOS_DIA, windowMs: 3600000, key: "vr:" + email })) throw fallo(429, "Demasiados códigos incorrectos para este correo. Espera una hora y pide uno nuevo.");
@@ -114,8 +127,8 @@ export default async function handler(req, res) {
   try {
     if (b.accion === "pedir") return res.status(200).json(await pedir(req, email));
     if (b.accion === "verificar") {
-      const code = String(b.code || "").replace(/\D/g, "");
-      if (code.length !== 6) return res.status(400).json({ error: "Escribe los 6 dígitos del código." });
+      const code = normaliza(b.code);
+      if (!CODE_RE.test(code)) return res.status(400).json({ error: "Escribe el código tal como te llegó al correo." });
       return res.status(200).json(await verificar(req, email, code, b.reto));
     }
     return res.status(400).json({ error: "Acción no válida." });

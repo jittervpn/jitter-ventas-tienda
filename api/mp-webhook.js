@@ -7,7 +7,9 @@ import { limit } from "../lib/ratelimit.js";
 
 function firmaOk(req, dataId) {
   const secret = clean(process.env.MP_WEBHOOK_SECRET);
-  if (!secret) return true; // opcional; aun así el pago se verifica contra la API de MP
+  // Obligatoria: sin ella cualquiera puede hacernos consultar pagos a la API de MP con el id que quiera.
+  // Se configura en Mercado Pago → Tus integraciones → Webhooks → «Clave secreta».
+  if (!secret) { console.error("MP webhook: falta MP_WEBHOOK_SECRET en Vercel"); return false; }
   const sig = String(req.headers["x-signature"] || "");
   const ts = (sig.match(/ts=([^,]+)/) || [])[1], v1 = (sig.match(/v1=([^,]+)/) || [])[1];
   if (!ts || !v1) return false;
@@ -23,6 +25,8 @@ export default async function handler(req, res) {
   if (!/^\d{4,20}$/.test(String(id))) return res.status(200).json({ ignored: "id inválido" });
   if (limit(req, { max: 120, windowMs: 60000 })) return res.status(429).json({ error: "Demasiadas peticiones" });
   if (!firmaOk(req, id)) return res.status(401).json({ error: "Firma inválida" });
+  // Nota: si ves 401 aquí tras desplegar, falta MP_WEBHOOK_SECRET en Vercel. MP reintenta,
+  // así que en cuanto la configures los pagos pendientes se entregan solos.
 
   const token = clean(process.env.MP_ACCESS_TOKEN);
   if (!token) return res.status(500).json({ error: "Falta MP_ACCESS_TOKEN" });
