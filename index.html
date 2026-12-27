@@ -1425,8 +1425,6 @@ function cerrarHoja(){
 }
 document.getElementById('hojaX').onclick=document.getElementById('hojaF').onclick=cerrarHoja;
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&hojaTipo&&!document.querySelector('.modal.open')) cerrarHoja(); });
-  if(hojaVuelve&&hojaVuelve.isConnected) hojaVuelve.focus({preventScroll:true}); hojaVuelve=null;
-});
 // Arrastrar con el dedo: el menú se cierra hacia la izquierda y la ventana hacia abajo
 function arrastrar(el,zona,eje,cerrar){
   let a=null; const v=eje==='x'?'--dx':'--dy';
