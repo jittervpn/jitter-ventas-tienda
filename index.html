@@ -1417,11 +1417,14 @@ function abrirHoja(tipo,titulo,html){
   if(!d.open){ hojaVuelve=document.activeElement; d.show(); document.body.classList.add('hopen'); FONDO.forEach(e=>{ e.inert=true; }); }
   t.focus({preventScroll:true}); return b;
 }
-function cerrarHoja(){ const d=document.getElementById('hoja'); if(d.open) d.close(); }
+function cerrarHoja(){
+  const d=document.getElementById('hoja'); if(!d.open) return;
+  // todo en el momento: si la respuesta de un pago llega justo al cerrar, sale como aviso flotante
+  d.close(); hojaTipo=null; instKey=null; compra=null; cerrarBrick(); document.body.classList.remove('hopen'); FONDO.forEach(e=>{ e.inert=false; });
+  if(hojaVuelve&&hojaVuelve.isConnected) hojaVuelve.focus({preventScroll:true}); hojaVuelve=null;
+}
 document.getElementById('hojaX').onclick=document.getElementById('hojaF').onclick=cerrarHoja;
 document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&hojaTipo&&!document.querySelector('.modal.open')) cerrarHoja(); });
-document.getElementById('hoja').addEventListener('close',()=>{
-  hojaTipo=null; instKey=null; compra=null; cerrarBrick(); document.body.classList.remove('hopen'); FONDO.forEach(e=>{ e.inert=false; });
   if(hojaVuelve&&hojaVuelve.isConnected) hojaVuelve.focus({preventScroll:true}); hojaVuelve=null;
 });
 // Arrastrar con el dedo: el menú se cierra hacia la izquierda y la ventana hacia abajo
