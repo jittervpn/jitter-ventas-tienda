@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="es">
 <head>
-<link rel="preload" href="/img/jx-avatar.webp" as="image" type="image/webp">
 <meta charset="utf-8">
+<link rel="preload" href="/img/jx-avatar.webp" as="image" type="image/webp">
 <script>window.JX_LANG=(()=>{try{return localStorage.getItem('jx_lang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch{return 'es'}})();window.JX_LOC=window.JX_LANG==='en'?'en-US':'es';</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c0f17">
@@ -11,7 +11,6 @@
 <link rel="apple-touch-icon" href="/icon-180.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta http-equiv="cache-control" content="no-cache">
 <title>Jitterx Panel Cloud: CDN CloudFront y subdominios para tu VPS</title>
 <link rel="canonical" href="https://jitterxcloud.shop/">
 <meta name="description" content="CDN CloudFront propio hacia tu servidor para HTTP Custom y NetMod, y subdominios gratis para tu VPS. Pago con tarjeta o Mercado Pago.">
@@ -508,8 +507,24 @@ footer a:hover { color: var(--ink); }
 .stat.warn b { color: var(--color-warn); }
 .stat.crit b { color: var(--color-error); }
 </style>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5047047508633424"
-     crossorigin="anonymous"></script>
+<!-- Sin anuncios en el panel: aquí hay sesión iniciada, correos y pagos en pantalla.
+     Un script de terceros en este origen podría leer el token o redirigir al cliente. -->
+
+<!-- vista previa al compartir el enlace -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jitterx Cloud">
+<meta property="og:locale" content="es_AR">
+<meta property="og:url" content="https://jitterxcloud.shop/">
+<meta property="og:title" content="Jitterx Panel Cloud: CDN CloudFront y subdominios para tu VPS">
+<meta property="og:description" content="CDN CloudFront propio hacia tu servidor para HTTP Custom y NetMod, y subdominios gratis para tu VPS. Pago con tarjeta o Mercado Pago.">
+<meta property="og:image" content="https://jitterxcloud.shop/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jitterx Cloud · CDN CloudFront">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jitterx Panel Cloud: CDN CloudFront y subdominios para tu VPS">
+<meta name="twitter:description" content="CDN CloudFront propio hacia tu servidor para HTTP Custom y NetMod, y subdominios gratis para tu VPS. Pago con tarjeta o Mercado Pago.">
+<meta name="twitter:image" content="https://jitterxcloud.shop/img/og.png">
 </head>
 <body>
 
@@ -755,7 +770,7 @@ footer a:hover { color: var(--ink); }
     <div id="stCode" hidden>
       <div class="f">
         <label for="mCode">Código de 6 dígitos</label>
-        <div class="field"><input id="mCode" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="······"></div>
+        <div class="field"><input id="mCode" name="codigo" inputmode="numeric" autocomplete="one-time-code" maxlength="10" placeholder="······" autocapitalize="characters" spellcheck="false"></div>
         <div class="hint">Enviado a <b id="mSent"></b>. Vence en 10 minutos. Revisa también la carpeta de spam.</div>
       </div>
       <button class="primary" id="mVerify" type="button"><span class="spinner"></span><span>Verificar y entrar</span></button>
@@ -1511,10 +1526,23 @@ function tickRe(){
   const pinta=()=>{ const s=Math.ceil((reCool-Date.now())/1000); if(s>0){b.disabled=true; if(t)t.textContent='Reenviar código ('+s+' s)';} else {b.disabled=false; if(t)t.textContent='Reenviar código'; clearInterval(reTimer);} };
   pinta(); reTimer=setInterval(pinta,500);
 }
-let retoPend=null;
+let retoPend=null, largoCodigo=6;
+function adaptarCampoCodigo(){
+  const el=$('#mCode'); if(!el) return;
+  const largo=largoCodigo>6;
+  el.maxLength=largoCodigo;
+  el.inputMode=largo?'text':'numeric';
+  el.placeholder=largo?'··········':'······';
+  el.style.letterSpacing=largo?'0.22em':'';
+  el.style.textTransform=largo?'uppercase':'';
+  const lb=document.querySelector('label[for="mCode"]');
+  if(lb) lb.textContent=largo?'Código de acceso':'Código de 6 dígitos';
+}
 async function pedirCodigo(mail){
   const rj=await authPost('pedir',{email:mail}); retoPend=(rj&&rj.reto)||null;
   mailPend=mail; codeExp=Date.now()+600000; reCool=Date.now()+60000;
+  // normalmente son 6 dígitos; si el almacén no responde, el código de respaldo es más largo
+  largoCodigo=(rj&&rj.largo)||6; adaptarCampoCodigo();
   $('#mSent').textContent=mail; $('#mCode').value=''; paso(2); tickRe();
   setTimeout(()=>$('#mCode').focus(),50);
 }
@@ -1537,8 +1565,8 @@ $('#mBack').onclick=e=>{e.preventDefault(); mailPend=''; codeExp=0; paso(1); set
 
 let verificando=false;
 async function verificar(){
-  const code=$('#mCode').value.replace(/\D/g,'');
-  if(code.length!==6) return showMsgM('err','Escribe los 6 dígitos del código.');
+  const code=$('#mCode').value.trim().toUpperCase().replace(/[^0-9A-Z]/g,'').replace(/[IL]/g,'1').replace(/O/g,'0').replace(/U/g,'V');
+  if(!/^(\d{6}|[0-9A-HJKMNP-TV-Z]{10})$/.test(code)) return showMsgM('err', largoCodigo>6?'Escribe el código tal como te llegó al correo.':'Escribe los 6 dígitos del código.');
   if(verificando) return; verificando=true;
   const b=$('#mVerify'); cargando(b,true); $('#mMsg').className='msg';
   try{
@@ -1620,7 +1648,6 @@ load();
 iniciarSesion();
 </script>
 
-<script src="/ads.js"></script>
 <script>
 // ---------- idioma ES / EN ----------
 // La web está escrita en español; en inglés se traducen los textos (también los que aparecen después) con este diccionario.
