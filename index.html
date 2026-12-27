@@ -1256,7 +1256,7 @@ function verMedios(error){
   if(c.usd) l.push(['paypal',ico('usd'),'PayPal','Se cobra en dólares',usd(c.usd),c.usdAntes&&usd(c.usdAntes)]);
   const b=abrirHoja('pago','¿Cómo quieres pagar?',(c.atras?PASO2(2):'')+resumenPago(c)+'<div class="msg'+(error?' err':'')+'" id="pagoMsg" role="status">'+(error?ICON_ERR+'<span>'+esc(error)+'</span>':'')+'</div>'+
     '<div class="ops">'+l.map(([k,i,t,d,p,a])=>'<button type="button" class="op" data-pm="'+k+'"><span class="ic">'+i+'</span><span><b>'+t+'</b><small>'+d+'</small></span><span class="der"><b class="num">'+esc(p)+'</b>'+(a?'<s class="num">'+esc(a)+'</s>':'')+'</span>'+ico('next')+'</button>').join('')+'</div>'+
-    '<p class="dim">'+(c.script?'Si algo falla, te devolvemos el dinero.':'Si no se puede crear, te devolvemos el dinero solo.')+'</p>'+(c.atras?'<button type="button" class="lnk ancho" data-atras>Volver a mis datos</button>':''));
+    '<p class="dim">'+(c.script||c.renueva?'Si algo falla, te devolvemos el dinero.':'Si no se puede crear, te devolvemos el dinero solo.')+'</p>'+(c.atras?'<button type="button" class="lnk ancho" data-atras>Volver a mis datos</button>':''));
   b.querySelectorAll('[data-pm]').forEach(x=>x.onclick=()=>({tarjeta:pagarTarjeta,mp:pagarMP,paypal:pagarPaypal})[x.dataset.pm](c));
   const v=b.querySelector('[data-atras]'); if(v) v.onclick=c.atras;
 }
