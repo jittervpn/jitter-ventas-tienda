@@ -50,6 +50,13 @@
       }
     },
     {
+      "src": "^/en/planes(?:\\.html)?/?$",
+      "dest": "/en/planes.html",
+      "headers": {
+        "Content-Security-Policy": "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' data: https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; frame-ancestors 'self'; form-action 'self'; upgrade-insecure-requests"
+      }
+    },
+    {
       "src": "^/admin(?:\\.html)?/?$",
       "dest": "/admin.html",
       "headers": {
