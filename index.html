@@ -30,24 +30,27 @@
   --container: 1200px; --gutter: 32px;
   --z-sticky-nav: 300; --z-drawer: 350; --z-modal: 400; --z-toast: 500;
 
-  --bg: #0a0c11; --bg-2: #0e1117;
-  --card: #11141b; --card-2: #141821; --card-3: #1d2230;
-  --line: #1f2430; --line-2: #2a3040;
-  --ink: #e8ebf2; --ink-2: #c3c9d6; --muted: #8a93a6;
-  --accent: #4f7cff; --accent-2: #8b5cf6; --accent-hi: #6690ff; --accent-ink: #ffffff; --accent-soft: rgba(79, 124, 255, 0.14);
-  --grad: linear-gradient(180deg, #5683ff 0%, #4f7cff 100%); --grad-brand: linear-gradient(135deg, #4f7cff 0%, #8b5cf6 100%);
+  --bg: #080a10; --bg-2: #0c0f16;
+  --card: #12161f; --card-2: #171c27; --card-3: #202634;
+  --line: rgba(255, 255, 255, 0.07); --line-2: rgba(255, 255, 255, 0.13);
+  --ink: #eef1f8; --ink-2: #c6cddd; --muted: #919ab1;
+  --accent: #6c7bff; --accent-2: #8b5cf6; --accent-hi: #8c99ff; --accent-ink: #ffffff; --accent-soft: rgba(108, 123, 255, 0.15);
+  --accent-line: rgba(108, 123, 255, 0.42);
+  --grad: linear-gradient(135deg, #6c7bff 0%, #8b5cf6 100%); --grad-brand: linear-gradient(135deg, #6c7bff 0%, #8b5cf6 100%);
   --ok: #34d399; --ok-soft: rgba(52, 211, 153, 0.14);
   --warn: #fbbf24; --warn-soft: rgba(251, 191, 36, 0.14);
   --err: #f87171; --err-soft: rgba(248, 113, 113, 0.14);
-  --c1: #4f7cff; --c1s: rgba(79, 124, 255, 0.16);
-  --c2: #7da2ff; --c2s: rgba(125, 162, 255, 0.14);
+  --c1: #8c99ff; --c1s: rgba(108, 123, 255, 0.16);
+  --c2: #b092ff; --c2s: rgba(139, 92, 246, 0.16);
   --c3: #fbbf24; --c3s: rgba(251, 191, 36, 0.14);
   --c4: #34d399; --c4s: rgba(52, 211, 153, 0.14);
   --c5: #f472b6; --c5s: rgba(244, 114, 182, 0.14);
   --c6: #38bdf8; --c6s: rgba(56, 189, 248, 0.14);
   --scrim: rgba(5, 7, 12, 0.7);
-  --shadow: none;
-  --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+  --shadow-md: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 20px 44px -22px rgba(0, 0, 0, 0.85);
+  --shadow-lg: 0 28px 68px -20px rgba(0, 0, 0, 0.9);
+  --glow: 0 14px 32px -14px rgba(108, 123, 255, 0.75);
   --font: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-code: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --r-sm: 10px; --r: 12px; --r-lg: 14px; --r-pill: 999px;
@@ -64,7 +67,7 @@ html { scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; scrollbar-color
 body { margin: 0; min-height: 100vh; background: var(--bg); color: var(--ink); font-family: var(--font); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased;
   background-image: none;
   background-repeat: no-repeat; }
-::selection { background: rgba(79, 124, 255, 0.35); }
+::selection { background: rgba(108, 123, 255, 0.35); }
 :focus-visible { outline: 2px solid var(--accent-hi); outline-offset: 2px; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; color: var(--ink); line-height: 1.2; letter-spacing: -0.02em; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
@@ -632,7 +635,7 @@ aside.card.side > div + div { padding-top: var(--space-lg); border-top: 1px soli
 .scrplan .tag { position: absolute; top: -9px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-size: 9px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg,#fbbf24,#f472b6); color: #1a1205; }
 .scrkey { padding: var(--space-md); border: 1px solid var(--line); border-radius: 14px; background: var(--card-2); margin-top: var(--space-sm); }
 .scrkey .k { display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap; }
-.scrkey .k code { font: 700 1.05rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; color: #7da2ff; word-break: break-all; }
+.scrkey .k code { font: 700 1.05rem/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .06em; color: var(--c1); word-break: break-all; }
 .scrkey .meta { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 6px; font-size: var(--text-sm); color: var(--ink-2); }
 .scrkey .cmd { margin-top: var(--space-sm); padding: 10px 12px; border-radius: 10px; background: var(--bg, #0a0f1c); border: 1px solid var(--line); font: 12px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--ink); word-break: break-all; }
 .scrkey a.pcopy { text-decoration: none; }
@@ -945,6 +948,79 @@ footer a:hover { color: var(--ink); }
 
 .stat.warn b { color: var(--color-warn); }
 .stat.crit b { color: var(--color-error); }
+
+/* ===================== Capa de diseño: panel profesional =====================
+   Solo presentación. No cambia marcas, ids ni comportamiento: se apoya en las
+   clases que ya existían para darle profundidad, jerarquía y un acento único. */
+
+/* fondo con luz de marca, en vez de un plano liso */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(820px 480px at 18% -10%, rgba(108, 123, 255, 0.16), transparent 62%),
+    radial-gradient(680px 420px at 88% 0%, rgba(139, 92, 246, 0.12), transparent 60%); }
+
+/* --- superficies --- */
+.card { background: var(--card); border: 1px solid var(--line); box-shadow: var(--shadow); border-radius: 18px; }
+.card:where(.dest) { box-shadow: var(--shadow-md); }
+.nav { background: color-mix(in srgb, var(--bg) 78%, transparent); border-bottom: 1px solid var(--line); }
+
+/* --- tipografía: más jerarquía --- */
+h1 { letter-spacing: -0.035em; }
+h2 { letter-spacing: -0.022em; }
+.chead h2 { font-size: var(--text-lg); }
+
+/* --- menú lateral --- */
+.snav .sl { border-radius: 12px; font-weight: 550; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.snav .sl:hover { background: var(--card-2); color: var(--ink); }
+.snav .sl[aria-current="true"], .snav .sl.on {
+  background: var(--accent-soft); color: var(--accent-hi); font-weight: 650;
+  box-shadow: inset 0 0 0 1px var(--accent-line); }
+.snsec { font-size: 10.5px; font-weight: 750; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+
+/* --- botones --- */
+.primary, .b2x.primary, button.primary {
+  background: var(--grad); border: 0; color: #fff; font-weight: 680;
+  box-shadow: var(--glow); transition: filter var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+.primary:hover { filter: brightness(1.07); box-shadow: 0 18px 38px -14px rgba(108, 123, 255, 0.85); }
+.primary:active { transform: translateY(1px); }
+.b2x, .ghost, .sec { border: 1px solid var(--line-2); background: var(--card-2); border-radius: 13px; font-weight: 620;
+  transition: border-color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out); }
+.b2x:hover, .ghost:hover, .sec:hover { border-color: var(--accent-line); background: var(--card-3); }
+.topnav button[aria-current="true"] { background: var(--grad); box-shadow: var(--glow); }
+
+/* --- cifras del resumen --- */
+.kpi2 label, .kpi label, .stat label { font-size: 11px; font-weight: 650; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.kpi2 b, .kpi b, .stat b { letter-spacing: -0.04em; font-weight: 800; }
+
+/* --- saludo / portada --- */
+.greet { position: relative; overflow: hidden; border-radius: 22px; border: 1px solid var(--line);
+  background: linear-gradient(145deg, var(--card-2), var(--card)); box-shadow: var(--shadow-md); }
+.greet h1 { font-size: clamp(1.7rem, 3.4vw, 2.3rem); }
+
+/* --- tarjetas de plan --- */
+.plan3 { border-radius: 20px; border: 1px solid var(--line); background: var(--card); box-shadow: var(--shadow);
+  transition: transform var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out); }
+.plan3:hover { transform: translateY(-2px); border-color: var(--line-2); }
+.plan3.dest { border: 1.5px solid transparent; box-shadow: var(--shadow-lg), 0 0 0 4px var(--accent-soft);
+  background: linear-gradient(var(--card), var(--card)) padding-box, var(--grad) border-box; }
+.plan3.dest:hover { transform: translateY(-2px); }
+.recb { background: var(--grad); color: #fff; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase; font-size: 10px; }
+.plan3 .pp b { letter-spacing: -0.045em; font-weight: 800; }
+
+/* --- formularios --- */
+input, select, textarea { background: var(--card-2); border: 1px solid var(--line-2); border-radius: 12px;
+  transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out); }
+input:focus, select:focus, textarea:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); outline: none; }
+
+/* --- pestañas de abajo --- */
+.btabs { background: color-mix(in srgb, var(--bg) 90%, transparent); border-top: 1px solid var(--line); }
+.btabs button[aria-current="true"] { color: var(--accent-hi); }
+
+/* --- detalles --- */
+.pill, .chip, .cchip { border-radius: var(--r-pill); }
+hr, .sep { border-color: var(--line); }
+@media (prefers-reduced-motion: reduce) { .plan3:hover, .primary:active { transform: none; } }
+/* =================== fin de la capa de diseño =================== */
 </style>
 <!-- Sin anuncios en el panel: aquí hay sesión iniciada, correos y pagos en pantalla.
      Un script de terceros en este origen podría leer el token o redirigir al cliente. -->
@@ -966,6 +1042,7 @@ footer a:hover { color: var(--ink); }
 <meta name="twitter:image" content="https://jitterxcloud.shop/img/og.png">
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute"><defs><linearGradient id="jxGrad" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#6c7bff"/><stop offset="100%" stop-color="#8b5cf6"/></linearGradient></defs></svg>
 <aside class="snav" id="snav" aria-label="Navegación del panel">
   <a class="snlogo" href="/" aria-label="Jitterx Panel Cloud, inicio"><span class="mk" aria-hidden="true"></span><span><b>Jitterx Cloud</b><small>jitterxcloud.shop</small></span></a>
   <div class="snsec">Panel</div>
@@ -1050,11 +1127,11 @@ footer a:hover { color: var(--ink); }
   </div>
 
   <div class="pane" id="paneHome" hidden>
-    <section class="greet"><svg class="gmap" viewBox="0 0 520 180" aria-hidden="true"><g fill="#2a3245"><circle cx="70" cy="60" r="2"/><circle cx="82" cy="54" r="2"/><circle cx="94" cy="62" r="2"/><circle cx="106" cy="56" r="2"/><circle cx="90" cy="74" r="2"/><circle cx="104" cy="86" r="2"/><circle cx="118" cy="98" r="2"/><circle cx="130" cy="112" r="2"/><circle cx="138" cy="128" r="2"/><circle cx="146" cy="144" r="2"/><circle cx="230" cy="50" r="2"/><circle cx="244" cy="46" r="2"/><circle cx="258" cy="52" r="2"/><circle cx="250" cy="66" r="2"/><circle cx="262" cy="82" r="2"/><circle cx="272" cy="100" r="2"/><circle cx="268" cy="118" r="2"/><circle cx="330" cy="48" r="2"/><circle cx="350" cy="54" r="2"/><circle cx="372" cy="60" r="2"/><circle cx="394" cy="66" r="2"/><circle cx="414" cy="74" r="2"/><circle cx="400" cy="92" r="2"/><circle cx="440" cy="128" r="2"/><circle cx="456" cy="136" r="2"/></g><g fill="none" stroke="#4f7cff" stroke-width="1.2" opacity=".8"><path d="M110 70 Q190 20 250 60"/><path d="M250 60 Q320 30 400 70"/><path d="M130 112 Q200 140 268 110"/><path d="M400 70 Q440 100 448 132"/></g><g fill="#0a0c11" stroke="#7da2ff" stroke-width="2"><circle cx="110" cy="70" r="6"/><circle cx="250" cy="60" r="6"/><circle cx="400" cy="70" r="6"/><circle cx="130" cy="112" r="6"/><circle cx="268" cy="110" r="6"/><circle cx="448" cy="132" r="6"/></g></svg><div><span class="geye" id="hGreet">Hola</span><h1 class="gtit">Tu propio punto de conexión por CloudFront</h1><p id="hSub"></p><span class="gchip">Red de Amazon CloudFront</span></div><div class="greetr"><div class="counter c4" id="hCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><button class="primary" id="hCta" type="button">Contratar CDN</button></div></section>
+    <section class="greet"><svg class="gmap" viewBox="0 0 520 180" aria-hidden="true"><g fill="#333a52"><circle cx="70" cy="60" r="2"/><circle cx="82" cy="54" r="2"/><circle cx="94" cy="62" r="2"/><circle cx="106" cy="56" r="2"/><circle cx="90" cy="74" r="2"/><circle cx="104" cy="86" r="2"/><circle cx="118" cy="98" r="2"/><circle cx="130" cy="112" r="2"/><circle cx="138" cy="128" r="2"/><circle cx="146" cy="144" r="2"/><circle cx="230" cy="50" r="2"/><circle cx="244" cy="46" r="2"/><circle cx="258" cy="52" r="2"/><circle cx="250" cy="66" r="2"/><circle cx="262" cy="82" r="2"/><circle cx="272" cy="100" r="2"/><circle cx="268" cy="118" r="2"/><circle cx="330" cy="48" r="2"/><circle cx="350" cy="54" r="2"/><circle cx="372" cy="60" r="2"/><circle cx="394" cy="66" r="2"/><circle cx="414" cy="74" r="2"/><circle cx="400" cy="92" r="2"/><circle cx="440" cy="128" r="2"/><circle cx="456" cy="136" r="2"/></g><g fill="none" stroke="url(#jxGrad)" stroke-width="1.2" opacity=".8"><path d="M110 70 Q190 20 250 60"/><path d="M250 60 Q320 30 400 70"/><path d="M130 112 Q200 140 268 110"/><path d="M400 70 Q440 100 448 132"/></g><g fill="#0a0c11" stroke="#7da2ff" stroke-width="2"><circle cx="110" cy="70" r="6"/><circle cx="250" cy="60" r="6"/><circle cx="400" cy="70" r="6"/><circle cx="130" cy="112" r="6"/><circle cx="268" cy="110" r="6"/><circle cx="448" cy="132" r="6"/></g></svg><div><span class="geye" id="hGreet">Hola</span><h1 class="gtit">Tu propio punto de conexión por CloudFront</h1><p id="hSub"></p><span class="gchip">Red de Amazon CloudFront</span></div><div class="greetr"><div class="counter c4" id="hCounter" hidden><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></span><div><b class="cntN">0</b><small>personas ya contrataron su CDN</small></div></div><button class="primary" id="hCta" type="button">Contratar CDN</button></div></section>
     <div class="cupbox" id="cupHome" hidden></div>
     <div class="alert" id="hAlert" role="status" hidden></div>
     <section class="kpis k3" aria-label="Tu cuenta en cifras">
-      <div class="kpi2"><div><label>Tráfico de tus CDN</label><b id="kA">—</b><small id="kAs">este ciclo</small></div><svg class="spark" viewBox="0 0 110 44" aria-hidden="true"><path id="kSpark" d="M0 34 L12 30 L24 32 L36 22 L48 26 L60 18 L72 24 L84 12 L96 16 L110 6" fill="none" stroke="#4f7cff" stroke-width="2"/></svg></div>
+      <div class="kpi2"><div><label>Tráfico de tus CDN</label><b id="kA">—</b><small id="kAs">este ciclo</small></div><svg class="spark" viewBox="0 0 110 44" aria-hidden="true"><path id="kSpark" d="M0 34 L12 30 L24 32 L36 22 L48 26 L60 18 L72 24 L84 12 L96 16 L110 6" fill="none" stroke="url(#jxGrad)" stroke-width="2"/></svg></div>
       <div class="kpi2"><div><label>Próximo vencimiento</label><b id="kB">—</b><small class="mono" id="kBs">de tus servicios</small></div></div>
       <div class="kpi2"><div><label>Key del script</label><b id="kC">—</b><small id="kCs">sin key todavía</small></div></div>
     </section>
@@ -1744,7 +1821,7 @@ function cdnVistaServicios(sv,p){
   const pr=cdnPrueba[x.id];
   const prTxt=!pr?'':pr.cargando?'<span class="sv-prb">Probando conexión…</span>':'<span class="sv-prb '+(pr.ok?'ok':'bad')+'">'+(pr.ok?'✓ ':'✕ ')+esc(pr.mensaje)+(pr.ms?' <em>'+pr.ms+' ms</em>':'')+'</span>';
   const det='<div class="rec sv-md"><div class="sv-mh">'+
-      (r?'<svg class="sv-ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="#1d2230" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="#4f7cff" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#e8ebf2">'+(r.d>0?r.d+'d':'<1d')+'</text></svg>':'')+
+      (r?'<svg class="sv-ring" viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="24" fill="none" stroke="#1d2230" stroke-width="6"/><circle cx="29" cy="29" r="24" fill="none" stroke="url(#jxGrad)" stroke-width="6" stroke-linecap="round" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 29 29)"/><text x="29" y="33" text-anchor="middle" font-size="13" font-weight="700" fill="#e8ebf2">'+(r.d>0?r.d+'d':'<1d')+'</text></svg>':'')+
       '<div class="sv-mhx"><div class="name mono">'+esc(x.path)+'</div><div class="sv-mhs"><span class="pill'+cl+'">'+et+'</span>'+(x.expira?'Vence el '+new Date(x.expira).toLocaleDateString(JX_LOC,{day:'numeric',month:'short',year:'numeric'}):'')+(x.trafico&&x.trafico.bytes!=null?' · tráfico '+esc(fmtBytes(x.trafico.bytes)):'')+'</div></div>'+
       (x.dePruebas?'':'<div class="sv-mha"><button class="b2x" type="button" data-cdn="origen" data-id="'+esc(x.id)+'">Cambiar origen</button><button class="primary" type="button" data-cdn="renovar" data-id="'+esc(x.id)+'">Renovar'+(p?' · '+p:' 30 días')+'</button></div>')+
     '</div>'+
