@@ -11,14 +11,14 @@ import { cuponDe, precioPara, reclamar } from "../lib/cupones.js";
 import { limit } from "../lib/ratelimit.js";
 import { reintentar } from "../lib/entrega.js";
 import { keysDe, estadoKeys } from "../lib/script.js";
-import { requireUser } from "../lib/auth.js";
+import { requireUser, cerrarOtras, olvidarCuenta } from "../lib/auth.js";
 import { probarCdn } from "../lib/probar.js";
 import { leerCuenta, guardarPrefs } from "../lib/cuenta.js";
 import { pendientes, pagosDe } from "../lib/pagos.js";
 import { q as dbq } from "../lib/db.js";
 import { CATALOGO, MONEDA, PLAN_CDN, cargarPrecios } from "../lib/precios.js";
 import { registro, mapPrueba, poolEstado, vencerPruebas, miPrueba, esDePruebas, REPOSO, DURACION_MS, NOMBRE_RESERVADO } from "../lib/pruebas.js";
-import { cdn, CAMPOS, pick, mensaje, estadoHttp, listaServicios, mapService, operacionId, prefijo, esMio, SLUG_RE, origenValido, MAX_POR_CLIENTE, limpiarSlug, rutaDe } from "../lib/cdn.js";
+import { cdn, CAMPOS, pick, mensaje, estadoHttp, servicios, olvidarServicios, mapService, operacionId, prefijo, esMio, SLUG_RE, origenValido, MAX_POR_CLIENTE, limpiarSlug, rutaDe } from "../lib/cdn.js";
 
 // Los clientes compran el CDN con Mercado Pago (/api/pagar y /api/checkout). Crear o renovar SIN pagar desde aquí
 // solo lo pueden los correos de CDN_PERMITIDOS (separados por comas): pensado para el dueño y para pruebas.
@@ -45,7 +45,9 @@ export default async function handler(req, res) {
         const j = await cdn("GET", "/v1/operations/" + encodeURIComponent(String(op)));
         const o = j.operation || j;
         const err = pick(o, "error", "error_code");
-        return res.json({ estado: String(pick(o, "status", "state") || "").toLowerCase(), error: err ? mensaje(String(pick(typeof err === "object" ? err : { code: err }, "code") || err).toUpperCase()) : undefined });
+        const estado = String(pick(o, "status", "state") || "").toLowerCase();
+        if (/^(succeeded|success|completed|done|active|ready)$/.test(estado)) await olvidarServicios(); // terminó: que se vea ya
+        return res.json({ estado, error: err ? mensaje(String(pick(typeof err === "object" ? err : { code: err }, "code") || err).toUpperCase()) : undefined });
       }
       if (req.query && req.query.que === "cuenta") {
         // Perfil y Pagos: historial de pagos, preferencias, inicios de sesión y desde cuándo es cliente
@@ -71,7 +73,8 @@ export default async function handler(req, res) {
       await vencerPruebas();
       // ¿Pagó y su servicio quedó sin crear (p. ej. la API del CDN no respondió)? Se reintenta al abrir el panel.
       try { for (const p of (await pendientes(u.uid)).slice(0, 3)) await reintentar(p); } catch (e) { console.error("cdn: reintento de entrega", e.message); }
-      const todos = listaServicios(await cdn("GET", "/v1/services"));
+      // «fresco»: el cliente acaba de cambiar algo suyo
+      const todos = await servicios({ ttl: req.query && req.query.fresco === "1" ? 3000 : 20000, tolerar: true });
       const mios = todos.filter((s) => esMio(u.uid, s)).map((s) => (esDePruebas(s) ? { ...s, dePruebas: true } : s));
       await Promise.all(mios.map(async (s) => { s.trafico = await traficoDe(s.id, s.trafico).catch(() => null); }));
       if (req.query && req.query.debug === "1") {
@@ -92,7 +95,7 @@ export default async function handler(req, res) {
       }
       let cupon = null, mio = { ars: precio, usd: null, cupon: false };
       try { [cupon, mio] = await Promise.all([cuponDe(u.uid), precioPara(u.uid)]); } catch (e) { console.error("cupones:", e.message); }
-      return res.json({ saldo, services: mios, prefijo: prefijo(u.uid), max: MAX_POR_CLIENTE(), admin: puedeCrear(u), precio: mio.ars, precioUsd: mio.usd, conCupon: mio.cupon, precioNormal: precio, cupon, moneda: MONEDA, dias: 30, prueba, pruebas });
+      return res.json({ saldo, services: mios, atrasado: todos.atrasado || undefined, prefijo: prefijo(u.uid), max: MAX_POR_CLIENTE(), admin: puedeCrear(u), precio: mio.ars, precioUsd: mio.usd, conCupon: mio.cupon, precioNormal: precio, cupon, moneda: MONEDA, dias: 30, prueba, pruebas });
     }
     if (req.method !== "POST") return res.status(405).json({ error: "Método no permitido" });
 
@@ -143,17 +146,24 @@ export default async function handler(req, res) {
     }
 
     if (b.accion === "prefs") {
-      try { return res.json({ ok: true, prefs: await guardarPrefs(u.uid, b.prefs || {}) }); }
+      try { const prefs = await guardarPrefs(u.uid, b.prefs || {}); olvidarCuenta(u.uid); return res.json({ ok: true, prefs }); }
       catch { return res.status(502).json({ error: "No se pudo guardar. Inténtalo de nuevo." }); }
+    }
+
+    // ---------- cerrar la sesión en los demás dispositivos ----------
+    if (b.accion === "cerrar_otras") {
+      if (limit(req, { max: 5, windowMs: 3600000, key: "cerrar:" + u.uid })) return res.status(429).json({ error: "Demasiados intentos. Espera un rato." });
+      try { return res.json({ ok: true, token: await cerrarOtras(u, req.headers["x-jx-device"], req.headers["user-agent"]) }); }
+      catch (e) { console.error("cuenta: cerrar otras", e.message); return res.status(502).json({ error: "No se pudo cerrar. Inténtalo de nuevo." }); }
     }
 
     // ---------- probar la conexión de un servicio (pedido WebSocket real, como las apps) ----------
     if (b.accion === "probar") {
-      if (limit(req, { max: 10, windowMs: 600000, key: "probar:" + u.uid })) return res.status(429).json({ error: "Probaste muchas veces seguidas. Espera unos minutos." });
+      if (limit(req, { max: 20, windowMs: 600000, key: "probar:" + u.uid })) return res.status(429).json({ error: "Probaste muchas veces seguidas. Espera unos minutos." });
       const id = String(b.id || "");
       if (!/^[\w.-]{3,80}$/.test(id)) return res.status(400).json({ error: "Servicio inválido." });
-      const s = mapService(await cdn("GET", "/v1/services/" + encodeURIComponent(id)));
-      if (!esMio(u.uid, s)) return res.status(404).json({ error: "No encontramos ese servicio." });
+      const s = (await servicios({ tolerar: true })).find((x) => String(x.id) === id);
+      if (!s || !esMio(u.uid, s)) return res.status(404).json({ error: "No encontramos ese servicio." });
       return res.json(await probarCdn(s.host, s.path));
     }
 
@@ -165,7 +175,6 @@ export default async function handler(req, res) {
       const origen = origenValido(b.origen);
       if (!SLUG_RE.test(slug)) return res.status(400).json({ error: mensaje("INVALID_PATH"), codigo: "INVALID_PATH" });
       if (!origen) return res.status(400).json({ error: "El origen debe ser un dominio válido o una IPv4 pública.", codigo: "INVALID_DOMAIN" });
-      const mios = listaServicios(await cdn("GET", "/v1/services")).filter((s) => esMio(u.uid, s));
       // (el administrador no tiene tope: puede tener servicios propios y de pruebas)
       const path = rutaDe(u.uid, slug);
       const idem = crypto.createHash("sha256").update(u.uid + "|" + origen + "|" + path).digest("hex").slice(0, 40);
