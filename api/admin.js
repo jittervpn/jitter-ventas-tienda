@@ -19,7 +19,7 @@ import { limit } from "../lib/ratelimit.js";
 import { requireUser } from "../lib/auth.js";
 import { esAdmin } from "../lib/admin.js";
 import crypto from "node:crypto";
-import { cdn, CAMPOS, listaServicios, mapService, mensaje, estadoHttp, operacionId, prefijo, esMio, rutaDe, limpiarSlug, SLUG_RE, origenValido } from "../lib/cdn.js";
+import { cdn, CAMPOS, servicios as listaCdn, mapService, mensaje, estadoHttp, operacionId, prefijo, esMio, rutaDe, limpiarSlug, SLUG_RE, origenValido } from "../lib/cdn.js";
 import { uidDeEmail } from "../lib/auth.js";
 import { lista as listaPagos, pagosDe, pago as pagoPorId, anotar } from "../lib/pagos.js";
 import { reintentar, entregar } from "../lib/entrega.js";
@@ -128,7 +128,7 @@ export default async function handler(req, res) {
         if (!SLUG_RE.test(slug)) return res.status(400).json({ error: mensaje("INVALID_PATH") });
         if (!origen) return res.status(400).json({ error: "El origen debe ser un dominio válido o una IPv4 pública." });
         const path = rutaDe(uid, slug);
-        const todos = listaServicios(await cdn("GET", "/v1/services"));
+        const todos = (await listaCdn({ ttl: 5000 }));
         if (todos.some((s) => s.path === path)) return res.status(409).json({ error: "Ese cliente ya tiene un servicio con esa ruta." });
         const idem = crypto.createHash("sha256").update("adm|" + uid + "|" + origen + "|" + path).digest("hex").slice(0, 40);
         const j = await cdn("POST", "/v1/services", CAMPOS.crear(origen, path), { "idempotency-key": idem });
@@ -148,7 +148,7 @@ export default async function handler(req, res) {
       const email = String(q.email || "").trim().toLowerCase();
       if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
       const uid = uidDeEmail(email), pf = prefijo(uid);
-      const [sv, l, dir, cup, mp] = await Promise.all([seguro(async () => listaServicios(await cdn("GET", "/v1/services"))), pagosDe(uid), seguro(directorio), seguro(() => cuponDe(uid)), seguro(() => mpPagosDe(uid))]);
+      const [sv, l, dir, cup, mp] = await Promise.all([seguro(async () => (await listaCdn({ ttl: 5000 }))), pagosDe(uid), seguro(directorio), seguro(() => cuponDe(uid)), seguro(() => mpPagosDe(uid))]);
       return res.status(200).json({
         email, prefijo: pf, registrado: !!(dir && dir[pf]), visto: dir && dir[pf] ? dir[pf].visto : null,
         servicios: Array.isArray(sv) ? sv.filter((s) => esMio(uid, s)) : { error: sv.error },
@@ -178,7 +178,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ servicio: JSON.stringify(crudo).slice(0, 3000), enServicio: mapService(crudo).trafico, endpoints: await diagnostico(q.id) });
     }
     if (q.que === "servicios") {
-      const [lista, dir] = await Promise.all([cdn("GET", "/v1/services").then(listaServicios), seguro(directorio)]);
+      const [lista, dir] = await Promise.all([listaCdn({ ttl: 5000 }), seguro(directorio)]);
       const sv = lista.filter((s) => !esDePruebas(s));
       await Promise.all(sv.map(async (s) => { s.trafico = await traficoDe(s.id, s.trafico).catch(() => null); }));
       return res.status(200).json({
@@ -191,7 +191,7 @@ export default async function handler(req, res) {
     await cargarPrecios();
     const [saldo, servicios, pruebas, contador, cup] = await Promise.all([
       seguro(() => cdn("GET", "/v1/balance")),
-      seguro(async () => listaServicios(await cdn("GET", "/v1/services"))),
+      seguro(async () => (await listaCdn({ ttl: 5000 }))),
       seguro(async () => (await registro({ accion: "lista" })).pruebas.map(mapPrueba)),
       seguro(() => contadorCdn()),
       seguro(() => listaAdmin()),

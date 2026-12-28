@@ -11,7 +11,7 @@ import { esDescartable, uidDeEmail, crearToken } from "../../lib/auth.js";
 import { actualizar } from "../../lib/kv.js";
 import { enviarCodigo } from "../../lib/correo.js";
 import { recordarCliente } from "../../lib/clientes.js";
-import { anotarSesion } from "../../lib/cuenta.js";
+import { anotarSesion, leerCuenta } from "../../lib/cuenta.js";
 
 const EMAIL_RE = /^[^\s@"<>(),;:\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$/i;
 // Código largo para el camino SIN almacén: allí los intentos solo se pueden contar en memoria y cada
@@ -112,7 +112,8 @@ async function verificar(req, email, code, reto) {
   const uid = uidDeEmail(email);
   try { await recordarCliente(uid, email); } catch (e) { console.error("auth: no se pudo anotar el cliente", e.message); } // para ver correos en /admin
   try { await anotarSesion(uid, req.headers["user-agent"], req.headers["x-jx-device"]); } catch (e) { console.error("auth: no se pudo anotar la sesión", e.message); }
-  return { ok: true, token: crearToken(uid, email), user: { uid, email, nombre: null, verificado: true } };
+  let nombre = null; try { nombre = (await leerCuenta(uid)).prefs.nombre || null; } catch { /* se verá el del correo */ }
+  return { ok: true, token: crearToken(uid, email), user: { uid, email, nombre, verificado: true } };
 }
 
 export default async function handler(req, res) {
