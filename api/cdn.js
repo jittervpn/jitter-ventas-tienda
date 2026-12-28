@@ -95,7 +95,7 @@ export default async function handler(req, res) {
       }
       let cupon = null, mio = { ars: precio, usd: null, cupon: false };
       try { [cupon, mio] = await Promise.all([cuponDe(u.uid), precioPara(u.uid)]); } catch (e) { console.error("cupones:", e.message); }
-      return res.json({ saldo, services: mios, atrasado: todos.atrasado || undefined, prefijo: prefijo(u.uid), max: MAX_POR_CLIENTE(), admin: puedeCrear(u), precio: mio.ars, precioUsd: mio.usd, conCupon: mio.cupon, precioNormal: precio, cupon, moneda: MONEDA, dias: 30, prueba, pruebas });
+      return res.json({ saldo, services: mios, atrasado: todos.atrasado || undefined, prefijo: prefijo(u.uid), max: puedeCrear(u) ? 99 : MAX_POR_CLIENTE(), precio: mio.ars, precioUsd: mio.usd, conCupon: mio.cupon, precioNormal: precio, cupon, moneda: MONEDA, dias: 30, prueba, pruebas });
     }
     if (req.method !== "POST") return res.status(405).json({ error: "Método no permitido" });
 
