@@ -1,4 +1,4 @@
-// POST /api/pagar {cdn:{origen,ruta}|{renovar:id} | script:{plan}, formData, key} -> cobra con el token de tarjeta del Brick y entrega el CDN.
+// POST /api/pagar {cdn:{origen,ruta}|{renovar:id} | script:{plan} | vps:{plan}|{renovar:id}, formData, key} -> cobra con el token de tarjeta del Brick y entrega el CDN.
 import { randomUUID } from "node:crypto";
 import { requireUser } from "../lib/auth.js";
 import { limit } from "../lib/ratelimit.js";
@@ -6,9 +6,10 @@ import { clean } from "../lib/cf.js";
 import { CATALOGO, PLAN_CDN } from "../lib/precios.js";
 import { prepararCdn } from "../lib/cdnventa.js";
 import { prepararScript } from "../lib/script.js";
+import { prepararVps } from "../lib/vps.js";
 import { precioPara } from "../lib/cupones.js";
 import { mensaje, estadoHttp } from "../lib/cdn.js";
-import { entregar } from "../lib/entrega.js";
+import { entregar, tipoDe } from "../lib/entrega.js";
 
 import { cors } from "../lib/cors.js";
 export default async function handler(req, res) {
@@ -33,9 +34,10 @@ export default async function handler(req, res) {
     if (!fd.token || !fd.payment_method_id) return res.status(400).json({ error: "Datos de tarjeta incompletos." });
     const item = CATALOGO.find((c) => c.id === PLAN_CDN);
     let ped, pr;
-    if (b.script) {
-      ped = await prepararScript(user, b.script);
+    if (b.script || b.vps) {
+      ped = b.vps ? await prepararVps(user, b.vps) : await prepararScript(user, b.script);
       if (ped.error) return res.status(ped.status).json({ error: ped.error });
+      if (!ped.ars) return res.status(503).json({ error: "Ahora mismo no podemos calcular el precio en pesos. Prueba en unos minutos o paga con PayPal." });
       pr = { ars: ped.ars, cupon: false };
     } else {
       try { ped = await prepararCdn(user, b.cdn); }
@@ -65,7 +67,7 @@ export default async function handler(req, res) {
     if (pay.status === "approved") {
       let e = { ok: false };
       try { e = await entregar(pay); } catch (err) { console.error("MP entrega falló", pay.id, err.message); }
-      return res.status(200).json({ status: "approved", entregada: !!e.ok, tipo: b.script ? "script" : "cdn", op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
+      return res.status(200).json({ status: "approved", entregada: !!e.ok, espera: !!e.espera, tipo: tipoDe(ped.ref), op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
     }
     return res.status(200).json({ status: pay.status, detalle: pay.status_detail });
   } catch (e) {

@@ -10,6 +10,8 @@
 //   POST {accion:"pago_entregar", id}  -> reintenta (o fuerza, si está en «revisar») la entrega de un pago
 //   POST {accion:"mp_entregar", id}   -> consulta ese pago en Mercado Pago y crea/renueva su CDN (idempotente)
 //   POST {accion:"cliente_crear", email, origen, ruta} -> crea SIN cobro un CDN en la cuenta de un cliente
+//   GET  ?que=vps                      -> venta de VPS: conexión, precios, servidores de Truobox y pedidos
+//   POST {accion:"vps_config"|"vps_stock"|"vps_quitar"|"vps_regalar"|"vps_devolver", …}
 //   GET  ?que=script                   -> planes de keys del script, estado del bot y keys vendidas
 //   POST {accion:"script_planes", planes:[{id,dias,ars,usd,activo}]} · {accion:"script_regalar", email, dias}
 // Las pruebas de 1 hora y crear sin cobro siguen en /api/cdn (ya restringidas al admin).
@@ -24,6 +26,9 @@ import { uidDeEmail } from "../lib/auth.js";
 import { lista as listaPagos, pagosDe, pago as pagoPorId, anotar } from "../lib/pagos.js";
 import { reintentar, entregar } from "../lib/entrega.js";
 import { mpPago, mpPagosDe, vistaMp } from "../lib/mp.js";
+import { PLAN_VPS, adminVps, guardarVps, ponerStock, quitarStock, regalarVps, cancelarEspera, pedidosVps, textoPedido } from "../lib/vps.js";
+import { devolver } from "../lib/cdnventa.js";
+import { ppDevolver } from "../lib/paypal.js";
 import { cargarScript, guardarPlanes, probarBot, todasLasKeys, keysDe, entregarScript } from "../lib/script.js";
 import { enviarKeyScript } from "../lib/correo.js";
 import { registro, mapPrueba, esDePruebas } from "../lib/pruebas.js";
@@ -39,12 +44,12 @@ const seguro = async (fn) => { try { return await fn(); } catch (e) { return { e
 const ID_RE = /^[\w.-]{3,80}$/;
 const EMAIL_RE = /^[^\s@"<>(),;:\\]{1,64}@[a-z0-9.-]{1,190}\.[a-z]{2,}$/i;
 /** Pagos con el correo del cliente (si lo sabemos) y sin datos internos. */
-function pagosVista(l, dir) {
+function pagosVista(l, dir, peds) {
   return [...l].reverse().map((p) => {
     const pf = p.uid ? prefijo(p.uid) : null;
     const [, plan, tipo, a, b] = String(p.ref || "").split(":");
     return { id: p.id, metodo: p.metodo, estado: p.estado, monto: p.monto, moneda: p.moneda, cupon: !!p.cupon, error: p.error || null, creado: p.creado, actualizado: p.actualizado, intentos: p.intentos || 0, manual: !!p.manual,
-      email: (pf && dir && dir[pf] && dir[pf].email) || p.email || null, prefijo: pf, pedido: plan === "scr" ? "Key del script · " + a + " días" : tipo === "r" ? "Renovación de " + a : tipo === "n" ? "Nuevo: /" + pf + b + " → " + a : "—" };
+      email: (pf && dir && dir[pf] && dir[pf].email) || p.email || null, prefijo: pf, tipo: plan === PLAN_VPS ? "vps" : undefined, pedido: plan === PLAN_VPS ? textoPedido(p.ref, peds) : plan === "scr" ? "Key del script · " + a + " días" : tipo === "r" ? "Renovación de " + a : tipo === "n" ? "Nuevo: /" + pf + b + " → " + a : "—" };
   });
 }
 
@@ -104,6 +109,23 @@ export default async function handler(req, res) {
         console.log("admin: entrega del pago MP", id, "por", u.email, "->", r.ok ? "ok" : r.error);
         return res.status(r.ok ? 200 : 502).json(r.ok ? { ok: true, op: r.op || null } : { error: r.error || "No se pudo crear el servicio.", devuelto: !!r.devuelto });
       }
+      if (b.accion === "vps_config") { const c = await guardarVps(b, u.email); console.log("admin: configuración de VPS guardada por", u.email); return res.status(200).json({ ok: true, config: c }); }
+      if (b.accion === "vps_stock") { const r = await ponerStock(String(b.id || ""), String(b.plan || "")); console.log("admin: VPS a la venta", b.id, b.plan, "por", u.email); return res.status(200).json({ ok: true, ...r }); }
+      if (b.accion === "vps_quitar") { await quitarStock(b.id); return res.status(200).json({ ok: true }); }
+      if (b.accion === "vps_regalar") {
+        const email = String(b.email || "").trim().toLowerCase();
+        if (!EMAIL_RE.test(email)) return res.status(400).json({ error: "Correo inválido." });
+        await regalarVps(uidDeEmail(email), email, String(b.plan || "")); console.log("admin: VPS sin cobro para", email, "por", u.email);
+        return res.status(200).json({ ok: true });
+      }
+      if (b.accion === "vps_devolver") {
+        await cancelarEspera(b.id, async (orden) => {
+          const p = await pagoPorId(orden); if (!p) return false;
+          return p.metodo === "paypal" ? !!p.capId && ppDevolver(p.capId, "VPS sin entregar") : devolver({ id: p.mpId || orden.replace(/^mp-/, ""), status: "approved" }, "VPS sin entregar");
+        });
+        console.log("admin: pedido de VPS", b.id, "devuelto por", u.email);
+        return res.status(200).json({ ok: true });
+      }
       if (b.accion === "script_planes") {
         const c = await guardarPlanes(b.planes, u.email);
         console.log("admin: planes del script cambiados por", u.email);
@@ -141,8 +163,8 @@ export default async function handler(req, res) {
     if (req.method !== "GET") return res.status(405).json({ error: "Método no permitido" });
 
     if (q.que === "pagos") {
-      const [l, dir] = await Promise.all([listaPagos(), seguro(directorio)]);
-      return res.status(200).json({ pagos: pagosVista(l, dir) });
+      const [l, dir, peds] = await Promise.all([listaPagos(), seguro(directorio), pedidosVps().catch(() => [])]);
+      return res.status(200).json({ pagos: pagosVista(l, dir, peds) });
     }
     if (q.que === "cliente") {
       const email = String(q.email || "").trim().toLowerCase();
@@ -153,14 +175,15 @@ export default async function handler(req, res) {
         email, prefijo: pf, registrado: !!(dir && dir[pf]), visto: dir && dir[pf] ? dir[pf].visto : null,
         servicios: Array.isArray(sv) ? sv.filter((s) => esMio(uid, s)) : { error: sv.error },
         cupon: cup && !cup.error ? cup.cupon : null,
-        pagos: pagosVista(l, dir),
+        pagos: pagosVista(l, dir, await pedidosVps(uid).catch(() => [])),
         keys: (await keysDe(uid).catch(() => [])).map((k) => ({ key: k.key, dias: k.dias, creado: k.creado, regalo: !!k.regalo })),
         mp: Array.isArray(mp) ? mp.map((p) => { const v = vistaMp(p); const rec = l.find((x) => x.id === "mp-" + v.id);
           if (v.pedido && v.pedido.tipo === "nuevo") v.pedido.path = "/" + pf + v.pedido.ruta;
-          const existe = v.pedido && (v.pedido.tipo === "script" ? (rec && rec.estado === "entregado") : Array.isArray(sv) && (v.pedido.tipo === "nuevo" ? sv.some((s) => s.path === v.pedido.path) : sv.some((s) => String(s.id) === v.pedido.servicio)));
+          const existe = v.pedido && (v.pedido.tipo === "script" || v.pedido.tipo === "vps" ? (rec && ["entregado", "espera"].includes(rec.estado)) : Array.isArray(sv) && (v.pedido.tipo === "nuevo" ? sv.some((s) => s.path === v.pedido.path) : sv.some((s) => String(s.id) === v.pedido.servicio)));
           return { ...v, registro: rec ? rec.estado : null, existe: !!existe }; }) : { error: mp.error },
       });
     }
+    if (q.que === "vps") return res.status(200).json(await adminVps());
     if (q.que === "script") {
       const [c, bot, ks] = await Promise.all([cargarScript({ forzar: true }), probarBot(), todasLasKeys()]);
       return res.status(200).json({ planes: c.planes, actualizado: c.actualizado, por: c.por, moneda: MONEDA, paypal: ppActivo(), bot,

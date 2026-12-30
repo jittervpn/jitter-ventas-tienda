@@ -1,6 +1,7 @@
 // POST /api/paypal
 //   {accion:"crear", cdn:{origen,ruta}|{renovar:id}} -> valida el pedido y crea la orden de PayPal (USD). Devuelve {id}.
 //   {accion:"crear", script:{plan}}                 -> lo mismo para una key del Jitterx Script (si el plan tiene precio en USD).
+//   {accion:"crear", vps:{plan}|{renovar:id}}       -> lo mismo para un VPS.
 //   {accion:"capturar", id}                         -> cobra la orden aprobada y entrega el CDN. Se puede repetir sin cobrar dos veces.
 // El pedido se guarda en la base de datos ligado a la orden y a la cuenta: el navegador no puede cambiar qué se entrega ni el importe.
 import { requireUser } from "../lib/auth.js";
@@ -8,7 +9,8 @@ import { limit } from "../lib/ratelimit.js";
 import { cors } from "../lib/cors.js";
 import { prepararCdn } from "../lib/cdnventa.js";
 import { prepararScript } from "../lib/script.js";
-import { entregarPedido } from "../lib/entrega.js";
+import { prepararVps } from "../lib/vps.js";
+import { entregarPedido, tipoDe } from "../lib/entrega.js";
 import { mensaje, estadoHttp } from "../lib/cdn.js";
 import { leer, actualizar } from "../lib/kv.js";
 import { precioPara, marcarUsado } from "../lib/cupones.js";
@@ -32,8 +34,8 @@ export default async function handler(req, res) {
   try {
     if (b.accion === "crear") {
       let ped, monto, cupon = false;
-      if (b.script) {
-        ped = await prepararScript(user, b.script);
+      if (b.script || b.vps) {
+        ped = b.vps ? await prepararVps(user, b.vps) : await prepararScript(user, b.script);
         if (ped.error) return res.status(ped.status).json({ error: ped.error });
         if (!ped.usd) return res.status(400).json({ error: "Este plan no se puede pagar con PayPal. Usa tarjeta o Mercado Pago." });
         monto = ped.usd.toFixed(2);
@@ -46,7 +48,7 @@ export default async function handler(req, res) {
       }
       const o = await pp("POST", "/v2/checkout/orders", {
         intent: "CAPTURE",
-        purchase_units: [{ reference_id: b.script ? "scr" : "cdn30", description: ped.descripcion.slice(0, 127), amount: { currency_code: PP_MONEDA, value: monto } }],
+        purchase_units: [{ reference_id: b.vps ? "vps" : b.script ? "scr" : "cdn30", description: ped.descripcion.slice(0, 127), amount: { currency_code: PP_MONEDA, value: monto } }],
         payment_source: { paypal: { experience_context: { brand_name: "Jitterx Panel Cloud", shipping_preference: "NO_SHIPPING", user_action: "PAY_NOW", locale: "es-AR" } } },
       });
       await actualizar(doc(o.id), () => ({ data: { uid: user.uid, ref: ped.ref, monto, cupon, creada: Date.now() } }));
@@ -84,7 +86,7 @@ export default async function handler(req, res) {
       try { e = await entregarPedido(pay, { email: user.email }); } catch (err) { e = { ok: false, error: err.message }; }
       if (e.ok && ped.cupon) await marcarUsado(ped.uid, pay.id);
       await anotar({ id: pay.id, estado: estadoDe(e), error: e.ok ? null : e.error || null, op: e.op || null, intento: true });
-      return res.status(200).json({ status: "approved", entregada: !!e.ok, tipo: e.tipo || "cdn", op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
+      return res.status(200).json({ status: "approved", entregada: !!e.ok, espera: !!e.espera, tipo: tipoDe(ped.ref), op: e.op || null, devuelto: !!e.devuelto, error: e.ok ? undefined : e.error });
     }
     return res.status(400).json({ error: "Acción no válida." });
   } catch (e) {

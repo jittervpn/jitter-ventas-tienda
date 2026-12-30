@@ -8,6 +8,7 @@ import { checkEnv, clean, listActive, getTotal } from "../lib/cf.js";
 import { ppActivo, ppClientId, ppPrecio, PP_MONEDA } from "../lib/paypal.js";
 import { planesPublicos } from "../lib/script.js";
 import { correrAvisos } from "../lib/avisos.js";
+import { vpsPublico, diarioVps } from "../lib/vps.js";
 import crypto from "node:crypto";
 
 // Contador de subdominios (antes /api/stats; vercel.json reenvía /api/stats aquí con ?que=stats).
@@ -33,6 +34,8 @@ export default async function handler(req, res) {
     const sec = (process.env.CRON_SECRET || "").trim(), got = String(req.headers.authorization || "");
     const ok = sec && got.length === sec.length + 7 && crypto.timingSafeEqual(Buffer.from(got), Buffer.from("Bearer " + sec));
     if (!ok) return res.status(401).json({ error: "No autorizado" });
+    // Los VPS van primero y aparte: un fallo de la API del CDN no puede dejar un VPS vencido encendido
+    try { console.log("vps:", JSON.stringify(await diarioVps())); } catch (e) { console.error("vps: tarea diaria", e.message); }
     try { const r = await correrAvisos(); console.log("avisos:", JSON.stringify(r)); return res.status(200).json(r); }
     catch (e) { console.error("avisos: falló", e.message); return res.status(500).json({ error: "falló" }); }
   }
@@ -48,5 +51,6 @@ export default async function handler(req, res) {
     cupon: await campanaPublica(), // aviso «Reclama tu cupón» (o null)
     cdn: await contadorCdn(), // { clientes, activos } o null si la API no responde
     script: await planesPublicos().catch(() => []), // planes de keys del Jitterx Script [{id, dias, ars, usd}]
+    vps: await vpsPublico().catch((e) => { console.error("vps: planes", e.message); return null; }), // {planes, encargo, plazo} o null si no se venden
   });
 }

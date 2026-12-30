@@ -13,6 +13,7 @@ import { reintentar } from "../lib/entrega.js";
 import { keysDe, estadoKeys } from "../lib/script.js";
 import { requireUser, cerrarOtras, olvidarCuenta } from "../lib/auth.js";
 import { probarCdn } from "../lib/probar.js";
+import { PLAN_VPS, misVps, sistemas, instalarVps, energia, pedidosVps, textoPedido } from "../lib/vps.js";
 import { leerCuenta, guardarPrefs } from "../lib/cuenta.js";
 import { pendientes, pagosDe } from "../lib/pagos.js";
 import { q as dbq } from "../lib/db.js";
@@ -51,16 +52,22 @@ export default async function handler(req, res) {
       }
       if (req.query && req.query.que === "cuenta") {
         // Perfil y Pagos: historial de pagos, preferencias, inicios de sesión y desde cuándo es cliente
-        const [pg, cta, alta] = await Promise.all([
+        const [pg, cta, alta, peds] = await Promise.all([
           pagosDe(u.uid).catch(() => []), leerCuenta(u.uid).catch(() => ({ prefs: { aviso: true }, sesiones: [] })),
           dbq(`SELECT alta FROM jx_clientes WHERE prefijo = $1`, [prefijo(u.uid)]).then((r) => (r[0] ? Number(r[0].alta) : null)).catch(() => null),
+          pedidosVps(u.uid).catch(() => []),
         ]);
         const pagos = pg.filter((p) => p.estado !== "revisar").reverse().slice(0, 50).map((p) => {
           const [, plan, tipo, a] = String(p.ref || "").split(":");
           return { id: p.id, metodo: p.metodo, estado: p.estado, monto: p.monto, moneda: p.moneda, cupon: !!p.cupon, creado: p.creado,
-            tipo: plan === "scr" ? "script" : "cdn", detalle: plan === "scr" ? "Key Jitterx Script · " + a + " días" : tipo === "r" ? "Renovación de CDN" : "CDN nuevo" };
+            tipo: plan === "scr" ? "script" : plan === PLAN_VPS ? "vps" : "cdn", detalle: plan === PLAN_VPS ? textoPedido(p.ref, peds) : plan === "scr" ? "Key Jitterx Script · " + a + " días" : tipo === "r" ? "Renovación de CDN" : "CDN nuevo" };
         });
         return res.json({ pagos, prefs: cta.prefs, sesiones: cta.sesiones, alta });
+      }
+      if (req.query && req.query.que === "vps") return res.json({ vps: await misVps(u.uid) });
+      if (req.query && req.query.que === "vps_sistemas") {
+        try { return res.json({ sistemas: await sistemas(u.uid, String(req.query.id || "")) }); }
+        catch (e) { return res.status(e.status || 502).json({ error: e.status ? e.message : "No se pudo leer la lista de sistemas." }); }
       }
       if (req.query && req.query.que === "script") {
         // Mis keys del Jitterx Script (+ reintento de entregas pendientes de este cliente)
@@ -155,6 +162,16 @@ export default async function handler(req, res) {
       if (limit(req, { max: 5, windowMs: 3600000, key: "cerrar:" + u.uid })) return res.status(429).json({ error: "Demasiados intentos. Espera un rato." });
       try { return res.json({ ok: true, token: await cerrarOtras(u, req.headers["x-jx-device"], req.headers["user-agent"]) }); }
       catch (e) { console.error("cuenta: cerrar otras", e.message); return res.status(502).json({ error: "No se pudo cerrar. Inténtalo de nuevo." }); }
+    }
+
+    // ---------- VPS: instalar (borra el disco), encender, apagar y reiniciar ----------
+    if (b.accion === "vps_instalar" || b.accion === "vps_energia") {
+      const inst = b.accion === "vps_instalar";
+      if (limit(req, { max: inst ? 10 : 15, windowMs: inst ? 3600000 : 600000, key: b.accion + ":" + u.uid })) return res.status(429).json({ error: "Demasiados intentos seguidos. Espera un rato." });
+      try {
+        if (inst) await instalarVps(u.uid, String(b.id || ""), { sistema: b.sistema, clave: b.clave }); else await energia(u.uid, String(b.id || ""), b.que);
+        return res.json({ ok: true });
+      } catch (e) { if (!e.status) console.error("vps:", b.accion, e.message); return res.status(e.status || 502).json({ error: e.status ? e.message : "No se pudo completar. Inténtalo de nuevo." }); }
     }
 
     // ---------- probar la conexión de un servicio (pedido WebSocket real, como las apps) ----------
